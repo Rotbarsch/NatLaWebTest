@@ -1,0 +1,35 @@
+﻿using NatLaWebTest.Drivers.Interfaces;
+using NatLaWebTest.Services.Interfaces;
+using Rotbarsch.Reqnroll.Services.Interfaces;
+
+namespace NatLaWebTest.Drivers;
+
+/// <summary>
+///     Provides high-level Playwright operations and stores page values in scenario variables.
+/// </summary>
+/// <remarks>
+///     Initializes a new instance of the <see cref="PlaywrightDriver" /> class.
+/// </remarks>
+/// <param name="playwrightService">Service used to control Playwright.</param>
+/// <param name="variableService">Service used to store values in scenario variables.</param>
+public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableService variableService) : IPlaywrightDriver
+{
+    /// <inheritdoc />
+    public async Task InitializeAsync()
+    {
+        await playwrightService.InitializeAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task NavigateToAsync(string url)
+    {
+        await playwrightService.NavigateToAsync(url);
+    }
+
+    /// <inheritdoc />
+    public void StoreCurrentUrl(string variableName)
+    {
+        var currentUrl = playwrightService.GetCurrentUrl();
+        variableService.SetVariable(variableName, currentUrl);
+    }
+}

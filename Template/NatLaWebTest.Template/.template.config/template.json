@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Rotbarsch",
+  "description": "Template for a NatLaWebTest based Web UI test project",
+  "classifications": [ "Test", "Web", "Reqnroll", "NatLaWebTest" ],
+  "identity": "NatLaWebTest.Template",
+  "name": "NatLaWebTest Project",
+  "shortName": "natlawebtest",
+  "sourceName": "NatLaWebTest.Template",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sources": [
+  {
+    "modifiers": [
+      {
+        "rename": {
+          "gitignore": ".gitignore"
+        }
+      }
+    ]
+  }
+]
+}

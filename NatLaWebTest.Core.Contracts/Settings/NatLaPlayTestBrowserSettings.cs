@@ -1,0 +1,36 @@
+﻿using Rotbarsch.Reqnroll.Core.Contracts.Settings;
+
+namespace NatLaWebTest.Core.Contracts.Settings;
+
+/// <summary>
+///     Defines browser settings used by NatLaWebTest scenarios.
+/// </summary>
+public record NatLaPlayTestBrowserSettings : RotbarschReqnrollSettings
+{
+    /// <summary>
+    ///     Gets or sets the browser engine to use.
+    /// </summary>
+    public BrowserType BrowserType { get; set; }
+
+    /// <summary>
+    ///     Gets or sets whether the browser is connected to or launched in the selected mode.
+    /// </summary>
+    public BrowserMode BrowserMode { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the installed browser executable path.
+    ///     This is only used with <see cref="BrowserMode.LaunchInstalled" />.
+    /// </summary>
+    public string? BrowserExecutablePath { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the Chrome DevTools Protocol endpoint URL.
+    ///     This is only used with <see cref="BrowserMode.Connect" />.
+    /// </summary>
+    public string? CdpEndpointUrl { get; set; }
+
+    /// <summary>
+    ///     Gets or sets additional command-line arguments passed to the browser process.
+    /// </summary>
+    public string[] BrowserArguments { get; set; } = [];
+}
