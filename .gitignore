@@ -420,7 +420,3 @@ FodyWeavers.xsd
 # Ignore compiled feature files
 
 *.feature.cs
-/NatLaRestTest.DemoWebApi/appsettings.Development.json
-/NatLaRestTest.Demo/TestData/oauth.json
-/NatLaRestTest.Demo/TestData/oauth.local.json
-/NatLaRestTest.Demo/TestData/oauth.Test.json
