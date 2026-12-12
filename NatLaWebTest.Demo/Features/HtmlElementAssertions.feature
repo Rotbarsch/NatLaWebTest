@@ -4,26 +4,27 @@ Background:
 	Given the browser is prepared
 	When the browser navigates to '$(testPage)'
 
-Scenario: An existing element exists
+Scenario: Assertions
+	# exists
 	Then the element '#textInput' exists
+	And the element '#missingElement' does not exist
 
-Scenario: A missing element does not exist
-	Then the element '#missingElement' does not exist
+	# visibility
+	And the element '#actionButton' is visible
+	And the element '#hiddenElement' is not visible
 
-Scenario: A visible element is visible
-	Then the element '#actionButton' is visible
+	# checked
+	And the element 'input[name="radioChoice"][value="Alpha"]' is checked
+	And the element '#checkInput' is not checked
 
-Scenario: A hidden element is not visible
-	Then the element '#hiddenElement' is not visible
+	# enabled
+	And the element '#actionButton' is enabled
+	And the element '#disabledButton' is not enabled
 
-Scenario: A checked radio button is checked
-	Then the element 'input[name="radioChoice"][value="Alpha"]' is checked
+	# attribute
+	And the element '#demoForm' has attribute 'id'
+	And the element '#demoForm' does not have attribute 'disabled'
 
-Scenario: An unchecked checkbox is not checked
-	Then the element '#checkInput' is not checked
-
-Scenario: An enabled button is enabled
-	Then the element '#actionButton' is enabled
-
-Scenario: A disabled button is not enabled
-	Then the element '#disabledButton' is not enabled
+	# class
+	And the element '#demoForm' has class 'grid'
+	And the element '#demoForm' does not have class 'nonexistant-class'

@@ -92,4 +92,48 @@ public class HtmlElementAssertionsBindings(IHtmlElementAssertionDriver htmlEleme
     {
         await htmlElementAssertionDriver.AssertElementIsNotEnabledAsync(elementSelector);
     }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector has the specified attribute.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="attribute">The attribute name.</param>
+    [Then("the element '(.*)' has attribute '(.*)'")]
+    public async Task AssertElementHasAttribute(string elementSelector, string attribute)
+    {
+        await htmlElementAssertionDriver.AssertElementHasAttributeAsync(elementSelector, attribute);
+    }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector does not have the specified attribute.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="attribute">The attribute name.</param>
+    [Then("the element '(.*)' does not have attribute '(.*)'")]
+    public async Task AssertElementDoesNotHaveAttribute(string elementSelector, string attribute)
+    {
+        await htmlElementAssertionDriver.AssertElementDoesNotHaveAttributeAsync(elementSelector, attribute);
+    }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector has the specified class.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="className">The class name.</param>
+    [Then("the element '(.*)' has class '(.*)'")]
+    public async Task AssertElementHasClass(string elementSelector, string className)
+    {
+        await htmlElementAssertionDriver.AssertElementHasClassAsync(elementSelector, className);
+    }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector does not have the specified class.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="className">The class name.</param>
+    [Then("the element '(.*)' does not have class '(.*)'")]
+    public async Task AssertElementDoesNotHaveClass(string elementSelector, string className)
+    {
+        await htmlElementAssertionDriver.AssertElementDoesNotHaveClassAsync(elementSelector, className);
+    }
 }

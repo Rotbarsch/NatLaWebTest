@@ -36,4 +36,24 @@ public interface IHtmlElementAssertionDriver
     /// <summary>Asserts that an element matching the selector is not enabled.</summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     Task AssertElementIsNotEnabledAsync(string elementSelector);
+
+    /// <summary>Asserts that an element matching the selector has the specified attribute.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="attribute">The attribute name.</param>
+    Task AssertElementHasAttributeAsync(string elementSelector, string attribute);
+
+    /// <summary>Asserts that an element matching the selector does not have the specified attribute.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="attribute">The attribute name.</param>
+    Task AssertElementDoesNotHaveAttributeAsync(string elementSelector, string attribute);
+
+    /// <summary>Asserts that an element matching the selector has the specified class.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="className">The class name.</param>
+    Task AssertElementHasClassAsync(string elementSelector, string className);
+
+    /// <summary>Asserts that an element matching the selector does not have the specified class.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="className">The class name.</param>
+    Task AssertElementDoesNotHaveClassAsync(string elementSelector, string className);
 }
