@@ -1,4 +1,5 @@
-﻿using NatLaWebTest.Drivers.Interfaces;
+﻿using Microsoft.Playwright.NUnit;
+using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
 using Rotbarsch.Reqnroll.Services.Interfaces;
 
@@ -12,7 +13,7 @@ namespace NatLaWebTest.Drivers;
 /// </remarks>
 /// <param name="playwrightService">Service used to control Playwright.</param>
 /// <param name="variableService">Service used to store values in scenario variables.</param>
-public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableService variableService) : IPlaywrightDriver
+public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableService variableService) :  IPlaywrightDriver
 {
     /// <inheritdoc />
     public async Task InitializeAsync()

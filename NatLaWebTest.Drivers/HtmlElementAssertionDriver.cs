@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright.NUnit;
 using System.Text.RegularExpressions;
+using Microsoft.Playwright;
 using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
 
@@ -12,89 +13,89 @@ namespace NatLaWebTest.Drivers;
 ///     Initializes a new instance of the <see cref="HtmlElementAssertionDriver" /> class.
 /// </remarks>
 /// <param name="htmlElementLocatorService">Service used to resolve HTML element locators.</param>
-public class HtmlElementAssertionDriver(IHtmlElementLocatorService htmlElementLocatorService) : PageTest, IHtmlElementAssertionDriver
+public class HtmlElementAssertionDriver(IHtmlElementLocatorService htmlElementLocatorService) : IHtmlElementAssertionDriver
 {
     /// <inheritdoc />
     public async Task AssertElementExistsAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' was not found.").Not.ToHaveCountAsync(0);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' was not found.").Not.ToHaveCountAsync(0);
     }
 
     /// <inheritdoc />
     public async Task AssertElementDoesNotExistAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' was found but should not exist.").ToHaveCountAsync(0);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' was found but should not exist.").ToHaveCountAsync(0);
     }
 
     /// <inheritdoc />
     public async Task AssertElementIsVisibleAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' is not visible.").ToBeVisibleAsync();
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is not visible.").ToBeVisibleAsync();
     }
 
     /// <inheritdoc />
     public async Task AssertElementIsNotVisibleAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' is visible but should not be.").Not.ToBeVisibleAsync();
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is visible but should not be.").Not.ToBeVisibleAsync();
     }
 
     /// <inheritdoc />
     public async Task AssertElementIsCheckedAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' is not checked.").ToBeCheckedAsync();
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is not checked.").ToBeCheckedAsync();
     }
 
     /// <inheritdoc />
     public async Task AssertElementIsNotCheckedAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' is checked but should not be.").Not.ToBeCheckedAsync();
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is checked but should not be.").Not.ToBeCheckedAsync();
     }
 
     /// <inheritdoc />
     public async Task AssertElementIsEnabledAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' is not enabled.").ToBeEnabledAsync();
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is not enabled.").ToBeEnabledAsync();
     }
 
     /// <inheritdoc />
     public async Task AssertElementIsNotEnabledAsync(string elementSelector)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' is enabled but should not be.").Not.ToBeEnabledAsync();
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is enabled but should not be.").Not.ToBeEnabledAsync();
     }
 
     /// <inheritdoc />
     public async Task AssertElementHasAttributeAsync(string elementSelector, string attribute)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' does not have attribute '{attribute}'.").ToHaveAttributeAsync(attribute, new Regex(".*"));
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' does not have attribute '{attribute}'.").ToHaveAttributeAsync(attribute, new Regex(".*"));
     }
 
     /// <inheritdoc />
     public async Task AssertElementDoesNotHaveAttributeAsync(string elementSelector, string attribute)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' has attribute '{attribute}'.").Not.ToHaveAttributeAsync(attribute, new Regex(".*"));
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' has attribute '{attribute}'.").Not.ToHaveAttributeAsync(attribute, new Regex(".*"));
     }
 
     /// <inheritdoc />
     public async Task AssertElementHasClassAsync(string elementSelector, string className)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' does not have class '{className}'.").ToHaveClassAsync(className);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' does not have class '{className}'.").ToHaveClassAsync(className);
     }
 
     /// <inheritdoc />
     public async Task AssertElementDoesNotHaveClassAsync(string elementSelector, string className)
     {
         var element = htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Expect(element, $"Element with selector '{elementSelector}' has class '{className}'.").Not.ToHaveClassAsync(className);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' has class '{className}'.").Not.ToHaveClassAsync(className);
     }
 }

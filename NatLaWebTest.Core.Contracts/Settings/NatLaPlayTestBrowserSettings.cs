@@ -33,4 +33,14 @@ public record NatLaPlayTestBrowserSettings : RotbarschReqnrollSettings
     ///     Gets or sets additional command-line arguments passed to the browser process.
     /// </summary>
     public string[] BrowserArguments { get; set; } = [];
+
+    /// <summary>
+    ///     Gets or sets the default timeout in milliseconds for Playwright Expect assertions.
+    /// </summary>
+    public float DefaultExpectTimeout { get; set; } = 5000;
+
+    /// <summary>
+    ///     Gets or sets the default timeout in milliseconds for Playwright Expect assertions that poll until a condition passes.
+    /// </summary>
+    public float DefaultExpectToPassTimeout { get; set; } = 30_000;
 }

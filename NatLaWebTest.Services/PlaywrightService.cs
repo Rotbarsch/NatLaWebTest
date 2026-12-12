@@ -61,6 +61,9 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         _initialized = true;
         _page = await Browser.NewPageAsync();
 
+        Assertions.SetDefaultExpectTimeout(browserSettingsService.GetDefaultExpectTimeout());
+        Assertions.SetDefaultExpectToPassTimeout(browserSettingsService.GetDefaultExpectToPassTimeout());
+
     }
 
     /// <inheritdoc />

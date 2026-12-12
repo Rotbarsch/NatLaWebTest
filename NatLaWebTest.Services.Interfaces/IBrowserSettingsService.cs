@@ -31,4 +31,16 @@ public interface IBrowserSettingsService : IGenericRotbarschReqnrollSettingsServ
     /// </summary>
     /// <returns>The browser executable path, or <see langword="null" /> when not configured.</returns>
     string? GetBrowserExecutablePath();
+
+    /// <summary>
+    ///     Gets the default timeout in milliseconds for Playwright Expect assertions.
+    /// </summary>
+    /// <returns>The default Expect timeout in milliseconds.</returns>
+    float GetDefaultExpectTimeout();
+
+    /// <summary>
+    ///     Gets the default timeout in milliseconds for Playwright Expect assertions that poll until a condition passes.
+    /// </summary>
+    /// <returns>The default Expect-to-pass timeout in milliseconds.</returns>
+    float GetDefaultExpectToPassTimeout();
 }

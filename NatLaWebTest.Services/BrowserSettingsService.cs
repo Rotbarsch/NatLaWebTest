@@ -22,7 +22,7 @@ public class BrowserSettingsService : GenericRotbarschReqnrollSettingsService<Na
     }
 
     /// <inheritdoc />
-    public IEnumerable<string>? GetBrowserArguments()
+    public IEnumerable<string> GetBrowserArguments()
     {
         return Settings.BrowserArguments;
     }
@@ -31,5 +31,17 @@ public class BrowserSettingsService : GenericRotbarschReqnrollSettingsService<Na
     public string? GetBrowserExecutablePath()
     {
         return Settings.BrowserExecutablePath;
+    }
+
+    /// <inheritdoc />
+    public float GetDefaultExpectTimeout()
+    {
+        return Settings.DefaultExpectTimeout;
+    }
+
+    /// <inheritdoc />
+    public float GetDefaultExpectToPassTimeout()
+    {
+        return Settings.DefaultExpectToPassTimeout;
     }
 }
