@@ -1,4 +1,6 @@
-﻿namespace NatLaWebTest.Services.Interfaces;
+﻿using Microsoft.Playwright;
+
+namespace NatLaWebTest.Services.Interfaces;
 
 /// <summary>
 ///     Defines browser lifecycle and page operations for scenario execution.
@@ -21,4 +23,15 @@ public interface IPlaywrightService
     /// </summary>
     /// <returns>The current page URL.</returns>
     string GetCurrentUrl();
+
+    /// <summary>
+    ///     Gets the title of the current page.
+    /// </summary>
+    /// <returns>The current page title.</returns>
+    Task<string> GetPageTitleAsync();
+
+    /// <summary>
+    ///     Gets the current Playwright page. Throws when the browser is not initialized.
+    /// </summary>
+    IPage CurrentPage { get; }
 }

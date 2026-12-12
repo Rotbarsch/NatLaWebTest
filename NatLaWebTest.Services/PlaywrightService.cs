@@ -75,6 +75,12 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         return CurrentPage.Url;
     }
 
+    /// <inheritdoc />
+    public async Task<string> GetPageTitleAsync()
+    {
+        return await CurrentPage.TitleAsync();
+    }
+
     /// <summary>
     ///     Creates or connects to a browser according to the configured browser mode.
     /// </summary>
@@ -131,5 +137,6 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     public void Dispose()
     {
         _playwright?.Dispose();
+        GC.SuppressFinalize(this);
     }
 }

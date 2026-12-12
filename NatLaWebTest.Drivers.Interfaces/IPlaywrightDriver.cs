@@ -21,4 +21,11 @@ public interface IPlaywrightDriver
     /// </summary>
     /// <param name="variableName">The target scenario variable name.</param>
     void StoreCurrentUrl(string variableName);
+
+    /// <summary>
+    ///     Retrieves the current page title and stores it in a scenario variable.
+    /// </summary>
+    /// <param name="variableName">The name of the variable in which to store the page title.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    Task StorePageTitle(string variableName);
 }

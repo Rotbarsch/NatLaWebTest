@@ -9,7 +9,7 @@ namespace NatLaWebTest.Services;
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    ///     Registers browser settings and Playwright services with scoped lifetimes.
+    ///     Registers browser settings, Playwright, and HTML element locator services with scoped lifetimes.
     /// </summary>
     /// <param name="serviceCollection">The service collection to add the registrations to.</param>
     /// <returns>The updated <see cref="IServiceCollection" />.</returns>
@@ -17,7 +17,8 @@ public static class ServiceCollectionExtensions
     {
         serviceCollection
             .AddScoped<IBrowserSettingsService, BrowserSettingsService>()
-            .AddScoped<IPlaywrightService, PlaywrightService>();
+            .AddScoped<IPlaywrightService, PlaywrightService>()
+            .AddScoped<IHtmlElementLocatorService, HtmlElementLocatorService>();
 
         return serviceCollection;
     }

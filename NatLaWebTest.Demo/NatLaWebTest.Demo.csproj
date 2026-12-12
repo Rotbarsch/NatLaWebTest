@@ -36,6 +36,4 @@
 		</None>
 
 	</ItemGroup>
-
-	<ProjectExtensions><VisualStudio><UserProperties rotbarsch_1reqnroll_1json__JsonSchema="LaunchBundled" /></VisualStudio></ProjectExtensions>
 </Project>

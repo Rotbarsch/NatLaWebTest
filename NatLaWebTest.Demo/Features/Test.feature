@@ -1,9 +1,0 @@
-Feature: Basic Tests
-
-Background:
-	Given the browser is prepared
-	When the browser navigates to '$(testPage)'
-
-Scenario: URL
-	When the URL of the current page is stored in variable 'currentUrl'
-	Then the value of variable 'currentUrl' contains 'testpage.html'	

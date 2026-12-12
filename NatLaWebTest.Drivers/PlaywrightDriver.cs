@@ -32,4 +32,11 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
         var currentUrl = playwrightService.GetCurrentUrl();
         variableService.SetVariable(variableName, currentUrl);
     }
+
+    /// <inheritdoc />
+    public async Task StorePageTitle(string variableName)
+    {
+        var pageTitle = await playwrightService.GetPageTitleAsync();
+        variableService.SetVariable(variableName, pageTitle);
+    }
 }

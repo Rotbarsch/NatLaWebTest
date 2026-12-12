@@ -24,12 +24,22 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     }
 
     /// <summary>
-    ///     When step: Stores the URL of the current page in a scenario variable.
+    ///     When step: Stores the URL of the current page in a variable.
     /// </summary>
-    /// <param name="variableName">The target scenario variable name.</param>
+    /// <param name="variableName">The target variable name.</param>
     [When ("the URL of the current page is stored in variable '(.*)'")]
     public void StoreCurrentUrl(string variableName)
     {
         playwrightDriver.StoreCurrentUrl(variableName);        
+    }
+
+    /// <summary>
+    /// When step: Stores the title of the current page in the specified variable.
+    /// </summary>
+    /// <param name="variableName">The name of the variable that receives the current page title.</param>
+    [When("the title of the current page is stored in variable '(.*)'")]
+    public async Task StoreCurrentTitle(string variableName)
+    {
+        await playwrightDriver.StorePageTitle(variableName);
     }
 }
