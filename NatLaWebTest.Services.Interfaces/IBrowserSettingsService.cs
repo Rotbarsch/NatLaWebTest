@@ -43,4 +43,10 @@ public interface IBrowserSettingsService : IGenericRotbarschReqnrollSettingsServ
     /// </summary>
     /// <returns>The default Expect-to-pass timeout in milliseconds.</returns>
     float GetDefaultExpectToPassTimeout();
+
+    /// <summary>
+    /// Gets the delay in milliseconds before an action is executed. Useful for making test execution more perceptible.
+    /// </summary>
+    /// <returns>Delay in milliseconds.</returns>
+    int GetActionDebounce();
 }
