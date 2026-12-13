@@ -76,6 +76,12 @@
     </section>
 
     <section>
+      <h2>Keyboard interaction</h2>
+      <div class="control"><label for="keyboardInput">Keyboard text</label><input id="keyboardInput" type="text"><output class="state" id="keyboardInputState" for="keyboardInput">Empty</output><output class="state" id="keyboardKeyState">No key pressed</output></div>
+      <div class="control"><label for="keyboardTextarea">Keyboard multiline text</label><textarea id="keyboardTextarea"></textarea><output class="state" id="keyboardTextareaState" for="keyboardTextarea">Empty</output></div>
+    </section>
+
+    <section>
       <h2>Numeric inputs</h2>
       <div class="control"><label for="numberInput">Number</label><input id="numberInput" type="number" min="0" max="100" step="1" value="10"><output class="state" id="numberState" for="numberInput">10</output></div>
       <div class="control"><label for="rangeInput">Range / slider</label><input id="rangeInput" type="range" min="0" max="100" value="35"><output class="state" id="rangeState" for="rangeInput">35</output></div>
@@ -174,6 +180,8 @@
     ["emailInput", "emailState"],
     ["telInput", "telState"],
     ["urlInput", "urlState"],
+    ["keyboardInput", "keyboardInputState"],
+    ["keyboardTextarea", "keyboardTextareaState"],
     ["numberInput", "numberState"],
     ["rangeInput", "rangeState"],
     ["dateInput", "dateState", value => value || "No date"],
@@ -184,6 +192,19 @@
     ["colorInput", "colorState", value => value.toUpperCase()],
     ["textareaInput", "textareaState"]
   ].forEach(args => bindValue(...args));
+
+  const keyboardKeyState = document.getElementById("keyboardKeyState");
+  const reportKey = event => {
+    const modifiers = [
+      event.altKey && "ALT",
+      event.shiftKey && "SHIFT",
+      event.ctrlKey && "CTRL"
+    ].filter(Boolean);
+    const key = event.key.length === 1 ? event.key.toUpperCase() : event.key;
+    setState(keyboardKeyState, `${modifiers.length ? `${modifiers.join(" + ")} + ` : ""}${key}`);
+  };
+  document.getElementById("keyboardInput").addEventListener("keydown", reportKey);
+  document.getElementById("keyboardTextarea").addEventListener("keydown", reportKey);
 
   // Password: report presence and length, never echo the secret itself.
   const password = document.getElementById("passwordInput");

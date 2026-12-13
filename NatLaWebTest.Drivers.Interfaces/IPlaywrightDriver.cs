@@ -28,4 +28,16 @@ public interface IPlaywrightDriver
     /// <param name="variableName">The name of the variable in which to store the page title.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
     Task StorePageTitle(string variableName);
+
+    /// <summary>Types text through the browser's keyboard.</summary>
+    /// <param name="input">The text to type.</param>
+    Task SendKeyboardTypingInputAsync(string input);
+
+    /// <summary>Presses a key or key combination through the browser's keyboard.</summary>
+    /// <param name="key">The Playwright key name or key combination.</param>
+    Task SendKeyAsync(string key);
+
+    /// <summary>Executes JavaScript in the current browser page.</summary>
+    /// <param name="script">The JavaScript code to execute.</param>
+    Task ExecuteJavaScriptAsync(string script);
 }

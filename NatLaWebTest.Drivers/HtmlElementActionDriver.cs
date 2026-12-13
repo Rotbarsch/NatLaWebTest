@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using NatLaWebTest.Core.Contracts;
 using NatLaWebTest.Core.Contracts.MouseClickAction;
 using NatLaWebTest.Drivers.Extensions;
 using NatLaWebTest.Drivers.Interfaces;
@@ -19,7 +20,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="click">The mouse button, modifiers, and click type to use.</param>
     /// <returns>A task that represents the asynchronous click operation.</returns>
-    public async Task ClickElement(string elementSelector, MouseClick click)
+    public async Task ClickElementAsync(string elementSelector, MouseClick click)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
 
@@ -45,5 +46,60 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
         }
     }
 
-    
+    /// <summary>Enters a value into an HTML element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="value">The value to enter.</param>
+    /// <returns>A task that represents the asynchronous fill operation.</returns>
+    public async Task EnterValueAsync(string elementSelector, string value)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.FillAsync(value);
+    }
+
+    /// <summary>Clears the value of an HTML element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <returns>A task that represents the asynchronous clear operation.</returns>
+    public async Task ClearElementAsync(string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.ClearAsync();
+    }
+
+    /// <summary>Sets the checked state of an HTML checkable element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="checkBoxState">The state to apply.</param>
+    /// <returns>A task that represents the asynchronous state change.</returns>
+    public async Task SetCheckedStateAsync(string elementSelector, CheckBoxCheckState checkBoxState)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+
+        if (checkBoxState == CheckBoxCheckState.Indeterminate)
+        {
+            await element.EvaluateAsync("(el)=>el.indeterminate = true");
+        }
+        else
+        {
+            await element.SetCheckedAsync(checkBoxState == CheckBoxCheckState.Checked);
+        }
+    }
+
+    /// <summary>Selects an item in an HTML select element.</summary>
+    /// <param name="itemName">The item value or label to select.</param>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <returns>A task that represents the asynchronous selection operation.</returns>
+    public async Task SelectItemAsync(string itemName, string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.SelectOptionAsync(itemName);
+    }
+
+    /// <summary>Selects files for an HTML file input element.</summary>
+    /// <param name="list">The file paths to select.</param>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <returns>A task that represents the asynchronous file-selection operation.</returns>
+    public async Task SelectFilesAsync(List<string> list, string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.SetInputFilesAsync(list);
+    }
 }

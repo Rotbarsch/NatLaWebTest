@@ -12,7 +12,7 @@ namespace NatLaWebTest.Drivers;
 /// </remarks>
 /// <param name="playwrightService">Service used to control Playwright.</param>
 /// <param name="variableService">Service used to store values in scenario variables.</param>
-public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableService variableService) :  IPlaywrightDriver
+public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableService variableService) : IPlaywrightDriver
 {
     /// <inheritdoc />
     public async Task InitializeAsync()
@@ -38,5 +38,23 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     {
         var pageTitle = await playwrightService.GetPageTitleAsync();
         variableService.SetVariable(variableName, pageTitle);
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyboardTypingInputAsync(string input)
+    {
+        await playwrightService.SendKeyboardTypingInputAsync(input);
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyAsync(string key)
+    {
+        await playwrightService.SendKeyAsync(key);
+    }
+
+    /// <inheritdoc />
+    public async Task ExecuteJavaScriptAsync(string script)
+    {
+        await playwrightService.ExecuteJavaScriptAsync(script);
     }
 }

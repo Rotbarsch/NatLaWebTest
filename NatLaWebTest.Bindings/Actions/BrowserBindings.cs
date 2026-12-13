@@ -27,10 +27,10 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     ///     When step: Stores the URL of the current page in a variable.
     /// </summary>
     /// <param name="variableName">The target variable name.</param>
-    [When ("the URL of the current page is stored in variable '(.*)'")]
+    [When("the URL of the current page is stored in variable '(.*)'")]
     public void StoreCurrentUrl(string variableName)
     {
-        playwrightDriver.StoreCurrentUrl(variableName);        
+        playwrightDriver.StoreCurrentUrl(variableName);
     }
 
     /// <summary>
