@@ -37,13 +37,13 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     {
 
 
-        await CurrentPage.Keyboard.TypeAsync(input);
+        await CurrentPage.SendKeyboardTypingAsync(input);
     }
 
     /// <inheritdoc />
     public async Task SendKeyAsync(string key)
     {
-        await CurrentPage.Keyboard.PressAsync(key);
+        await CurrentPage.SendKeyAsync(key);
     }
 
     /// <summary>

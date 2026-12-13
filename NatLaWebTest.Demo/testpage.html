@@ -150,6 +150,7 @@
         <button id="alertDialogButton" type="button">Open alert</button>
         <button id="confirmDialogButton" type="button">Open confirm</button>
         <button id="promptDialogButton" type="button">Open prompt</button>
+        <button id="timedPromptDialogButton" type="button">Open timed prompt</button>
         <button id="beforeUnloadDialogButton" type="button">Open before-unload</button>
       </div>
       <div class="control">
@@ -269,6 +270,9 @@
   });
   document.getElementById("promptDialogButton").addEventListener("click", () => {
     prompt("Test prompt message", "Initial value");
+  });
+  document.getElementById("timedPromptDialogButton").addEventListener("click", () => {
+    setTimeout(() => prompt("Timed prompt message", "Timed value"), 250);
   });
   document.getElementById("beforeUnloadDialogButton").addEventListener("click", () => {
     window.addEventListener("beforeunload", event => {

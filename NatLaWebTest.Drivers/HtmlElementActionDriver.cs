@@ -14,7 +14,10 @@ namespace NatLaWebTest.Drivers;
 ///     Initializes a new instance of the <see cref="HtmlElementActionDriver" /> class.
 /// </remarks>
 /// <param name="htmlElementLocatorService">Service used to locate HTML elements.</param>
-public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocatorService) : IHtmlElementActionDriver
+/// <param name="playwrightService">Service used to coordinate browser dialog events.</param>
+public class HtmlElementActionDriver(
+    IHtmlElementLocatorService htmlElementLocatorService,
+    IPlaywrightService playwrightService) : IHtmlElementActionDriver
 {
     /// <summary>Clicks an element using the specified mouse action.</summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
@@ -24,26 +27,22 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
 
-        switch (click.ClickType)
-        {
-            case ClickType.Single:
-                await element.ClickAsync(new LocatorClickOptions
-                {
-                    Button = click.Button.ToPlaywrightButton(),
-                    Modifiers = click.Modifiers.ToPlaywrightModifiers(),
-                });
-                break;
+        var page = playwrightService.CurrentPage;
 
-            case ClickType.Double:
-                await element.DblClickAsync(new LocatorDblClickOptions
-                {
-                    Button = click.Button.ToPlaywrightButton(),
-                    Modifiers = click.Modifiers.ToPlaywrightModifiers(),
-                });
-                break;
-            default:
-                throw new ArgumentOutOfRangeException($"Invalid ClickType: {click.ClickType}");
-        }
+        await page.CoordinateActionAsync(() => click.ClickType switch
+        {
+            ClickType.Single => element.ClickAsync(new LocatorClickOptions
+            {
+                Button = click.Button.ToPlaywrightButton(),
+                Modifiers = click.Modifiers.ToPlaywrightModifiers(),
+            }),
+            ClickType.Double => element.DblClickAsync(new LocatorDblClickOptions
+            {
+                Button = click.Button.ToPlaywrightButton(),
+                Modifiers = click.Modifiers.ToPlaywrightModifiers(),
+            }),
+            _ => throw new ArgumentOutOfRangeException($"Invalid ClickType: {click.ClickType}")
+        });
     }
 
     /// <summary>Enters a value into an HTML element.</summary>
@@ -53,7 +52,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     public async Task EnterValueAsync(string elementSelector, string value)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.FillAsync(value);
+        await playwrightService.CurrentPage.CoordinateActionAsync(() => element.FillAsync(value));
     }
 
     /// <summary>Clears the value of an HTML element.</summary>
@@ -62,7 +61,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     public async Task ClearElementAsync(string elementSelector)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.ClearAsync();
+        await playwrightService.CurrentPage.CoordinateActionAsync(() => element.ClearAsync());
     }
 
     /// <summary>Sets the checked state of an HTML checkable element.</summary>
@@ -75,11 +74,15 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
 
         if (checkBoxState == CheckBoxCheckState.Indeterminate)
         {
-            await element.EvaluateAsync("(el)=>el.indeterminate = true");
+            await playwrightService.CurrentPage.CoordinateActionAsync(async () =>
+            {
+                await element.EvaluateAsync("(el)=>el.indeterminate = true");
+            });
         }
         else
         {
-            await element.SetCheckedAsync(checkBoxState == CheckBoxCheckState.Checked);
+            await playwrightService.CurrentPage.CoordinateActionAsync(
+                () => element.SetCheckedAsync(checkBoxState == CheckBoxCheckState.Checked));
         }
     }
 
@@ -90,7 +93,10 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     public async Task SelectItemsAsync(IEnumerable<string> itemNames, string elementSelector)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.SelectOptionAsync(itemNames);
+        await playwrightService.CurrentPage.CoordinateActionAsync(async () =>
+        {
+            await element.SelectOptionAsync(itemNames);
+        });
     }
 
     /// <summary>Selects files for an HTML file input element.</summary>
@@ -100,7 +106,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     public async Task SelectFilesAsync(List<string> list, string elementSelector)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.SetInputFilesAsync(list);
+        await playwrightService.CurrentPage.CoordinateActionAsync(() => element.SetInputFilesAsync(list));
     }
 
     /// <summary>Hovers over an HTML element for the specified duration.</summary>
@@ -110,7 +116,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     public async Task HoverElementAsync(string elementSelector, double seconds)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.HoverAsync();
+        await playwrightService.CurrentPage.CoordinateActionAsync(() => element.HoverAsync());
         await Task.Delay(TimeSpan.FromSeconds(seconds));
     }
 }
