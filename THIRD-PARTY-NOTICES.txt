@@ -77,3 +77,12 @@ Licensed under the MIT License.
 https://github.com/microsoft/playwright-dotnet/blob/main/LICENSE
 
 =============================================================
+
+Playwright Core
+Portions Copyright © Microsoft Corporation
+Portions Copyright © 2017 Google Inc.
+
+Licensed under the Apache License, Version 2.0.
+https://github.com/microsoft/playwright/blob/main/LICENSE
+
+=============================================================
