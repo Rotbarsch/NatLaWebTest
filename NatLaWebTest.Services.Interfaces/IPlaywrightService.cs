@@ -24,6 +24,18 @@ public interface IPlaywrightService
     Task NavigateToAsync(string url);
 
     /// <summary>
+    ///     Switches the current page to the open page with the specified title.
+    /// </summary>
+    /// <param name="title">The exact title of the page to select.</param>
+    Task SwitchToPageAsync(string title);
+
+    /// <summary>
+    ///     Switches the current page to the open page at the specified zero-based index.
+    /// </summary>
+    /// <param name="index">The zero-based index of the page to select.</param>
+    Task SwitchToPageAsync(int index);
+
+    /// <summary>
     ///     Gets the URL of the current page.
     /// </summary>
     /// <returns>The current page URL.</returns>

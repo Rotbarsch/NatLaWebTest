@@ -16,6 +16,8 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
 {
     private IPlaywright? _playwright;
     private IBrowser? _browser;
+    private IBrowserContext? _context;
+    private readonly Dictionary<IPage, PlaywrightPage> _pages = [];
     private PlaywrightPage? _page;
     private bool _initialized = false;
 
@@ -71,8 +73,11 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         var browserMode = browserSettingsService.GetBrowserMode();
 
         _browser = await GetBrowser(browserMode);
+        _context = await _browser.NewContextAsync();
+        var page = await _context.NewPageAsync();
+        _page = new PlaywrightPage(page);
+        _pages.Add(page, _page);
         _initialized = true;
-        _page = new PlaywrightPage(await _browser.NewPageAsync());
 
         Assertions.SetDefaultExpectTimeout(browserSettingsService.GetDefaultExpectTimeout());
         Assertions.SetDefaultExpectToPassTimeout(browserSettingsService.GetDefaultExpectToPassTimeout());
@@ -83,6 +88,69 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     public async Task NavigateToAsync(string url)
     {
         await CurrentPage.GotoAsync(url);
+    }
+
+    /// <inheritdoc />
+    public async Task SwitchToPageAsync(string title)
+    {
+        ArgumentNullException.ThrowIfNull(title);
+
+        var pages = GetOpenPages();
+        var matches = await Task.WhenAll(pages.Select(async page =>
+            (Page: page, Title: await page.TitleAsync())));
+        var matchingPages = matches
+            .Where(match => string.Equals(match.Title, title, StringComparison.Ordinal))
+            .Select(match => match.Page)
+            .ToArray();
+
+        if (matchingPages.Length == 0)
+        {
+            throw new InvalidOperationException($"No open page has the title '{title}'.");
+        }
+
+        if (matchingPages.Length > 1)
+        {
+            throw new InvalidOperationException($"More than one open page has the title '{title}'. Select a page by index instead.");
+        }
+
+        _page = GetOrCreatePage(matchingPages[0]);
+    }
+
+    /// <inheritdoc />
+    public Task SwitchToPageAsync(int index)
+    {
+        var pages = GetOpenPages();
+        if (index < 0 || index >= pages.Length)
+        {
+            var message = pages.Length == 0
+                ? "No open pages are available."
+                : $"Page index must be between 0 and {pages.Length - 1}; found {pages.Length} open page(s).";
+            throw new ArgumentOutOfRangeException(nameof(index), index, message);
+        }
+
+        _page = GetOrCreatePage(pages[index]);
+        return Task.CompletedTask;
+    }
+
+    private IPage[] GetOpenPages()
+    {
+        if (_context is null || !_initialized)
+        {
+            throw new InvalidOperationException("Browser context is not available.");
+        }
+
+        return _context.Pages.Where(page => !page.IsClosed).ToArray();
+    }
+
+    private PlaywrightPage GetOrCreatePage(IPage page)
+    {
+        if (!_pages.TryGetValue(page, out var playwrightPage))
+        {
+            playwrightPage = new PlaywrightPage(page);
+            _pages.Add(page, playwrightPage);
+        }
+
+        return playwrightPage;
     }
 
     /// <inheritdoc />

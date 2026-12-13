@@ -27,6 +27,18 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     }
 
     /// <inheritdoc />
+    public async Task SwitchToPageAsync(string title)
+    {
+        await playwrightService.SwitchToPageAsync(title);
+    }
+
+    /// <inheritdoc />
+    public async Task SwitchToPageAsync(int index)
+    {
+        await playwrightService.SwitchToPageAsync(index);
+    }
+
+    /// <inheritdoc />
     public void StoreCurrentUrl(string variableName)
     {
         var currentUrl = playwrightService.GetCurrentUrl();

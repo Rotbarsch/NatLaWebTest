@@ -24,6 +24,15 @@ Scenario: Navigate and verify a page
 See the [NatLaWebTest.Demo project](./NatLaWebTest.Demo) for more examples and the full listing of [implemented bindings](https://github.com/Rotbarsch/NatLaWebTest/wiki/Bindings).
 The common bindings for variables and assertions are documented in the [Rotbarsch.Reqnroll.BaseBindings wiki](https://github.com/Rotbarsch/Rotbarsch.Reqnroll.BaseBindings/wiki/Bindings).
 
+When a site opens multiple pages, switch between the open pages by their exact title or their zero-based index (in page creation order):
+
+```gherkin
+When the browser switches to page with title 'Checkout'
+When the browser switches to page at index 0
+```
+
+A title must identify exactly one open page; use an index if multiple pages share a title.
+
 ## Advantages of using NatLaWebTest
 - **Natural Language**: Write browser tests in readable Gherkin scenarios that are accessible to non-technical team members.
 - **Version control compatible**: Store test scenarios and browser configuration in standard text and JSON files.
