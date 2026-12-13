@@ -136,4 +136,29 @@ public class HtmlElementAssertionsBindings(IHtmlElementAssertionDriver htmlEleme
     {
         await htmlElementAssertionDriver.AssertElementDoesNotHaveClassAsync(elementSelector, className);
     }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector has the specified inner text.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="innerText">The expected inner text.</param>
+    [Then("the element '(.*)' has inner text '(.*)'")]
+    [Then("the element '(.*)' has the following inner text:")]
+    public async Task AssertElementHasInnerText(string elementSelector, string innerText)
+    {
+        await htmlElementAssertionDriver.AssertElementHasInnerText(elementSelector, innerText);
+    }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector does not have the specified inner text.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="innerText">The inner text that must not match.</param>
+    [Then("the element '(.*)' does not have inner text '(.*)'")]
+    [Then("the element '(.*)' does not have the following inner text:")]
+    public async Task AssertElementDoesNotHaveInnerText(string elementSelector, string innerText)
+    {
+        await htmlElementAssertionDriver.AssertElementDoesNotHaveInnerText(elementSelector, innerText);
+    }
+
 }

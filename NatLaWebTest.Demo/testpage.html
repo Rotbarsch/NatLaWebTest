@@ -135,6 +135,11 @@
         <output class="state" id="buttonState">Clicked 0 times</output>
       </div>
       <div class="control">
+        <span class="group-label">Click modifiers</span>
+        <button id="modifierButton" type="button">Click with modifiers</button>
+        <output class="state" id="clickModifiersState">No click yet</output>
+      </div>
+      <div class="control">
         <span class="group-label">Submit</span>
         <button type="submit">Submit demo form</button>
         <output class="state" id="submitState">Not submitted</output>
@@ -226,6 +231,45 @@
     clicks++;
     setState(document.getElementById("buttonState"), `Clicked ${clicks} time(s)`);
   });
+
+  const modifierButton = document.getElementById("modifierButton");
+  const clickModifiersState = document.getElementById("clickModifiersState");
+  let pendingClick = null;
+  const reportModifierClick = (event, clickType) => {
+    const modifiers = [
+      event.altKey && "ALT",
+      event.shiftKey && "SHIFT",
+      event.ctrlKey && "CTRL"
+    ].filter(Boolean);
+    const button = ["LEFT", "MIDDLE", "RIGHT"][event.button];
+    const action = `${modifiers.length ? `${modifiers.join(" + ")} + ` : ""}${button} ${clickType}`;
+    setState(clickModifiersState, action);
+  };
+  modifierButton.addEventListener("mouseup", event => {
+    const key = `${event.button}:${event.altKey}:${event.shiftKey}:${event.ctrlKey}`;
+    if (pendingClick && pendingClick.key === key) {
+      clearTimeout(pendingClick.timeout);
+      pendingClick = null;
+      reportModifierClick(event, "DOUBLE CLICKED");
+      return;
+    }
+
+    if (pendingClick) {
+      clearTimeout(pendingClick.timeout);
+      reportModifierClick(pendingClick.event, "CLICKED");
+    }
+
+    pendingClick = {
+      key,
+      event,
+      timeout: setTimeout(() => {
+        reportModifierClick(event, "CLICKED");
+        pendingClick = null;
+      }, 250)
+    };
+  });
+  modifierButton.addEventListener("auxclick", event => event.preventDefault());
+  modifierButton.addEventListener("contextmenu", event => event.preventDefault());
 
   document.getElementById("demoForm").addEventListener("submit", event => {
     event.preventDefault();

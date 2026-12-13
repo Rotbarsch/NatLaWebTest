@@ -56,4 +56,14 @@ public interface IHtmlElementAssertionDriver
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="className">The class name.</param>
     Task AssertElementDoesNotHaveClassAsync(string elementSelector, string className);
+
+    /// <summary>Asserts that an element matching the selector has the specified inner text.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="innerText">The expected inner text.</param>
+    Task AssertElementHasInnerText(string elementSelector, string innerText);
+
+    /// <summary>Asserts that an element matching the selector does not have the specified inner text.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="innerText">The inner text that must not match.</param>
+    Task AssertElementDoesNotHaveInnerText(string elementSelector, string innerText);
 }

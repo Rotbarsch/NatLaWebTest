@@ -11,6 +11,7 @@ public interface IHtmlElementLocatorService
     ///     Gets a Playwright locator for the specified selector.
     /// </summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="checkSingleElement">Throw exception if selector matches less/more than exactly one element.</param>
     /// <returns>The Playwright locator for matching elements.</returns>
-    ILocator GetElementLocator(string elementSelector);
+    Task<ILocator> GetElementLocator(string elementSelector, bool checkSingleElement = true);
 }
