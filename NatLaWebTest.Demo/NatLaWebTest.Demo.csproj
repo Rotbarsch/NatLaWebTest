@@ -7,8 +7,8 @@
 
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
+		<TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
 	</PropertyGroup>
-
 
 	<ItemGroup>
 		<None Include="../THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />

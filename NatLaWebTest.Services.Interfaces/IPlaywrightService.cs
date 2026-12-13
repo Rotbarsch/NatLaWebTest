@@ -1,4 +1,4 @@
-﻿using Microsoft.Playwright;
+﻿using NatLaWebTest.Core.Contracts.BrowserManagement;
 
 namespace NatLaWebTest.Services.Interfaces;
 
@@ -7,6 +7,11 @@ namespace NatLaWebTest.Services.Interfaces;
 /// </summary>
 public interface IPlaywrightService
 {
+    /// <summary>
+    ///     Gets the current Playwright page. Throws when the browser is not initialized.
+    /// </summary>
+    PlaywrightPage CurrentPage { get; }
+
     /// <summary>
     ///     Initializes Playwright and creates a configured browser and page.
     /// </summary>
@@ -29,11 +34,6 @@ public interface IPlaywrightService
     /// </summary>
     /// <returns>The current page title.</returns>
     Task<string> GetPageTitleAsync();
-
-    /// <summary>
-    ///     Gets the current Playwright page. Throws when the browser is not initialized.
-    /// </summary>
-    IPage CurrentPage { get; }
 
     /// <summary>Types text through the browser page's keyboard.</summary>
     /// <param name="input">The text to type.</param>
