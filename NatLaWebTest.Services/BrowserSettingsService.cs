@@ -1,6 +1,6 @@
-﻿using Rotbarsch.Reqnroll.Services;
-using NatLaWebTest.Core.Contracts.Settings;
+﻿using NatLaWebTest.Core.Contracts.Settings;
 using NatLaWebTest.Services.Interfaces;
+using Rotbarsch.Reqnroll.Services;
 
 namespace NatLaWebTest.Services;
 
@@ -43,5 +43,11 @@ public class BrowserSettingsService : GenericRotbarschReqnrollSettingsService<Na
     public float GetDefaultExpectToPassTimeout()
     {
         return Settings.DefaultExpectToPassTimeout;
+    }
+
+    /// <inheritdoc />
+    public int GetActionDebounce()
+    {
+        return Settings.ActionDebounce;
     }
 }

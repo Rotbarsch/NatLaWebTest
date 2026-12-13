@@ -43,4 +43,9 @@ public record NatLaPlayTestBrowserSettings : RotbarschReqnrollSettings
     ///     Gets or sets the default timeout in milliseconds for Playwright Expect assertions that poll until a condition passes.
     /// </summary>
     public float DefaultExpectToPassTimeout { get; set; } = 30_000;
+
+    /// <summary>
+    /// Gets or sets the delay before action execution. Useful for making test execution perceptible. Defaults to 0.
+    /// </summary>
+    public int ActionDebounce { get; set; } = 0;
 }

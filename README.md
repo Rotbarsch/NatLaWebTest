@@ -76,9 +76,14 @@ Additional settings include:
   "browserExecutablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "browserArguments": [ "--disable-gpu" ],
   "defaultExpectTimeout": 5000,
-  "defaultExpectToPassTimeout": 30000
+  "defaultExpectToPassTimeout": 30000,
+  "actionDebounce": 250
 }
 ```
+
+`defaultExpectTimeout` sets the timeout for [Playwright web-first assertions](https://playwright.dev/dotnet/docs/test-assertions). 
+`defaultExpectToPassTimeout` sets the timeout for [Playwright's `Expect.ToPassAsync`](https://playwright.dev/dotnet/docs/api/class-functionassertions#function-assertions-to-pass) retries.
+`actionDebounce` is the delay in milliseconds applied before each Gherkin step executes. It can make test execution easier to follow while debugging or demoing; the default is `0` (no delay).
 
 Do not configure both `browserExecutablePath` and `cdpEndpointUrl` at the same time. `LaunchInstalled` requires `browserExecutablePath`, and `Connect` requires `cdpEndpointUrl`.
 
