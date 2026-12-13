@@ -29,42 +29,76 @@ public class ElementInteractionBindings(IHtmlElementActionDriver htmlElementActi
         await htmlElementActionDriver.ClickElementAsync(elementSelector, click);
     }
 
+    /// <summary>
+    ///     When step: Enters the specified value into the specified element.
+    /// </summary>
+    /// <param name="value">The value to enter.</param>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
     [When("the value '(.*)' is entered into the element '(.*)'")]
     public async Task EnterValue(string value, string elementSelector)
     {
         await htmlElementActionDriver.EnterValueAsync(elementSelector, value);
     }
 
+    /// <summary>
+    ///     When step: Enters a multiline value into the specified element.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="value">The multiline value to enter.</param>
     [When("the following value is entered into the element '(.*)':")]
     public async Task EnterValueMultiline(string elementSelector, string value)
     {
         await htmlElementActionDriver.EnterValueAsync(elementSelector, value);
     }
 
+    /// <summary>
+    ///     When step: Clears the value of the specified element.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
     [When("the element '(.*)' is cleared")]
     public async Task ClearElement(string elementSelector)
     {
         await htmlElementActionDriver.ClearElementAsync(elementSelector);
     }
 
+    /// <summary>
+    ///     When step: Sets the specified checkable element to checked, unchecked, or indeterminate.
+    /// </summary>
+    /// <param name="elementName">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="checkBoxState">The checkbox state to apply.</param>
     [When("the element '(.*)' is (checked|unchecked|indeterminate)")]
     public async Task SetElementCheckState(string elementName, CheckBoxCheckState checkBoxState)
     {
         await htmlElementActionDriver.SetCheckedStateAsync(elementName, checkBoxState);
     }
 
+    /// <summary>
+    ///     When step: Selects the specified item in the specified select element.
+    /// </summary>
+    /// <param name="itemName">The item value or label to select.</param>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
     [When("the item '(.*)' is selected in element '(.*)'")]
     public async Task SelectItem(string itemName, string elementSelector)
     {
         await htmlElementActionDriver.SelectItemAsync(itemName, elementSelector);
     }
 
+    /// <summary>
+    ///     When step: Selects the specified file in the specified file input element.
+    /// </summary>
+    /// <param name="fileName">The file path to select.</param>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
     [When("the file '(.*)' is selected in element '(.*)'")]
     public async Task SelectFile(string fileName, string elementSelector)
     {
         await htmlElementActionDriver.SelectFilesAsync([fileName], elementSelector);
     }
 
+    /// <summary>
+    ///     When step: Selects the files listed in the data table in the specified file input element.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="fileNames">The data table containing file paths in a "File Name" column.</param>
     [When("the following files are selected in element '(.*)'")]
     public async Task SelectFiles(string elementSelector, DataTable fileNames)
     {
