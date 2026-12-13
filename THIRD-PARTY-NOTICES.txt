@@ -1,0 +1,88 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+---------------------------------------------
+
+
+This project depends on the following third-party software:
+
+=============================================================
+
+Reqnroll
+Copyright © Reqnroll contributors
+
+Licensed under the BSD 3-Clause License.
+https://github.com/reqnroll/Reqnroll/blob/main/LICENSE
+
+=============================================================
+
+Reqnroll.NUnit
+Copyright © Reqnroll contributors
+
+Licensed under the BSD 3-Clause License.
+https://github.com/reqnroll/Reqnroll/blob/main/LICENSE
+
+=============================================================
+
+Reqnroll.Microsoft.Extensions.DependencyInjection
+Copyright © Reqnroll contributors
+
+Licensed under the BSD 3-Clause License.
+https://github.com/reqnroll/Reqnroll/blob/main/LICENSE
+
+=============================================================
+
+Microsoft.NET.Test.Sdk
+Copyright © Microsoft
+
+Licensed under the MIT License.
+https://github.com/microsoft/msbuild/blob/main/LICENSE.txt
+
+=============================================================
+
+NUnit3TestAdapter
+Copyright © NUnit contributors
+
+Licensed under the MIT License.
+https://github.com/nunit/nunit3-vs-adapter/blob/master/LICENSE.txt
+
+=============================================================
+
+Newtonsoft.Json
+Copyright © James Newton-King
+
+Licensed under the MIT License.
+https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md
+
+=============================================================
+
+NUnit
+Copyright © NUnit contributors
+
+Licensed under the MIT License.
+https://github.com/nunit/nunit/blob/master/LICENSE.txt
+
+=============================================================
+
+Microsoft.Extensions.DependencyInjection.Abstractions
+Copyright © Microsoft
+
+Licensed under the MIT License.
+https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+
+=============================================================
+
+Microsoft.Playwright
+Copyright © Microsoft Corporation
+
+Licensed under the MIT License.
+https://github.com/microsoft/playwright-dotnet/blob/main/LICENSE
+
+=============================================================
+
+Playwright Core
+Portions Copyright © Microsoft Corporation
+Portions Copyright © 2017 Google Inc.
+
+Licensed under the Apache License, Version 2.0.
+https://github.com/microsoft/playwright/blob/main/LICENSE
+
+=============================================================

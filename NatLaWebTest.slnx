@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="NatLaWebTest.Core.Contracts/NatLaWebTest.Core.Contracts.csproj" Id="f69365e3-d296-40a7-be78-f5caf20ca262" />
+    <Project Path="NatLaWebTest.Core/NatLaWebTest.Core.csproj" Id="e9120ad3-1c1e-45fa-aef8-64126c93a264" />
+  </Folder>
+  <Folder Name="/Demo/">
+    <Project Path="NatLaWebTest.Demo/NatLaWebTest.Demo.csproj" Id="c0acf4c6-8d29-4720-84d6-b3ae62a667f7" />
+  </Folder>
+  <Folder Name="/Drivers/">
+    <Project Path="NatLaWebTest.Drivers.Interfaces/NatLaWebTest.Drivers.Interfaces.csproj" Id="aeca88fd-af59-4c07-88ff-07de1a94592a" />
+    <Project Path="NatLaWebTest.Drivers/NatLaWebTest.Drivers.csproj" Id="925f992b-81a9-4426-acd6-74797a68ec41" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="NatLaWebTest.Services.Interfaces/NatLaWebTest.Services.Interfaces.csproj" Id="ca5f1902-a6ec-45bc-9a98-e462af3b8f13" />
+    <Project Path="NatLaWebTest.Services/NatLaWebTest.Services.csproj" Id="a44abd8a-293b-4e50-8324-9e101f80b833" />
+  </Folder>
+  <Project Path="NatLaWebTest.Bindings/NatLaWebTest.Bindings.csproj" Id="0bad052c-db9b-42e6-99f6-5a97fd47c4f1" />
+</Solution>
