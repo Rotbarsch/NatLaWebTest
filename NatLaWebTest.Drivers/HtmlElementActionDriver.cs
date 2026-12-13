@@ -84,13 +84,13 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     }
 
     /// <summary>Selects an item in an HTML select element.</summary>
-    /// <param name="itemName">The item value or label to select.</param>
+    /// <param name="itemNames">The item values or labels to select.</param>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <returns>A task that represents the asynchronous selection operation.</returns>
-    public async Task SelectItemAsync(string itemName, string elementSelector)
+    public async Task SelectItemsAsync(IEnumerable<string> itemNames, string elementSelector)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.SelectOptionAsync(itemName);
+        await element.SelectOptionAsync(itemNames);
     }
 
     /// <summary>Selects files for an HTML file input element.</summary>
@@ -101,5 +101,16 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
         await element.SetInputFilesAsync(list);
+    }
+
+    /// <summary>Hovers over an HTML element for the specified duration.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="seconds">The number of seconds to keep the pointer over the element.</param>
+    /// <returns>A task that represents the asynchronous hover operation.</returns>
+    public async Task HoverElementAsync(string elementSelector, double seconds)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.HoverAsync();
+        await Task.Delay(TimeSpan.FromSeconds(seconds));
     }
 }

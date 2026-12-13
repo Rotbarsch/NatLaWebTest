@@ -28,12 +28,17 @@ public interface IHtmlElementActionDriver
     Task SetCheckedStateAsync(string elementName, CheckBoxCheckState checkBoxState);
 
     /// <summary>Selects an item in an HTML select element.</summary>
-    /// <param name="itemName">The item value or label to select.</param>
+    /// <param name="itemNames">The item values or labels to select.</param>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
-    Task SelectItemAsync(string itemName, string elementSelector);
+    Task SelectItemsAsync(IEnumerable<string> itemNames, string elementSelector);
 
     /// <summary>Selects files for an HTML file input element.</summary>
     /// <param name="list">The file paths to select.</param>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     Task SelectFilesAsync(List<string> list, string elementSelector);
+
+    /// <summary>Hovers over an HTML element for the specified duration.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="seconds">The number of seconds to keep the pointer over the element.</param>
+    Task HoverElementAsync(string elementSelector, double seconds);
 }
