@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using NatLaWebTest.Core.Contracts;
 using NatLaWebTest.Core.Contracts.MouseClickAction;
 using NatLaWebTest.Drivers.Extensions;
 using NatLaWebTest.Drivers.Interfaces;
@@ -19,7 +20,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="click">The mouse button, modifiers, and click type to use.</param>
     /// <returns>A task that represents the asynchronous click operation.</returns>
-    public async Task ClickElement(string elementSelector, MouseClick click)
+    public async Task ClickElementAsync(string elementSelector, MouseClick click)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
 
@@ -45,5 +46,41 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
         }
     }
 
-    
+    public async Task EnterValueAsync(string elementSelector, string value)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.FillAsync(value);
+    }
+
+    public async Task ClearElementAsync(string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.ClearAsync();
+    }
+
+    public async Task SetCheckedStateAsync(string elementSelector, CheckBoxCheckState checkBoxState)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+
+        if (checkBoxState == CheckBoxCheckState.Indeterminate)
+        {
+            await element.EvaluateAsync("(el)=>el.indeterminate = true");
+        }
+        else
+        {
+            await element.SetCheckedAsync(checkBoxState == CheckBoxCheckState.Checked);
+        }
+    }
+
+    public async Task SelectItemAsync(string itemName, string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.SelectOptionAsync(itemName);
+    }
+
+    public async Task SelectFilesAsync(List<string> list, string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.SetInputFilesAsync(list);
+    }
 }

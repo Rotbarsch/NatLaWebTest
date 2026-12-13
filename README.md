@@ -97,39 +97,6 @@ Environment-specific settings can be loaded with `additionalConfigurationFiles`.
 
 Keep secrets and machine-specific overrides in an additional configuration file that is excluded from source control.
 
-## Implemented Bindings
-
-### Browser setup and navigation
-- Prepare the browser with `Given the browser is prepared`.
-- Navigate with `When the browser navigates to '(.*)'`.
-- Store the current URL or page title in a variable.
-
-### Element interactions
-- Click an element with `When the element '(.*)' is '(.*)'`.
-- Supported click descriptions include `LEFT CLICKED`, `RIGHT DOUBLE CLICKED`, `MIDDLE CLICKED`, and modifier combinations such as `ALT + SHIFT + RIGHT DOUBLE CLICKED`.
-- Click syntax is case-insensitive.
-
-### Element assertions
-Use `Then` steps to assert whether an element:
-- exists or does not exist;
-- is visible or is not visible;
-- is checked or is not checked;
-- is enabled or is not enabled;
-- has or does not have an attribute;
-- has or does not have a CSS class;
-- has or does not have specified inner text.
-
-Example:
-
-```gherkin
-Then the element '#submitButton' exists
-And the element '#submitButton' is enabled
-And the element '#submitButton' has inner text 'Submit'
-When the element '#submitButton' is 'LEFT CLICKED'
-```
-
-CSS selectors and Playwright locator selectors are accepted as element selectors.
-
 ## Variables
 NatLaWebTest uses the shared variable system provided by [Rotbarsch.Reqnroll.BaseBindings](https://github.com/Rotbarsch/Rotbarsch.Reqnroll.BaseBindings).
 Variables in parameters, indicated by single quotes in binding expressions, use the `$(variableName)` syntax.
