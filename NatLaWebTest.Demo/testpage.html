@@ -146,6 +146,13 @@
         <output class="state" id="clickModifiersState">No click yet</output>
       </div>
       <div class="control">
+        <span class="group-label">Browser dialogs</span>
+        <button id="alertDialogButton" type="button">Open alert</button>
+        <button id="confirmDialogButton" type="button">Open confirm</button>
+        <button id="promptDialogButton" type="button">Open prompt</button>
+        <button id="beforeUnloadDialogButton" type="button">Open before-unload</button>
+      </div>
+      <div class="control">
         <span class="group-label">Submit</span>
         <button type="submit">Submit demo form</button>
         <output class="state" id="submitState">Not submitted</output>
@@ -156,6 +163,7 @@
 </main>
 
 <script>
+  // @ts-nocheck
   // Bind a control's value to its own state label.
   function bindValue(inputId, outputId, format = value => value || "Empty") {
     const input = document.getElementById(inputId);
@@ -251,6 +259,23 @@
   document.getElementById("actionButton").addEventListener("click", () => {
     clicks++;
     setState(document.getElementById("buttonState"), `Clicked ${clicks} time(s)`);
+  });
+
+  document.getElementById("alertDialogButton").addEventListener("click", () => {
+    alert("Test alert message");
+  });
+  document.getElementById("confirmDialogButton").addEventListener("click", () => {
+    confirm("Test confirm message");
+  });
+  document.getElementById("promptDialogButton").addEventListener("click", () => {
+    prompt("Test prompt message", "Initial value");
+  });
+  document.getElementById("beforeUnloadDialogButton").addEventListener("click", () => {
+    window.addEventListener("beforeunload", event => {
+      event.preventDefault();
+      event.returnValue = "";
+    });
+    window.location.reload();
   });
 
   const modifierButton = document.getElementById("modifierButton");

@@ -1,7 +1,7 @@
-﻿using System.Text.RegularExpressions;
-using Microsoft.Playwright;
+﻿using Microsoft.Playwright;
 using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
+using System.Text.RegularExpressions;
 
 namespace NatLaWebTest.Drivers;
 

@@ -8,15 +8,15 @@ public enum BrowserMode
     /// <summary>
     ///     Connects to an existing browser through the Chrome DevTools Protocol.
     /// </summary>
-    Connect,
+    Connect = 0,
 
     /// <summary>
     ///     Launches the Playwright-bundled browser.
     /// </summary>
-    LaunchBundled,
+    LaunchBundled = 1,
 
     /// <summary>
     ///     Launches a browser installed at a configured executable path.
     /// </summary>
-    LaunchInstalled
+    LaunchInstalled = 2
 }

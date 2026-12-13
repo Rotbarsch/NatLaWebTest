@@ -6,11 +6,11 @@
 public enum CheckBoxCheckState
 {
     /// <summary>The element is checked.</summary>
-    Checked,
+    Checked = 0,
 
     /// <summary>The element is unchecked.</summary>
-    Unchecked,
+    Unchecked = 1,
 
     /// <summary>The element is in an indeterminate state.</summary>
-    Indeterminate
+    Indeterminate = 2
 }

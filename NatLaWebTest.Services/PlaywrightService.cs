@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using NatLaWebTest.Core.Contracts.BrowserManagement;
 using NatLaWebTest.Core.Contracts.Settings;
 using NatLaWebTest.Services.Interfaces;
 
@@ -15,11 +16,11 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
 {
     private IPlaywright? _playwright;
     private IBrowser? _browser;
-    private IPage? _page;
+    private PlaywrightPage? _page;
     private bool _initialized = false;
 
     /// <inheritdoc />
-    public IPage CurrentPage
+    public PlaywrightPage CurrentPage
     {
         get
         {
@@ -34,6 +35,8 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     /// <inheritdoc />
     public async Task SendKeyboardTypingInputAsync(string input)
     {
+
+
         await CurrentPage.Keyboard.TypeAsync(input);
     }
 
@@ -69,7 +72,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
 
         _browser = await GetBrowser(browserMode);
         _initialized = true;
-        _page = await Browser.NewPageAsync();
+        _page = new PlaywrightPage(await _browser.NewPageAsync());
 
         Assertions.SetDefaultExpectTimeout(browserSettingsService.GetDefaultExpectTimeout());
         Assertions.SetDefaultExpectToPassTimeout(browserSettingsService.GetDefaultExpectToPassTimeout());
