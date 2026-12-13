@@ -51,4 +51,10 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     {
         await playwrightService.SendKeyAsync(key);
     }
+
+    /// <inheritdoc />
+    public async Task ExecuteJavaScriptAsync(string script)
+    {
+        await playwrightService.ExecuteJavaScriptAsync(script);
+    }
 }

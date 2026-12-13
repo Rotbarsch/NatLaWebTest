@@ -36,4 +36,8 @@ public interface IPlaywrightDriver
     /// <summary>Presses a key or key combination through the browser's keyboard.</summary>
     /// <param name="key">The Playwright key name or key combination.</param>
     Task SendKeyAsync(string key);
+
+    /// <summary>Executes JavaScript in the current browser page.</summary>
+    /// <param name="script">The JavaScript code to execute.</param>
+    Task ExecuteJavaScriptAsync(string script);
 }

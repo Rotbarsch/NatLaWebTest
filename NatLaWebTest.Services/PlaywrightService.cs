@@ -94,6 +94,12 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         return await CurrentPage.TitleAsync();
     }
 
+    /// <inheritdoc />
+    public async Task ExecuteJavaScriptAsync(string script)
+    {
+        await CurrentPage.EvaluateAsync(script);
+    }
+
     /// <summary>
     ///     Creates or connects to a browser according to the configured browser mode.
     /// </summary>

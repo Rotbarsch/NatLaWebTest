@@ -42,4 +42,8 @@ public interface IPlaywrightService
     /// <summary>Presses a key or key combination through the browser page's keyboard.</summary>
     /// <param name="key">The Playwright key name or key combination.</param>
     Task SendKeyAsync(string key);
+
+    /// <summary>Executes JavaScript in the context of the current browser page.</summary>
+    /// <param name="script">The JavaScript code to execute.</param>
+    Task ExecuteJavaScriptAsync(string script);
 }
