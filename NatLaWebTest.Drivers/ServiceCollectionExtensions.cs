@@ -9,7 +9,7 @@ namespace NatLaWebTest.Drivers;
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    ///     Registers the Playwright and HTML element assertion drivers with scoped lifetimes.
+    ///     Registers the Playwright, HTML element action, assertion, and state drivers with scoped lifetimes.
     /// </summary>
     /// <param name="serviceCollection">The service collection to add the registration to.</param>
     /// <returns>The updated <see cref="IServiceCollection" />.</returns>
@@ -18,7 +18,8 @@ public static class ServiceCollectionExtensions
         serviceCollection
             .AddScoped<IPlaywrightDriver, PlaywrightDriver>()
             .AddScoped<IHtmlElementAssertionDriver, HtmlElementAssertionDriver>()
-            .AddScoped<IHtmlElementActionDriver, HtmlElementActionDriver>();
+            .AddScoped<IHtmlElementActionDriver, HtmlElementActionDriver>()
+            .AddScoped<IHtmlElementStateDriver, HtmlElementStateDriver>();
 
         return serviceCollection;
     }
