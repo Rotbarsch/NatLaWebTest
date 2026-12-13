@@ -1,10 +1,10 @@
 Feature: Element interaction
 
-Scenario: Interact with every input type on the test page
+Background:
 	Given the browser is prepared
 	When the browser navigates to '$(testPage)'
-	Then the element '#demoForm' exists
 
+Scenario: Interact with every input type on the test page
 	# Text input
 	When the value 'Hello from a text input' is entered into the element '#textInput'
 	Then the element '#textState' has inner text 'Hello from a text input'
@@ -42,15 +42,15 @@ Scenario: Interact with every input type on the test page
 	# Checkbox input
 	When the element '#checkInput' is checked
 	Then the element '#checkState' has inner text 'Checked'
-	Then the element '#checkInput' is checked
+	And the element '#checkInput' is checked
 	When the element '#checkInput' is unchecked
 	Then the element '#checkState' has inner text 'Unchecked'
-	Then the element '#checkInput' is not checked
+	And the element '#checkInput' is not checked
 
 	# Radio input
 	When the element 'input[name="radioChoice"][value="Beta"]' is checked
 	Then the element '#radioState' has inner text 'Beta'
-	Then the element 'input[name="radioChoice"][value="Beta"]' is checked
+	And the element 'input[name="radioChoice"][value="Beta"]' is checked
 
 	# Single select input
 	When the item 'Option B' is selected in element '#selectInput'
@@ -90,9 +90,9 @@ Scenario: Interact with every input type on the test page
 
 	# Multiple-file input
 	When the following files are selected in element '#filesInput'
-		| File Name       |
-		| testpage.html   |
-		| reqnroll.json   |
+		| File Name     |
+		| testpage.html |
+		| reqnroll.json |
 	Then the element '#filesState' has inner text '2 file(s): testpage.html, reqnroll.json'
 
 	# Textarea
@@ -108,3 +108,11 @@ Scenario: Interact with every input type on the test page
 		First line of the textarea
 		Second line of the textarea
 		"""
+
+Scenario: Hover over an element
+	When the element '#actionButton' is hovered on
+	And the value of CSS rule 'background-color' of element '#actionButton' is stored in variable 'hoverColor'
+	Then the value of variable 'hoverColor' equals 'rgb(25, 71, 159)'
+	When the element '#actionButton' is hovered on for '0.25' seconds
+	And the value of CSS rule 'background-color' of element '#actionButton' is stored in variable 'timedHoverColor'
+	Then the value of variable 'timedHoverColor' equals 'rgb(25, 71, 159)'

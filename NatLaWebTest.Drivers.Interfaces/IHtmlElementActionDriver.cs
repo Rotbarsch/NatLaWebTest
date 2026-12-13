@@ -36,4 +36,9 @@ public interface IHtmlElementActionDriver
     /// <param name="list">The file paths to select.</param>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     Task SelectFilesAsync(List<string> list, string elementSelector);
+
+    /// <summary>Hovers over an HTML element for the specified duration.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="seconds">The number of seconds to keep the pointer over the element.</param>
+    Task HoverElementAsync(string elementSelector, double seconds);
 }

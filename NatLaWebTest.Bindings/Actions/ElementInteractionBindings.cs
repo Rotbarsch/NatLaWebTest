@@ -30,6 +30,27 @@ public class ElementInteractionBindings(IHtmlElementActionDriver htmlElementActi
     }
 
     /// <summary>
+    ///     When step: Hovers over the specified element for the specified duration.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="seconds">The number of seconds to keep the pointer over the element.</param>
+    [When("the element '(.*)' is hovered on for '(.*)' seconds")]
+    public async Task HoverElement(string elementSelector, double seconds)
+    {
+        await htmlElementActionDriver.HoverElementAsync(elementSelector, seconds);
+    }
+
+    /// <summary>
+    ///     When step: Hovers over the specified element for one second.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    [When("the element '(.*)' is hovered on")]
+    public async Task HoverElement(string elementSelector)
+    {
+        await htmlElementActionDriver.HoverElementAsync(elementSelector, 1d);
+    }
+
+    /// <summary>
     ///     When step: Enters the specified value into the specified element.
     /// </summary>
     /// <param name="value">The value to enter.</param>

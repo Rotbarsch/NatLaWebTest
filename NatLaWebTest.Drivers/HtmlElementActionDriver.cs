@@ -102,4 +102,15 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
         await element.SetInputFilesAsync(list);
     }
+
+    /// <summary>Hovers over an HTML element for the specified duration.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="seconds">The number of seconds to keep the pointer over the element.</param>
+    /// <returns>A task that represents the asynchronous hover operation.</returns>
+    public async Task HoverElementAsync(string elementSelector, double seconds)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.HoverAsync();
+        await Task.Delay(TimeSpan.FromSeconds(seconds));
+    }
 }
