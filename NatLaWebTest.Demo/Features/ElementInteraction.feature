@@ -59,6 +59,11 @@ Scenario: Interact with every input type on the test page
 	# Multiple select input
 	When the item 'Green' is selected in element '#multiSelect'
 	Then the element '#multiSelectState' has inner text 'Green'
+	When the following items are selected in element '#multiSelect'
+		| Item Name |
+		| Red       |
+		| Blue      |
+	Then the element '#multiSelectState' has inner text 'Red, Blue'
 
 	# Date input
 	When the value '2026-12-13' is entered into the element '#dateInput'

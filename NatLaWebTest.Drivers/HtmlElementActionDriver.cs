@@ -84,13 +84,13 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     }
 
     /// <summary>Selects an item in an HTML select element.</summary>
-    /// <param name="itemName">The item value or label to select.</param>
+    /// <param name="itemNames">The item values or labels to select.</param>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <returns>A task that represents the asynchronous selection operation.</returns>
-    public async Task SelectItemAsync(string itemName, string elementSelector)
+    public async Task SelectItemsAsync(IEnumerable<string> itemNames, string elementSelector)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await element.SelectOptionAsync(itemName);
+        await element.SelectOptionAsync(itemNames);
     }
 
     /// <summary>Selects files for an HTML file input element.</summary>

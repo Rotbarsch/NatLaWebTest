@@ -101,7 +101,19 @@ public class ElementInteractionBindings(IHtmlElementActionDriver htmlElementActi
     [When("the item '(.*)' is selected in element '(.*)'")]
     public async Task SelectItem(string itemName, string elementSelector)
     {
-        await htmlElementActionDriver.SelectItemAsync(itemName, elementSelector);
+        await htmlElementActionDriver.SelectItemsAsync([itemName], elementSelector);
+    }
+
+    /// <summary>
+    ///     When step: Selects the specified item in the specified select element.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="items">The data table containing item values or labels in an "Item Name" column.</param>
+    [When("the following items are selected in element '(.*)'")]
+    public async Task SelectItems(string elementSelector, DataTable items)
+    {
+        var itemNames = items.Rows.Select(row => row["Item Name"].ToString()).ToList();
+        await htmlElementActionDriver.SelectItemsAsync(itemNames, elementSelector);
     }
 
     /// <summary>
