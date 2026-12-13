@@ -9,7 +9,7 @@
     <Authors>Rotbarsch</Authors>
     <Description>NatLaWebTest project template (Reqnroll-based Web UI testing)</Description>
 
-    <PackageTags>dotnet-new;template;reqnroll;api-testing;NatLaWebTest</PackageTags>
+    <PackageTags>dotnet-new;template;reqnroll;web-ui-testing;playwright;NatLaWebTest</PackageTags>
 	
 	<PackageReadmeFile>README.md</PackageReadmeFile>
 	<PackageIcon>icon.png</PackageIcon>

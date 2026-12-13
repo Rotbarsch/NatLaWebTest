@@ -1,4 +1,6 @@
 {
+  "browserType": "Chromium",
+  "browserMode": "LaunchBundled",
   "globalVariables": [
     {
       "name": "stage",

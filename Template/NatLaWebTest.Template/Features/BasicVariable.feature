@@ -1,7 +1,7 @@
-Feature: My first API test
+Feature: Basic browser test
 
-Scenario: Basic functionality
-	When the value '$(stage)' is stored in variable 's'
-	Then the value of variable 's' is not null
-	And the value of variable 's' equals 'Dev'
-	And the value of variable 's' does not equal 'PROD'
+Scenario: Open the NatLaWebTest repository
+	Given the browser is prepared
+	When the browser navigates to 'https://github.com/Rotbarsch/NatLaWebTest'
+	And the title of the current page is stored in variable 'pageTitle'
+	Then the value of variable 'pageTitle' contains 'NatLaWebTest'
