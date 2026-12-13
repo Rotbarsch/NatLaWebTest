@@ -18,9 +18,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     private IPage? _page;
     private bool _initialized = false;
 
-    /// <summary>
-    ///     Gets the current Playwright page. Throws when the browser is not initialized.
-    /// </summary>
+    /// <inheritdoc />
     public IPage CurrentPage
     {
         get
@@ -31,6 +29,18 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
             }
             return _page;
         }
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyboardTypingInputAsync(string input)
+    {
+        await CurrentPage.Keyboard.TypeAsync(input);
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyAsync(string key)
+    {
+        await CurrentPage.Keyboard.PressAsync(key);
     }
 
     /// <summary>

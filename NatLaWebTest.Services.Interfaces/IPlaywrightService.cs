@@ -34,4 +34,12 @@ public interface IPlaywrightService
     ///     Gets the current Playwright page. Throws when the browser is not initialized.
     /// </summary>
     IPage CurrentPage { get; }
+
+    /// <summary>Types text through the browser page's keyboard.</summary>
+    /// <param name="input">The text to type.</param>
+    Task SendKeyboardTypingInputAsync(string input);
+
+    /// <summary>Presses a key or key combination through the browser page's keyboard.</summary>
+    /// <param name="key">The Playwright key name or key combination.</param>
+    Task SendKeyAsync(string key);
 }
