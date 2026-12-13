@@ -17,6 +17,18 @@ public interface IPlaywrightDriver
     Task NavigateToAsync(string url);
 
     /// <summary>
+    ///     Switches to the open page with the specified exact title.
+    /// </summary>
+    /// <param name="title">The exact title of the page to select.</param>
+    Task SwitchToPageAsync(string title);
+
+    /// <summary>
+    ///     Switches to the open page at the specified zero-based index.
+    /// </summary>
+    /// <param name="index">The zero-based index of the page to select.</param>
+    Task SwitchToPageAsync(int index);
+
+    /// <summary>
     ///     Stores the URL of the current page in a scenario variable.
     /// </summary>
     /// <param name="variableName">The target scenario variable name.</param>
