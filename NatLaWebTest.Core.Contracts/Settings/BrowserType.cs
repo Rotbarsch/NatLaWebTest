@@ -8,5 +8,5 @@ public enum BrowserType
     /// <summary>
     ///     Uses the Chromium browser engine.
     /// </summary>
-    Chromium = 0
+    Chromium
 }

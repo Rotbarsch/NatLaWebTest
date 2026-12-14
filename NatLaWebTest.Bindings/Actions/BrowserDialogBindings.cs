@@ -1,43 +1,118 @@
-﻿using NatLaWebTest.Drivers.Interfaces;
+﻿using NatLaWebTest.Core.Contracts.BrowserDialogs;
+using NatLaWebTest.Drivers.Interfaces;
 using Reqnroll;
 
 namespace NatLaWebTest.Bindings.Actions;
 
-/// <summary>Step bindings for accepting, dismissing, and inspecting browser dialogs.</summary>
-/// <remarks>
-///     Dialog-triggering coordinated actions yield so these steps can handle the open dialog. A browser read or
-///     assertion blocked by a dialog cannot complete to reach a subsequent handling step.
-/// </remarks>
 [Binding]
 public class BrowserDialogBindings(IBrowserDialogDriver browserDialogDriver)
 {
-    /// <summary>Accepts the currently open browser dialog.</summary>
-    [When("the browser dialog is accepted")]
-    public async Task AcceptBrowserDialog()
+    [When("an alert dialog appears, accept it")]
+    public void AcceptAlertBrowserDialog()
     {
-        await browserDialogDriver.AcceptAsync();
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Alert, BrowserDialogResponseType.Accept);
     }
 
-    /// <summary>Dismisses the currently open browser dialog.</summary>
-    [When("the browser dialog is dismissed")]
-    public async Task DismissBrowserDialog()
+    [When("an alert dialog appears, dismiss it")]
+    public void DismissAlertBrowserDialog()
     {
-        await browserDialogDriver.DismissAsync();
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Alert, BrowserDialogResponseType.Dismiss);
     }
 
-    /// <summary>Accepts the currently open prompt dialog with the specified input.</summary>
-    /// <param name="input">The value to submit to the prompt.</param>
-    [When("the browser dialog is accepted with input '(.*)'")]
-    public async Task AcceptBrowserDialogWithInput(string input)
+    [When("a confirm dialog appears, accept it")]
+    public void AcceptConfirmBrowserDialog()
     {
-        await browserDialogDriver.AcceptAsync(input);
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Confirm, BrowserDialogResponseType.Accept);
     }
 
-    /// <summary>Stores the currently open dialog's message in a scenario variable.</summary>
-    /// <param name="variableName">The target scenario variable name.</param>
-    [When("the message of the browser dialog is stored in variable '(.*)'")]
-    public void StoreBrowserDialogMessage(string variableName)
+    [When("a confirm dialog appears, dismiss it")]
+    public void DismissConfirmBrowserDialog()
     {
-        browserDialogDriver.StoreMessageAsVariable(variableName);
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Confirm, BrowserDialogResponseType.Dismiss);
+    }
+
+    [When("a prompt dialog appears, accept it")]
+    public void AcceptPromptBrowserDialog()
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Prompt, BrowserDialogResponseType.Accept);
+    }
+
+    [When("a prompt dialog appears, dismiss it")]
+    public void DismissPromptBrowserDialog()
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Prompt, BrowserDialogResponseType.Dismiss);
+    }
+
+    [When("a beforeunload dialog appears, accept it")]
+    public void AcceptBeforeUnloadBrowserDialog()
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.BeforeUnload, BrowserDialogResponseType.Accept);
+    }
+
+    [When("a beforeunload dialog appears, dismiss it")]
+    public void DismissBeforeUnloadBrowserDialog()
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.BeforeUnload, BrowserDialogResponseType.Dismiss);
+    }
+
+    [When("an alert dialog appears, store its message in variable '(.*)' and accept it")]
+    public void AcceptAlertBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Alert, BrowserDialogResponseType.Accept, variableName: variableName);
+    }
+
+    [When("an alert dialog appears, store its message in variable '(.*)' and dismiss it")]
+    public void DismissAlertBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Alert, BrowserDialogResponseType.Dismiss, variableName: variableName);
+    }
+
+    [When("a confirm dialog appears, store its message in variable '(.*)' and accept it")]
+    public void AcceptConfirmBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Confirm, BrowserDialogResponseType.Accept, variableName: variableName);
+    }
+
+    [When("a confirm dialog appears, store its message in variable '(.*)' and dismiss it")]
+    public void DismissConfirmBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Confirm, BrowserDialogResponseType.Dismiss, variableName: variableName);
+    }
+
+    [When("a prompt dialog appears, store its message in variable '(.*)' and accept it")]
+    public void AcceptPromptBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Prompt, BrowserDialogResponseType.Accept, variableName: variableName);
+    }
+
+    [When("a prompt dialog appears, store its message in variable '(.*)' and dismiss it")]
+    public void DismissPromptBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Prompt, BrowserDialogResponseType.Dismiss, variableName: variableName);
+    }
+
+    [When("a beforeunload dialog appears, store its message in variable '(.*)' and accept it")]
+    public void AcceptBeforeUnloadBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.BeforeUnload, BrowserDialogResponseType.Accept, variableName: variableName);
+    }
+
+    [When("a beforeunload dialog appears, store its message in variable '(.*)' and dismiss it")]
+    public void DismissBeforeUnloadBrowserDialogWithStoredMessage(string variableName)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.BeforeUnload, BrowserDialogResponseType.Dismiss, variableName: variableName);
+    }
+
+    [When("a prompt dialog appears, accept it with the following text: '(.*)'")]
+    [When("a prompt dialog appears, accept it with the following text:")]
+    public void AcceptPromptBrowserDialogWithText(string promptInput)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Prompt, BrowserDialogResponseType.Accept, promptInput);
+    }
+
+    [When("a prompt dialog appears, store its message in variable '(.*)' and accept it with the following text: '(.*)'")]
+    public void AcceptPromptBrowserDialogWithStoredMessageAndText(string variableName, string promptInput)
+    {
+        browserDialogDriver.SetupBrowserDialogHandling(BrowserDialogType.Prompt, BrowserDialogResponseType.Accept, promptInput, variableName);
     }
 }

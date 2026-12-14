@@ -4,57 +4,60 @@ Background:
 	Given the browser is prepared
 	When the browser navigates to '$(testPage)'
 
-Scenario: Accept an alert dialog
-	When the element '#alertDialogButton' is 'LEFT CLICKED'
-	Then a browser dialog opened
-	And the browser dialog is of type 'Alert'
-	When the message of the browser dialog is stored in variable 'dialogMessage'
-	Then the value of variable 'dialogMessage' equals 'Test alert message'
-	When the browser dialog is accepted
-	Then no browser dialog opened
+Scenario: Alert dialogs
+	When an alert dialog appears, accept it
+	And the element '#alertDialogButton' is 'LEFT CLICKED'
+	And an alert dialog appears, dismiss it
+	And the element '#alertDialogButton' is 'LEFT CLICKED'
+	And an alert dialog appears, store its message in variable 'acceptedAlertMessage' and accept it
+	And the element '#alertDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'acceptedAlertMessage' equals 'Test alert message'
+	When an alert dialog appears, store its message in variable 'dismissedAlertMessage' and dismiss it
+	And the element '#alertDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'dismissedAlertMessage' equals 'Test alert message'
 
-Scenario: Accept an alert created without an explicit click
-	When the following JavaScript is executed:
+Scenario: Confirm dialogs
+	When a confirm dialog appears, accept it
+	And the element '#confirmDialogButton' is 'LEFT CLICKED'
+	And a confirm dialog appears, dismiss it
+	And the element '#confirmDialogButton' is 'LEFT CLICKED'
+	And a confirm dialog appears, store its message in variable 'acceptedConfirmMessage' and accept it
+	And the element '#confirmDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'acceptedConfirmMessage' equals 'Test confirm message'
+	When a confirm dialog appears, store its message in variable 'dismissedConfirmMessage' and dismiss it
+	And the element '#confirmDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'dismissedConfirmMessage' equals 'Test confirm message'
+
+Scenario: Prompt dialogs
+	When a prompt dialog appears, accept it
+	And the element '#promptDialogButton' is 'LEFT CLICKED'
+	And a prompt dialog appears, dismiss it
+	And the element '#promptDialogButton' is 'LEFT CLICKED'
+	And a prompt dialog appears, store its message in variable 'acceptedPromptMessage' and accept it
+	And the element '#promptDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'acceptedPromptMessage' equals 'Test prompt message'
+	When a prompt dialog appears, store its message in variable 'dismissedPromptMessage' and dismiss it
+	And the element '#promptDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'dismissedPromptMessage' equals 'Test prompt message'
+	When a prompt dialog appears, accept it with the following text: 'Accepted prompt text'
+	And the element '#promptDialogButton' is 'LEFT CLICKED'
+	And a prompt dialog appears, accept it with the following text:
 		"""
-		alert('Script alert message');
+		Accepted prompt text from a doc string
 		"""
-	Then a browser dialog opened
-	And the browser dialog is of type 'Alert'
-	When the message of the browser dialog is stored in variable 'dialogMessage'
-	Then the value of variable 'dialogMessage' equals 'Script alert message'
-	When the browser dialog is accepted
-	Then no browser dialog opened
+	And the element '#timedPromptDialogButton' is 'LEFT CLICKED'
+	And a prompt dialog appears, store its message in variable 'acceptedPromptInputMessage' and accept it with the following text: 'Accepted prompt input'
+	And the element '#promptDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'acceptedPromptInputMessage' equals 'Test prompt message'
 
-Scenario: Dismiss a confirm dialog
-	When the element '#confirmDialogButton' is 'LEFT CLICKED'
-	Then a browser dialog opened
-	And the browser dialog is of type 'Confirm'
-	When the message of the browser dialog is stored in variable 'dialogMessage'
-	Then the value of variable 'dialogMessage' equals 'Test confirm message'
-	When the browser dialog is dismissed
-	Then no browser dialog opened
-
-Scenario: Accept a prompt created by a timer
-	When the element '#timedPromptDialogButton' is 'LEFT CLICKED'
-	Then a browser dialog opened
-	And the browser dialog is of type 'Prompt'
-	When the message of the browser dialog is stored in variable 'dialogMessage'
-	Then the value of variable 'dialogMessage' equals 'Timed prompt message'
-	When the browser dialog is accepted with input 'Timed input'
-	Then no browser dialog opened
-
-Scenario: Accept a prompt dialog with input
-	When the element '#promptDialogButton' is 'LEFT CLICKED'
-	Then a browser dialog opened
-	And the browser dialog is of type 'Prompt'
-	When the message of the browser dialog is stored in variable 'dialogMessage'
-	Then the value of variable 'dialogMessage' equals 'Test prompt message'
-	When the browser dialog is accepted with input 'Prompt input'
-	Then no browser dialog opened
-
-Scenario: Accept a before-unload dialog
-	When the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
-	Then a browser dialog opened
-	And the browser dialog is of type 'BeforeUnload'
-	When the browser dialog is accepted
-	Then no browser dialog opened
+Scenario: Before-unload dialogs
+	When a beforeunload dialog appears, accept it
+	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
+	And a beforeunload dialog appears, dismiss it
+	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
+	And a beforeunload dialog appears, store its message in variable 'acceptedBeforeUnloadMessage' and accept it
+	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'acceptedBeforeUnloadMessage' equals ''
+	When a beforeunload dialog appears, store its message in variable 'dismissedBeforeUnloadMessage' and dismiss it
+	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
+	Then the value of variable 'dismissedBeforeUnloadMessage' equals ''

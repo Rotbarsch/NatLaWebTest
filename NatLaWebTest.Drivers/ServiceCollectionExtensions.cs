@@ -19,8 +19,8 @@ public static class ServiceCollectionExtensions
             .AddScoped<IPlaywrightDriver, PlaywrightDriver>()
             .AddScoped<IHtmlElementAssertionDriver, HtmlElementAssertionDriver>()
             .AddScoped<IHtmlElementActionDriver, HtmlElementActionDriver>()
-            .AddScoped<IHtmlElementStateDriver, HtmlElementStateDriver>()
-            .AddScoped<IBrowserDialogDriver, BrowserDialogDriver>();
+            .AddScoped<IBrowserDialogDriver, BrowserDialogDriver>()
+            .AddScoped<IHtmlElementStateDriver, HtmlElementStateDriver>();
 
         return serviceCollection;
     }
