@@ -9,7 +9,7 @@ namespace NatLaWebTest.Core.Contracts.BrowserManagement;
 public class PlaywrightPage
 {
     private readonly IPage _page;
-    public Action<PlaywrightBrowserDialog> DialogAction { get; set; }
+    public Func<PlaywrightBrowserDialog, Task> DialogAction { get; set; }
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="PlaywrightPage" /> class.
@@ -19,22 +19,22 @@ public class PlaywrightPage
     {
         _page = page;
 
-        DialogAction = (d) =>
+        DialogAction = async (d) =>
         {
             // Default behavior of Playwright
             if (d.DialogType == BrowserDialogType.BeforeUnload)
             {
-                d.AcceptAsync().GetAwaiter().GetResult();
+                await d.AcceptAsync();
             }
             else
             {
-                d.DismissAsync().GetAwaiter().GetResult();
+                await d.DismissAsync();
             }
         };
 
-        _page.Dialog += (_, dialog) =>
+        _page.Dialog += async (_, dialog) =>
         {
-            DialogAction.Invoke(new PlaywrightBrowserDialog(dialog));
+            await DialogAction.Invoke(new PlaywrightBrowserDialog(dialog));
         };
     }
 
