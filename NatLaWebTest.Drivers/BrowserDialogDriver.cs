@@ -6,8 +6,17 @@ using Rotbarsch.Reqnroll.Services.Interfaces;
 
 namespace NatLaWebTest.Drivers;
 
+/// <summary>
+///     Configures browser-dialog handling for Playwright page actions.
+/// </summary>
+/// <remarks>
+///     Initializes a new instance of the <see cref="BrowserDialogDriver" /> class.
+/// </remarks>
+/// <param name="playwrightService">Service used to access the current browser page.</param>
+/// <param name="variableService">Service used to store scenario variables.</param>
 public class BrowserDialogDriver(IPlaywrightService playwrightService, IVariableService variableService) : IBrowserDialogDriver
 {
+    /// <inheritdoc />
     public void SetupBrowserDialogHandling(BrowserDialogType dialogType, BrowserDialogResponseType responseType,
         string? promptInput = null, string? variableName = null)
     {

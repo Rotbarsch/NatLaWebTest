@@ -9,6 +9,10 @@ namespace NatLaWebTest.Core.Contracts.BrowserManagement;
 public class PlaywrightPage
 {
     private readonly IPage _page;
+
+    /// <summary>
+    ///     Gets or sets the action invoked when a browser dialog opens.
+    /// </summary>
     public Func<PlaywrightBrowserDialog, Task> DialogAction { get; set; }
 
     /// <summary>
