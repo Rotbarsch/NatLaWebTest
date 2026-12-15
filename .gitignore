@@ -420,3 +420,5 @@ FodyWeavers.xsd
 # Ignore compiled feature files
 
 *.feature.cs
+/Demo/NatLaWebTest.Demo.WebView/rotbarsch.reqnroll.Development.json
+/Demo/NatLaWebTest.Demo/rotbarsch.reqnroll.Development.json
