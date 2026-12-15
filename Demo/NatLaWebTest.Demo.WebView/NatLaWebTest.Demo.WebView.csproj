@@ -41,7 +41,7 @@
 
 
 	<ItemGroup>
-		<ReqnrollFeatureFile Include="..\NatLaWebTest.Demo\Features\*.feature">
+		<ReqnrollFeatureFile Include="..\NatLaWebTest.Demo.Chromium\Features\*.feature">
 			<Link>Features\%(Filename)%(Extension)</Link>
 		</ReqnrollFeatureFile>
 	</ItemGroup>

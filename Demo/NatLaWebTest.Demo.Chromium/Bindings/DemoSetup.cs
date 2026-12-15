@@ -1,7 +1,7 @@
 ﻿using Reqnroll;
 using Rotbarsch.Reqnroll.Services.Interfaces;
 
-namespace NatLaWebTest.Demo.Bindings;
+namespace NatLaWebTest.Demo.Chromium.Bindings;
 
 /// <summary>
 ///     Provides demo-specific setup for browser scenarios.
@@ -22,6 +22,6 @@ public class DemoSetup(IVariableService variableService)
         var currentDir = Directory.GetCurrentDirectory();
         var testPagePath = Path.Join(currentDir, "testpage.html");
 
-        variableService.SetVariable("testPage",testPagePath);
-    }   
+        variableService.SetVariable("testPage", testPagePath);
+    }
 }

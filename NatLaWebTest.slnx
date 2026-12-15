@@ -4,12 +4,12 @@
     <Project Path="NatLaWebTest.Core/NatLaWebTest.Core.csproj" Id="e9120ad3-1c1e-45fa-aef8-64126c93a264" />
   </Folder>
   <Folder Name="/Demo/">
+    <Project Path="Demo/NatLaWebTest.Demo.Chromium/NatLaWebTest.Demo.Chromium.csproj" />
     <Project Path="Demo/NatLaWebTest.Demo.Edge/NatLaWebTest.Demo.Edge.csproj" />
     <Project Path="Demo/NatLaWebTest.Demo.Firefox/NatLaWebTest.Demo.Firefox.csproj" Id="3f4841db-bd41-442d-9fd4-4e81b80bc6de" />
     <Project Path="Demo/NatLaWebTest.Demo.WebKit/NatLaWebTest.Demo.WebKit.csproj" Id="8d3d1857-114e-4be2-903f-ceeefd204523" />
     <Project Path="Demo/NatLaWebTest.Demo.WebView/NatLaWebTest.Demo.WebView.csproj" Id="9dd5ff0c-933e-4ed3-95d1-b7025de39548" />
     <Project Path="Demo/NatLaWebTest.Demo.WebViewApplication/NatLaWebTest.Demo.WebViewApplication.csproj" />
-    <Project Path="Demo/NatLaWebTest.Demo/NatLaWebTest.Demo.csproj" />
   </Folder>
   <Folder Name="/Demo/SharedItems/">
     <File Path="NatLaWebTest.Demo/testpage.html" />
