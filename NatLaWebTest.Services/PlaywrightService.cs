@@ -45,18 +45,6 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     }
 
     /// <inheritdoc />
-    public async Task SendKeyboardTypingInputAsync(string input)
-    {
-        await CurrentPage.Keyboard.TypeAsync(input);
-    }
-
-    /// <inheritdoc />
-    public async Task SendKeyAsync(string key)
-    {
-        await CurrentPage.Keyboard.PressAsync(key);
-    }
-
-    /// <inheritdoc />
     public async Task InitializeAsync()
     {
         _browserInitializer = BrowserManagerFactory.GetBrowserInitializer(NatLaBrowserSettings);
@@ -139,6 +127,18 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     public async Task<string> GetPageTitleAsync()
     {
         return await CurrentPage.TitleAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyboardTypingInputAsync(string input)
+    {
+        await CurrentPage.Keyboard.TypeAsync(input);
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyAsync(string key)
+    {
+        await CurrentPage.Keyboard.PressAsync(key);
     }
 
     /// <inheritdoc />

@@ -21,7 +21,7 @@ Scenario: Navigate and verify a page
     And the element 'h1' is visible
 ```
 
-See the [NatLaWebTest.Demo project](./NatLaWebTest.Demo) for more examples and the full listing of [implemented bindings](https://github.com/Rotbarsch/NatLaWebTest/wiki/Bindings).
+See the [Demo projects](./Demo) for more examples and the full listing of [implemented bindings](https://github.com/Rotbarsch/NatLaWebTest/wiki/Bindings).
 The common bindings for variables and assertions are documented in the [Rotbarsch.Reqnroll.BaseBindings wiki](https://github.com/Rotbarsch/Rotbarsch.Reqnroll.BaseBindings/wiki/Bindings).
 
 When a site opens multiple pages, switch between the open pages by their exact title or their zero-based index (in page creation order):

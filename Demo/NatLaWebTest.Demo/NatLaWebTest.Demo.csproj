@@ -11,7 +11,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None Include="../THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+		<None Include="../../THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -22,10 +22,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\NatLaWebTest.Bindings\NatLaWebTest.Bindings.csproj" />
+		<ProjectReference Include="..\..\NatLaWebTest.Bindings\NatLaWebTest.Bindings.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Update="rotbarsch.reqnroll.Development.json">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 		<None Update="rotbarsch.reqnroll.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>

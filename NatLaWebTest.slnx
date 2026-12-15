@@ -4,9 +4,17 @@
     <Project Path="NatLaWebTest.Core/NatLaWebTest.Core.csproj" Id="e9120ad3-1c1e-45fa-aef8-64126c93a264" />
   </Folder>
   <Folder Name="/Demo/">
-    <Project Path="NatLaWebTest.Demo/NatLaWebTest.Demo.csproj" Id="c0acf4c6-8d29-4720-84d6-b3ae62a667f7" />
+    <Project Path="Demo/NatLaWebTest.Demo.Edge/NatLaWebTest.Demo.Edge.csproj" />
+    <Project Path="Demo/NatLaWebTest.Demo.WebView/NatLaWebTest.Demo.WebView.csproj" Id="9dd5ff0c-933e-4ed3-95d1-b7025de39548" />
+    <Project Path="Demo/NatLaWebTest.Demo.WebViewApplication/NatLaWebTest.Demo.WebViewApplication.csproj" />
+    <Project Path="Demo/NatLaWebTest.Demo/NatLaWebTest.Demo.csproj" />
+  </Folder>
+  <Folder Name="/Demo/SharedItems/">
+    <File Path="NatLaWebTest.Demo/testpage.html" />
   </Folder>
   <Folder Name="/Drivers/">
+    <File Path="NatLaWebTest.Demo.WebViewApplication/MainWindow.xaml" />
+    <File Path="NatLaWebTest.Demo.WebViewApplication/MainWindow.xaml.cs" />
     <Project Path="NatLaWebTest.Drivers.Interfaces/NatLaWebTest.Drivers.Interfaces.csproj" Id="aeca88fd-af59-4c07-88ff-07de1a94592a" />
     <Project Path="NatLaWebTest.Drivers/NatLaWebTest.Drivers.csproj" Id="925f992b-81a9-4426-acd6-74797a68ec41" />
   </Folder>
