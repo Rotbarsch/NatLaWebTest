@@ -1,41 +1,19 @@
 ﻿using Microsoft.Playwright;
+using NatLaWebTest.Core.Contracts.BrowserDialogs;
 
 namespace NatLaWebTest.Core.Contracts.BrowserManagement;
 
 /// <summary>
-///     Wraps a Playwright page and tracks browser-dialog and coordinated-action state.
+///     Wraps a Playwright page.
 /// </summary>
 public class PlaywrightPage
 {
     private readonly IPage _page;
-    private PlaywrightBrowserDialog? _currentBrowserDialog;
-    private TaskCompletionSource<bool> _nextDialogSource = CreateDialogSource();
 
     /// <summary>
-    ///     Gets or sets the browser action that remains pending while a dialog is open.
+    ///     Gets or sets the action invoked when a browser dialog opens.
     /// </summary>
-    public Task? PendingActionTask { get; set; }
-
-    private static TaskCompletionSource<bool> CreateDialogSource() =>
-        new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-    /// <summary>Gets the currently open browser dialog.</summary>
-    /// <exception cref="InvalidOperationException">No browser dialog is currently open.</exception>
-    public PlaywrightBrowserDialog CurrentBrowserDialog
-    {
-        get
-        {
-
-            if (_currentBrowserDialog is null)
-            {
-                throw new InvalidOperationException("No browser dialog available.");
-            }
-            return _currentBrowserDialog;
-        }
-    }
-
-    /// <summary>Gets whether a browser dialog is currently open.</summary>
-    public bool HasOpenBrowserDialog => _currentBrowserDialog is not null;
+    public Func<PlaywrightBrowserDialog, Task> DialogAction { get; set; }
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="PlaywrightPage" /> class.
@@ -45,15 +23,22 @@ public class PlaywrightPage
     {
         _page = page;
 
-        _page.Dialog += (_, dialog) =>
+        DialogAction = async (d) =>
         {
-            _currentBrowserDialog = new PlaywrightBrowserDialog(dialog);
-            _nextDialogSource.TrySetResult(true);
+            // Default behavior of Playwright
+            if (d.DialogType == BrowserDialogType.BeforeUnload)
+            {
+                await d.AcceptAsync();
+            }
+            else
+            {
+                await d.DismissAsync();
+            }
         };
 
-        _page.DialogClosed += (_, _) =>
+        _page.Dialog += async (_, dialog) =>
         {
-            _currentBrowserDialog = null;
+            await DialogAction.Invoke(new PlaywrightBrowserDialog(dialog));
         };
     }
 
@@ -68,59 +53,15 @@ public class PlaywrightPage
     /// <returns>The Playwright locator for matching elements.</returns>
     public ILocator Locator(string selector) => _page.Locator(selector);
 
-    /// <summary>Waits for the next browser dialog event, or completes immediately when one is already open.</summary>
-    public Task WaitForNextDialogAsync()
-    {
-        if (_currentBrowserDialog is not null)
-        {
-            return Task.CompletedTask;
-        }
-
-        if (_nextDialogSource.Task.IsCompleted)
-        {
-            _nextDialogSource = CreateDialogSource();
-        }
-
-        return _nextDialogSource.Task;
-    }
-
-    /// <summary>Runs a browser action until it completes or a dialog opens.</summary>
-    /// <remarks>
-    ///     When a dialog opens, the action remains pending so the scenario can handle the dialog in a later step.
-    ///     Browser reads and assertions are not coordinated; if they are blocked by a dialog, the scenario cannot
-    ///     reach a later dialog-handling step until the dialog is handled.
-    /// </remarks>
-    /// <param name="action">The asynchronous browser action to run.</param>
-    public async Task CoordinateActionAsync(Func<Task> action)
-    {
-        _nextDialogSource = CreateDialogSource();
-        Task actionTask = action();
-        PendingActionTask = actionTask;
-
-        Task completedTask = await Task.WhenAny(actionTask, _nextDialogSource.Task);
-        if (completedTask == actionTask)
-        {
-            PendingActionTask = null;
-            await actionTask;
-        }
-    }
-
-    /// <summary>Navigates to a URL, yielding if navigation opens a browser dialog.</summary>
+    /// <summary>Navigates to a URL.</summary>
     /// <param name="url">The URL to navigate to.</param>
-    public async Task GotoAsync(string url) => await CoordinateActionAsync(() => _page.GotoAsync(url));
+    public async Task GotoAsync(string url) => await _page.GotoAsync(url);
 
     /// <summary>Gets the current page title.</summary>
     /// <returns>The current page title.</returns>
     public async Task<string> TitleAsync() => await _page.TitleAsync();
-    /// <summary>Evaluates JavaScript, yielding if it opens a browser dialog.</summary>
-    public Task EvaluateAsync(string script) =>
-        CoordinateActionAsync(() => _page.EvaluateAsync(script));
 
-    /// <summary>Types keyboard input, yielding if it opens a browser dialog.</summary>
-    public Task SendKeyboardTypingAsync(string input) =>
-        CoordinateActionAsync(() => _page.Keyboard.TypeAsync(input));
-
-    /// <summary>Presses a key, yielding if it opens a browser dialog.</summary>
-    public Task SendKeyAsync(string key) =>
-        CoordinateActionAsync(() => _page.Keyboard.PressAsync(key));
+    /// <summary>Evaluates JavaScript in the page.</summary>
+    /// <param name="script">The JavaScript code to evaluate.</param>
+    public Task EvaluateAsync(string script) => _page.EvaluateAsync(script);
 }

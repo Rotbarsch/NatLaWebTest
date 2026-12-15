@@ -1,4 +1,4 @@
-﻿using NatLaWebTest.Core.Contracts.BrowserManagement;
+﻿using NatLaWebTest.Core.Contracts.BrowserDialogs;
 using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
 using NUnit.Framework;
@@ -7,7 +7,7 @@ using Rotbarsch.Reqnroll.Services.Interfaces;
 namespace NatLaWebTest.Drivers;
 
 /// <summary>
-///     Provides assertions and coordinated actions for browser dialogs.
+///     Configures browser-dialog handling for Playwright page actions.
 /// </summary>
 /// <remarks>
 ///     Initializes a new instance of the <see cref="BrowserDialogDriver" /> class.
@@ -16,69 +16,31 @@ namespace NatLaWebTest.Drivers;
 /// <param name="variableService">Service used to store scenario variables.</param>
 public class BrowserDialogDriver(IPlaywrightService playwrightService, IVariableService variableService) : IBrowserDialogDriver
 {
-    /// <summary>Waits briefly for a browser dialog, then asserts that one is open.</summary>
-    public async Task AssertExistsAsync()
-    {
-        Task dialogTask = playwrightService.CurrentPage.WaitForNextDialogAsync();
-        Task timeoutTask = Task.Delay(TimeSpan.FromSeconds(5));
-        await Task.WhenAny(dialogTask, timeoutTask);
-
-        if (!playwrightService.CurrentPage.HasOpenBrowserDialog)
-        {
-            throw new AssertionException("No open browser dialog found.");
-        }
-    }
-
     /// <inheritdoc />
-    public void AssertDoesNotExist()
+    public void SetupBrowserDialogHandling(BrowserDialogType dialogType, BrowserDialogResponseType responseType,
+        string? promptInput = null, string? variableName = null)
     {
-        if (playwrightService.CurrentPage.HasOpenBrowserDialog)
+        playwrightService.CurrentPage.DialogAction = async (dialog) =>
         {
-            throw new AssertionException("An open browser dialog was found.");
-        }
-    }
+            // Make sure the dialog is handled; no matter what happens, we want to accept or dismiss it to avoid blocking the test.
+            switch (responseType)
+            {
+                case BrowserDialogResponseType.Accept:
+                    await dialog.AcceptAsync(promptInput);
+                    break;
+                case BrowserDialogResponseType.Dismiss:
+                    await dialog.DismissAsync();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(responseType), responseType, null);
+            }
 
-    /// <summary>Accepts the current dialog and waits for its triggering coordinated action to finish.</summary>
-    /// <param name="input">Optional input to submit to a prompt dialog.</param>
-    public async Task AcceptAsync(string? input = null)
-    {
-        await playwrightService.CurrentPage.CurrentBrowserDialog.AcceptAsync(input);
-        await CompletePendingActionAsync();
-    }
+            Assert.That(dialog.DialogType, Is.EqualTo(dialogType), $"Expected BrowseDialog to be {dialogType}, but was {dialog.DialogType}.");
 
-    /// <summary>Dismisses the current dialog and waits for its triggering coordinated action to finish.</summary>
-    public async Task DismissAsync()
-    {
-        await playwrightService.CurrentPage.CurrentBrowserDialog.DismissAsync();
-        await CompletePendingActionAsync();
-    }
-
-    private async Task CompletePendingActionAsync()
-    {
-        var pendingAction = playwrightService.CurrentPage.PendingActionTask;
-        if (pendingAction is null)
-        {
-            return;
-        }
-
-        await pendingAction;
-        playwrightService.CurrentPage.PendingActionTask = null;
-    }
-
-    /// <inheritdoc />
-    public void StoreMessageAsVariable(string targetVariableName)
-    {
-        var msg = playwrightService.CurrentPage.CurrentBrowserDialog.Message;
-        variableService.SetVariable(targetVariableName, msg);
-    }
-
-    /// <inheritdoc />
-    public void AssertType(BrowserDialogType dialogType)
-    {
-        var actualDialogType = playwrightService.CurrentPage.CurrentBrowserDialog.Type;
-        if (dialogType != actualDialogType)
-        {
-            throw new AssertionException($"Expected dialog type {dialogType} but got {actualDialogType}");
-        }
+            if (!string.IsNullOrEmpty(variableName))
+            {
+                variableService.SetVariable(variableName, dialog.Message);
+            }
+        };
     }
 }

@@ -8,11 +8,6 @@ namespace NatLaWebTest.Services.Interfaces;
 public interface IPlaywrightService
 {
     /// <summary>
-    ///     Gets the current Playwright page. Throws when the browser is not initialized.
-    /// </summary>
-    PlaywrightPage CurrentPage { get; }
-
-    /// <summary>
     ///     Initializes Playwright and creates a configured browser and page.
     /// </summary>
     Task InitializeAsync();
@@ -46,6 +41,11 @@ public interface IPlaywrightService
     /// </summary>
     /// <returns>The current page title.</returns>
     Task<string> GetPageTitleAsync();
+
+    /// <summary>
+    ///     Gets the current Playwright page. Throws when the browser is not initialized.
+    /// </summary>
+    PlaywrightPage CurrentPage { get; }
 
     /// <summary>Types text through the browser page's keyboard.</summary>
     /// <param name="input">The text to type.</param>

@@ -1,4 +1,4 @@
-﻿namespace NatLaWebTest.Core.Contracts.BrowserManagement;
+﻿namespace NatLaWebTest.Core.Contracts.BrowserDialogs;
 
 /// <summary>
 ///     Identifies the type of a browser dialog.
