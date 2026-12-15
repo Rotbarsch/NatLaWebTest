@@ -16,6 +16,6 @@ public class ActionDebounce(IBrowserSettingsService browserSettingsService)
     [BeforeStep]
     public async Task BeforeStep()
     {
-        await Task.Delay(browserSettingsService.GetActionDebounce());
+        await Task.Delay(browserSettingsService.GetSettings().ActionDebounce);
     }
 }
