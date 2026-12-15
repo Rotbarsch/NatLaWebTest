@@ -33,9 +33,6 @@
 		<None Update="reqnroll.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
-		<None Update="testpage.html">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
 
 	</ItemGroup>
 
@@ -43,5 +40,11 @@
 		<ReqnrollFeatureFile Include="..\NatLaWebTest.Demo\Features\*.feature">
 			<Link>Features\%(Filename)%(Extension)</Link>
 		</ReqnrollFeatureFile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="..\SharedItems\testpage.html" Link="testpage.html">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
 	</ItemGroup>
 </Project>

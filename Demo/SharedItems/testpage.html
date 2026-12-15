@@ -295,6 +295,11 @@
     const action = `${modifiers.length ? `${modifiers.join(" + ")} + ` : ""}${button} ${clickType}`;
     setState(clickModifiersState, action);
   };
+  modifierButton.addEventListener("mousedown", event => {
+    if (event.button === 1) {
+      event.preventDefault();
+    }
+  });
   modifierButton.addEventListener("mouseup", event => {
     const key = `${event.button}:${event.altKey}:${event.shiftKey}:${event.ctrlKey}`;
     if (pendingClick && pendingClick.key === key) {
