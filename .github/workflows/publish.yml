@@ -28,13 +28,13 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore -p:EnableWindowsTargeting=true
+        run: dotnet restore
 
       - name: Build
         run: dotnet build --configuration Release --no-restore -p:Version=${{ steps.version.outputs.VERSION }}
 
       - name: Pack NuGet packages
-        run: dotnet pack --configuration Release --no-build -p:ContinuousIntegrationBuild=true -p:Version=${{ steps.version.outputs.VERSION }}
+        run: dotnet pack -configuration Release --no-build -p:ContinuousIntegrationBuild=true -p:Version=${{ steps.version.outputs.VERSION }}
 
       - name: Pack Project template
         run: dotnet pack ./Template/NatLaWebTest.Template.Package.csproj --configuration Release -p:Version=${{ steps.version.outputs.VERSION }}
