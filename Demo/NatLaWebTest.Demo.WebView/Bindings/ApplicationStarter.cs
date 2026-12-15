@@ -16,7 +16,7 @@ namespace NatLaWebTest.Demo.WebView.Bindings;
 [Binding]
 public class ApplicationStarter(IVariableService variableService, IBrowserSettingsService browserSettingsService)
 {
-    private Process? process;
+    private Process? _process;
 
     /// <summary>Before-scenario hook that starts the demo application and configures its test-page variable.</summary>
     [BeforeScenario]
@@ -30,7 +30,7 @@ public class ApplicationStarter(IVariableService variableService, IBrowserSettin
         var cdp = browserSettingsService.GetSettings().CdpEndpointUrl;
         var cdpPort = cdp!.Split(":").Last();
 
-        process = Process.Start(new ProcessStartInfo
+        _process = Process.Start(new ProcessStartInfo
         {
             UseShellExecute = false,
             FileName = exePath,
@@ -45,7 +45,7 @@ public class ApplicationStarter(IVariableService variableService, IBrowserSettin
     [AfterScenario]
     public void StopApplicationUnderTest()
     {
-        process?.Kill();
+        _process?.Kill();
     }
 
 }

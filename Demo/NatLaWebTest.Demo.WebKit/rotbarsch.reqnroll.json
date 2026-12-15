@@ -1,4 +1,5 @@
 {
   "browserType": "WebKit",
-  "browserMode": "LaunchBundled" 
+  "browserMode": "LaunchBundled",
+  "actionDebounce": 150
 }

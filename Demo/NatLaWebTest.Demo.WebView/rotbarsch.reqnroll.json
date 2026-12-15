@@ -2,6 +2,7 @@
   "browserType": "Chromium",
   "browserMode": "Connect",
   "cdpEndpointUrl": "http://localhost:9222",
+  "actionDebounce": 150,
   "additionalConfigurationFiles": [
     "./rotbarsch.reqnroll.Development.json"
   ],

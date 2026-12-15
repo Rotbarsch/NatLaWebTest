@@ -15,5 +15,8 @@ public partial class MainWindow : Window
             "testpage.html"
         );
         WebView2Control.Source = new Uri("file:///" + htmlPath.Replace("\\", "/"));
+
+        CdpPort.Content = Environment.GetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS") ??
+                          "Env Variable not set";
     }
 }
