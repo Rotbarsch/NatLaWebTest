@@ -15,7 +15,7 @@ It also uses the shared bindings from [Rotbarsch.Reqnroll.BaseBindings](https://
 | |Chromium|WebKit|Firefox|
 |---|---|---|---|
 |Connect|yes|no|no|
-|LaunchBundled|yes|no|yes|
+|LaunchBundled|yes|yes|yes|
 |LaunchInstalled|yes|no|yes*|
 
 * no guarantee that all features work with installed browsers; use the Playwright-bundled browser for best compatibility.
