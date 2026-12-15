@@ -3,7 +3,7 @@ using NatLaWebTest.Core.Contracts.Settings;
 
 namespace NatLaWebTest.Services.BrowserManagement;
 
-public class ConnectBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
+public class ConnectedChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
     protected override bool OwnsBrowser => false;
 

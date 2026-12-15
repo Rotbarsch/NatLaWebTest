@@ -9,11 +9,11 @@ public static class BrowserManagerFactory
         switch (settings.BrowserMode)
         {
             case BrowserMode.Connect:
-                return new ConnectBrowserManager(settings);
+                return new ConnectedChromiumBrowserManager(settings);
             case BrowserMode.LaunchBundled:
-                return new BundledBrowserManager(settings);
+                return new BundledChromiumBrowserManager(settings);
             case BrowserMode.LaunchInstalled:
-                return new InstalledBrowserManager(settings);
+                return new InstalledChromiumBrowserManager(settings);
             default:
                 throw new ArgumentOutOfRangeException(nameof(settings.BrowserMode), settings.BrowserMode, "Unsupported browser mode.");
         }

@@ -3,7 +3,7 @@ using NatLaWebTest.Core.Contracts.Settings;
 
 namespace NatLaWebTest.Services.BrowserManagement;
 
-public class InstalledBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
+public class InstalledChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
     protected override Task<IBrowser> CreateBrowserAsync(IPlaywright playwright)
     {

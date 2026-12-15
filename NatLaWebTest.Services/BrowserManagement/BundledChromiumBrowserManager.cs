@@ -3,7 +3,7 @@ using NatLaWebTest.Core.Contracts.Settings;
 
 namespace NatLaWebTest.Services.BrowserManagement;
 
-public class BundledBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
+public class BundledChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
     protected override bool ReuseExistingPage => false;
 
