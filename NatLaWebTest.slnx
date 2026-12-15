@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/Demo/">
     <Project Path="Demo/NatLaWebTest.Demo.Edge/NatLaWebTest.Demo.Edge.csproj" />
+    <Project Path="Demo/NatLaWebTest.Demo.WebKit/NatLaWebTest.Demo.WebKit.csproj" Id="8d3d1857-114e-4be2-903f-ceeefd204523" />
     <Project Path="Demo/NatLaWebTest.Demo.WebView/NatLaWebTest.Demo.WebView.csproj" Id="9dd5ff0c-933e-4ed3-95d1-b7025de39548" />
     <Project Path="Demo/NatLaWebTest.Demo.WebViewApplication/NatLaWebTest.Demo.WebViewApplication.csproj" />
     <Project Path="Demo/NatLaWebTest.Demo/NatLaWebTest.Demo.csproj" />

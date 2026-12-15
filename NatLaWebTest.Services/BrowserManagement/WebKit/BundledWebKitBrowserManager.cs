@@ -1,15 +1,15 @@
 ﻿using Microsoft.Playwright;
 using NatLaWebTest.Core.Contracts.Settings;
 
-namespace NatLaWebTest.Services.BrowserManagement;
+namespace NatLaWebTest.Services.BrowserManagement.WebKit;
 
-public class BundledChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
+internal class BundledWebKitBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
     protected override bool ReuseExistingPage => false;
 
     protected override Task<IBrowser> CreateBrowserAsync(IPlaywright playwright)
     {
-        return playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
+        return playwright.Webkit.LaunchAsync(new BrowserTypeLaunchOptions
         {
             Args = settings.BrowserArguments,
             Headless = false,

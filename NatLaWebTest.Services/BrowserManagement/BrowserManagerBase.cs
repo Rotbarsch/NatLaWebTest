@@ -2,6 +2,9 @@
 
 namespace NatLaWebTest.Services.BrowserManagement;
 
+/// <summary>
+///     Provides common Playwright browser initialization and disposal behavior.
+/// </summary>
 public abstract class BrowserManagerBase : IBrowserManager
 {
     private IPlaywright? _playwright;
@@ -13,9 +16,13 @@ public abstract class BrowserManagerBase : IBrowserManager
 
     protected virtual bool ReuseExistingPage => true;
 
+    /// <summary>Gets the initialized browser context.</summary>
+    /// <exception cref="InvalidOperationException">The browser context has not been initialized.</exception>
     public IBrowserContext BrowserContext => _browserContext
                                              ?? throw new InvalidOperationException("Browser context is not initialized.");
 
+    /// <summary>Creates Playwright, the browser, and the browser context.</summary>
+    /// <exception cref="NotImplementedException">The browser manager has already been initialized.</exception>
     public async Task InitializeAsync()
     {
         if (_initialized)
@@ -36,17 +43,22 @@ public abstract class BrowserManagerBase : IBrowserManager
         return browser.NewContextAsync();
     }
 
+    /// <summary>Gets an existing open page or creates the initial browser page.</summary>
+    /// <returns>The initial page for the scenario.</returns>
     public async Task<IPage> GetInitialPage()
     {
         var page = ReuseExistingPage ? GetOpenPages().FirstOrDefault() : null;
         return page ?? await BrowserContext.NewPageAsync();
     }
 
+    /// <summary>Gets all currently open pages in the browser context.</summary>
+    /// <returns>The open, non-closed browser pages.</returns>
     public IPage[] GetOpenPages()
     {
         return [.. BrowserContext.Pages.Where(page => !page.IsClosed)];
     }
 
+    /// <inheritdoc />
     public virtual async ValueTask DisposeAsync()
     {
         try
@@ -63,6 +75,7 @@ public abstract class BrowserManagerBase : IBrowserManager
         }
     }
 
+    /// <inheritdoc />
     public void Dispose()
     {
         try

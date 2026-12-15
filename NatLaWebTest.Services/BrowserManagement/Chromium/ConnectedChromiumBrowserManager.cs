@@ -1,9 +1,9 @@
 ﻿using Microsoft.Playwright;
 using NatLaWebTest.Core.Contracts.Settings;
 
-namespace NatLaWebTest.Services.BrowserManagement;
+namespace NatLaWebTest.Services.BrowserManagement.Chromium;
 
-public class ConnectedChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
+internal class ConnectedChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
     protected override bool OwnsBrowser => false;
 

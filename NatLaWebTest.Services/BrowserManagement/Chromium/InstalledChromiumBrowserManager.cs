@@ -1,9 +1,9 @@
 ﻿using Microsoft.Playwright;
 using NatLaWebTest.Core.Contracts.Settings;
 
-namespace NatLaWebTest.Services.BrowserManagement;
+namespace NatLaWebTest.Services.BrowserManagement.Chromium;
 
-public class InstalledChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
+internal class InstalledChromiumBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
     protected override Task<IBrowser> CreateBrowserAsync(IPlaywright playwright)
     {

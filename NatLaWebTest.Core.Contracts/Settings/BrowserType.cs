@@ -8,5 +8,10 @@ public enum BrowserType
     /// <summary>
     ///     Uses the Chromium browser engine.
     /// </summary>
-    Chromium
+    Chromium,
+
+    /// <summary>
+    ///     Uses the WebKit browser engine.
+    /// </summary>
+    WebKit
 }

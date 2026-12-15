@@ -178,6 +178,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         GC.SuppressFinalize(this);
     }
 
+    /// <inheritdoc />
     public void Dispose()
     {
         _browserInitializer?.Dispose();
