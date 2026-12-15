@@ -13,5 +13,10 @@ public enum BrowserType
     /// <summary>
     ///     Uses the WebKit browser engine.
     /// </summary>
-    WebKit
+    WebKit,
+
+    /// <summary>
+    ///     Uses the Firefox browser engine.
+    /// </summary>
+    Firefox
 }

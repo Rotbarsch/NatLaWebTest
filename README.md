@@ -12,11 +12,13 @@ It also uses the shared bindings from [Rotbarsch.Reqnroll.BaseBindings](https://
 
 ## Supported Scenarios
 
-| |Chromium|WebKit|
-|---|---|---|
-|Connect|yes|no|
-|LaunchBundled|yes|no|
-|LaunchInstalled|yes|no|
+| |Chromium|WebKit|Firefox|
+|---|---|---|---|
+|Connect|yes|no|no|
+|LaunchBundled|yes|no|yes|
+|LaunchInstalled|yes|no|yes*|
+
+* no guarantee that all features work with installed browsers; use the Playwright-bundled browser for best compatibility.
 
 ## Minimal Usage Example
 ```gherkin
@@ -83,6 +85,7 @@ Browser settings are read from `rotbarsch.reqnroll.json`. The following example 
 The available browser types are:
 - `Chromium` - The Chromium browser engine, used by Google Chrome and Microsoft Edge.
 - `WebKit` - The WebKit browser engine, used by Safari.
+- `Firefox` - The Gecko browser engine, used by Mozilla Firefox.
 
 The available browser modes are:
 

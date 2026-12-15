@@ -1,5 +1,6 @@
 ﻿using NatLaWebTest.Core.Contracts.Settings;
 using NatLaWebTest.Services.BrowserManagement.Chromium;
+using NatLaWebTest.Services.BrowserManagement.Firefox;
 using NatLaWebTest.Services.BrowserManagement.WebKit;
 
 namespace NatLaWebTest.Services.BrowserManagement;
@@ -22,6 +23,9 @@ public static class BrowserManagerFactory
 
             case BrowserType.WebKit:
                 return WebKitBrowserManagerFactory.GetBrowserInitializer(settings);
+
+            case BrowserType.Firefox:
+                return FirefoxBrowserManagerFactory.GetBrowserInitializer(settings);
 
             default:
                 throw new ArgumentOutOfRangeException(nameof(settings.BrowserType), settings.BrowserType, "Unsupported browser type.");
