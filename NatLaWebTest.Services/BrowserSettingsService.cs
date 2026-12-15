@@ -9,45 +9,8 @@ namespace NatLaWebTest.Services;
 /// </summary>
 public class BrowserSettingsService : GenericRotbarschReqnrollSettingsService<NatLaPlayTestBrowserSettings>, IBrowserSettingsService
 {
-    /// <inheritdoc />
-    public BrowserMode GetBrowserMode()
+    public NatLaPlayTestBrowserSettings GetSettings()
     {
-        return Settings.BrowserMode;
-    }
-
-    /// <inheritdoc />
-    public string? GetChromeDevToolProtocolEndpointUrl()
-    {
-        return Settings.CdpEndpointUrl;
-    }
-
-    /// <inheritdoc />
-    public IEnumerable<string> GetBrowserArguments()
-    {
-        return Settings.BrowserArguments;
-    }
-
-    /// <inheritdoc />
-    public string? GetBrowserExecutablePath()
-    {
-        return Settings.BrowserExecutablePath;
-    }
-
-    /// <inheritdoc />
-    public float GetDefaultExpectTimeout()
-    {
-        return Settings.DefaultExpectTimeout;
-    }
-
-    /// <inheritdoc />
-    public float GetDefaultExpectToPassTimeout()
-    {
-        return Settings.DefaultExpectToPassTimeout;
-    }
-
-    /// <inheritdoc />
-    public int GetActionDebounce()
-    {
-        return Settings.ActionDebounce;
+        return Settings;
     }
 }

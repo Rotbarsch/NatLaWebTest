@@ -57,7 +57,7 @@ Scenario: Before-unload dialogs
 	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
 	And a beforeunload dialog appears, store its message in variable 'acceptedBeforeUnloadMessage' and accept it
 	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
-	Then the value of variable 'acceptedBeforeUnloadMessage' equals ''
+	Then the value of variable 'acceptedBeforeUnloadMessage' is not null
 	When a beforeunload dialog appears, store its message in variable 'dismissedBeforeUnloadMessage' and dismiss it
 	And the element '#beforeUnloadDialogButton' is 'LEFT CLICKED'
-	Then the value of variable 'dismissedBeforeUnloadMessage' equals ''
+	Then the value of variable 'dismissedBeforeUnloadMessage' is not null

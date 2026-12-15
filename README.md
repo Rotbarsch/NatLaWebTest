@@ -1,4 +1,4 @@
-# ![Icon](./icon64.png) NatLaWebTest
+# ![Icon](https://github.com/Rotbarsch/NatLaWebTest/raw/main/icon64.png) NatLaWebTest
 
 *Natural Language Web UI Testing Framework*
 
@@ -9,6 +9,16 @@ It is powered by [Reqnroll](https://github.com/reqnroll/Reqnroll), [Playwright](
 It also uses the shared bindings from [Rotbarsch.Reqnroll.BaseBindings](https://github.com/Rotbarsch/Rotbarsch.Reqnroll.BaseBindings) for variables and common assertions. See that project for more information about variables and shared functionality.
 
 **TL;DR: A set of Reqnroll bindings for writing Playwright-based Web UI tests in natural language.**
+
+## Supported Scenarios
+
+| |Chromium|WebKit|Firefox|
+|---|---|---|---|
+|Connect|yes|no|no|
+|LaunchBundled|yes|no|yes|
+|LaunchInstalled|yes|no|yes*|
+
+* no guarantee that all features work with installed browsers; use the Playwright-bundled browser for best compatibility.
 
 ## Minimal Usage Example
 ```gherkin
@@ -21,7 +31,7 @@ Scenario: Navigate and verify a page
     And the element 'h1' is visible
 ```
 
-See the [NatLaWebTest.Demo project](./NatLaWebTest.Demo) for more examples and the full listing of [implemented bindings](https://github.com/Rotbarsch/NatLaWebTest/wiki/Bindings).
+See the [Demo projects](./Demo) for more examples and the full listing of [implemented bindings](https://github.com/Rotbarsch/NatLaWebTest/wiki/Bindings).
 The common bindings for variables and assertions are documented in the [Rotbarsch.Reqnroll.BaseBindings wiki](https://github.com/Rotbarsch/Rotbarsch.Reqnroll.BaseBindings/wiki/Bindings).
 
 When a site opens multiple pages, switch between the open pages by their exact title or their zero-based index (in page creation order):
@@ -33,10 +43,12 @@ When the browser switches to page at index 0
 
 A title must identify exactly one open page; use an index if multiple pages share a title.
 
+Checkout the [Wiki](https://github.com/Rotbarsch/NatLaWebTest/wiki) for more information about specific browsers and more required reading.
+
 ## Advantages of using NatLaWebTest
 - **Natural Language**: Write browser tests in readable Gherkin scenarios that are accessible to non-technical team members.
 - **Version control compatible**: Store test scenarios and browser configuration in standard text and JSON files.
-- **Playwright powered**: Use Playwright browser automation with Chromium.
+- **Playwright powered**: Use Playwright browser automation with Chromium or WebKit.
 - **Readable assertions**: Check element existence, visibility, checked state, enabled state, attributes, CSS classes, and inner text.
 - **Element interactions**: Navigate pages, click elements, and use left, middle, right, double, and modifier-key click combinations.
 - **Flexible browser setup**: Launch a Playwright-bundled browser, launch an installed browser, or connect to an existing browser through CDP.
@@ -70,9 +82,14 @@ Browser settings are read from `rotbarsch.reqnroll.json`. The following example 
 }
 ```
 
+The available browser types are:
+- `Chromium` - The Chromium browser engine, used by Google Chrome and Microsoft Edge.
+- `WebKit` - The WebKit browser engine, used by Safari.
+- `Firefox` - The Gecko browser engine, used by Mozilla Firefox.
+
 The available browser modes are:
 
-- `LaunchBundled` - Launch the Chromium browser bundled with Playwright.
+- `LaunchBundled` - Launch the browser bundled with Playwright.
 - `LaunchInstalled` - Launch an installed browser. Set `browserExecutablePath` to the browser executable.
 - `Connect` - Connect to an existing browser over Chrome DevTools Protocol. Set `cdpEndpointUrl` to the browser endpoint.
 

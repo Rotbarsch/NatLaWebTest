@@ -22,6 +22,12 @@ public class BrowserDialogDriver(IPlaywrightService playwrightService, IVariable
     {
         playwrightService.CurrentPage.DialogAction = async (dialog) =>
         {
+            var isExpectedDialog = dialog.DialogType == dialogType;
+            if (isExpectedDialog && !string.IsNullOrEmpty(variableName))
+            {
+                variableService.SetVariable(variableName, dialog.Message);
+            }
+
             // Make sure the dialog is handled; no matter what happens, we want to accept or dismiss it to avoid blocking the test.
             switch (responseType)
             {
@@ -36,11 +42,6 @@ public class BrowserDialogDriver(IPlaywrightService playwrightService, IVariable
             }
 
             Assert.That(dialog.DialogType, Is.EqualTo(dialogType), $"Expected BrowseDialog to be {dialogType}, but was {dialog.DialogType}.");
-
-            if (!string.IsNullOrEmpty(variableName))
-            {
-                variableService.SetVariable(variableName, dialog.Message);
-            }
         };
     }
 }

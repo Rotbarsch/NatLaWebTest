@@ -1,0 +1,6 @@
+{
+  "browserType": "Chromium",
+  "browserMode": "LaunchInstalled",
+  "browserExecutablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "actionDebounce": 150
+}

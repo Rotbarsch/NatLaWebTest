@@ -1,6 +1,7 @@
 ﻿using Microsoft.Playwright;
 using NatLaWebTest.Core.Contracts.BrowserManagement;
 using NatLaWebTest.Core.Contracts.Settings;
+using NatLaWebTest.Services.BrowserManagement;
 using NatLaWebTest.Services.Interfaces;
 
 namespace NatLaWebTest.Services;
@@ -12,13 +13,13 @@ namespace NatLaWebTest.Services;
 ///     Initializes a new instance of the <see cref="PlaywrightService" /> class.
 /// </remarks>
 /// <param name="browserSettingsService">Service used to read the browser configuration.</param>
-public class PlaywrightService(IBrowserSettingsService browserSettingsService) : IPlaywrightService, IDisposable
+public class PlaywrightService(IBrowserSettingsService browserSettingsService) : IPlaywrightService, IAsyncDisposable, IDisposable
 {
-    private IPlaywright? _playwright;
-    private IBrowser? _browser;
-    private IBrowserContext? _context;
+    private NatLaPlayTestBrowserSettings NatLaBrowserSettings => browserSettingsService.GetSettings();
+
     private readonly Dictionary<IPage, PlaywrightPage> _pages = [];
     private PlaywrightPage? _page;
+    private IBrowserManager? _browserInitializer;
     private bool _initialized = false;
 
     /// <inheritdoc />
@@ -34,52 +35,38 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         }
     }
 
-    /// <inheritdoc />
-    public async Task SendKeyboardTypingInputAsync(string input)
-    {
-        await CurrentPage.Keyboard.TypeAsync(input);
-    }
-
-    /// <inheritdoc />
-    public async Task SendKeyAsync(string key)
-    {
-        await CurrentPage.Keyboard.PressAsync(key);
-    }
-
-    /// <summary>
-    ///     Gets the current Playwright browser. Throws when the browser is not initialized.
-    /// </summary>
-    public IBrowser Browser
+    private IBrowserManager BrowserManager
     {
         get
         {
-            if (_browser is null || !_initialized)
-            {
-                throw new InvalidOperationException("Browser is not available.");
-            }
-
-            return _browser;
-
+            if (_browserInitializer is null) throw new NotImplementedException("Browser initializer is not initialized.");
+            return _browserInitializer;
         }
     }
 
     /// <inheritdoc />
     public async Task InitializeAsync()
     {
-        _playwright = await Playwright.CreateAsync();
+        _browserInitializer = BrowserManagerFactory.GetBrowserInitializer(NatLaBrowserSettings);
+        await BrowserManager.InitializeAsync();
 
-        var browserMode = browserSettingsService.GetBrowserMode();
+        BrowserManager.BrowserContext.Page += (_, page) =>
+        {
+            GetOrCreatePage(page);
+        };
 
-        _browser = await GetBrowser(browserMode);
-        _context = await _browser.NewContextAsync();
-        var page = await _context.NewPageAsync();
-        _page = new PlaywrightPage(page);
-        _pages.Add(page, _page);
+        foreach (var page in BrowserManager.GetOpenPages())
+        {
+            GetOrCreatePage(page);
+        }
+
+        var initialPage = await BrowserManager.GetInitialPage();
+        _page = GetOrCreatePage(initialPage);
+
         _initialized = true;
 
-        Assertions.SetDefaultExpectTimeout(browserSettingsService.GetDefaultExpectTimeout());
-        Assertions.SetDefaultExpectToPassTimeout(browserSettingsService.GetDefaultExpectToPassTimeout());
-
+        Assertions.SetDefaultExpectTimeout(NatLaBrowserSettings.DefaultExpectTimeout);
+        Assertions.SetDefaultExpectToPassTimeout(NatLaBrowserSettings.DefaultExpectToPassTimeout);
     }
 
     /// <inheritdoc />
@@ -130,27 +117,6 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         return Task.CompletedTask;
     }
 
-    private IPage[] GetOpenPages()
-    {
-        if (_context is null || !_initialized)
-        {
-            throw new InvalidOperationException("Browser context is not available.");
-        }
-
-        return _context.Pages.Where(page => !page.IsClosed).ToArray();
-    }
-
-    private PlaywrightPage GetOrCreatePage(IPage page)
-    {
-        if (!_pages.TryGetValue(page, out var playwrightPage))
-        {
-            playwrightPage = new PlaywrightPage(page);
-            _pages.Add(page, playwrightPage);
-        }
-
-        return playwrightPage;
-    }
-
     /// <inheritdoc />
     public string GetCurrentUrl()
     {
@@ -164,67 +130,58 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     }
 
     /// <inheritdoc />
+    public async Task SendKeyboardTypingInputAsync(string input)
+    {
+        await CurrentPage.Keyboard.TypeAsync(input);
+    }
+
+    /// <inheritdoc />
+    public async Task SendKeyAsync(string key)
+    {
+        await CurrentPage.Keyboard.PressAsync(key);
+    }
+
+    /// <inheritdoc />
     public async Task ExecuteJavaScriptAsync(string script)
     {
         await CurrentPage.EvaluateAsync(script);
     }
 
-    /// <summary>
-    ///     Creates or connects to a browser according to the configured browser mode.
-    /// </summary>
-    /// <param name="browserMode">The browser launch or connection mode.</param>
-    /// <returns>The configured browser instance.</returns>
-    private async Task<IBrowser> GetBrowser(BrowserMode browserMode)
+    private IPage[] GetOpenPages()
     {
-        var browserExePath = browserSettingsService.GetBrowserExecutablePath();
-        var cdpEndpointUrl = browserSettingsService.GetChromeDevToolProtocolEndpointUrl();
-
-        if (!string.IsNullOrEmpty(browserExePath) && !string.IsNullOrEmpty(cdpEndpointUrl))
+        if (!_initialized)
         {
-            throw new InvalidOperationException("Both BrowserExecutablePath and CdpEndpointUrl are specified. Please specify only one.");
+            throw new InvalidOperationException("Browser context is not available.");
         }
 
-        if (browserMode == BrowserMode.Connect && string.IsNullOrEmpty(cdpEndpointUrl))
-        {
-            throw new InvalidOperationException("Chrome DevTools Protocol Endpoint URL (CdpEndpointUrl in rotbarsch.reqnroll.json) is required when connecting to an existing browser instance.");
-        }
-
-        if (browserMode == BrowserMode.LaunchInstalled && string.IsNullOrEmpty(browserExePath))
-        {
-            throw new InvalidOperationException("Browser executable path (BrowserExecutablePath in rotbarsch.reqnroll.json) is required when launching an installed browser.");
-        }
-
-        if (browserMode == BrowserMode.Connect)
-        {
-            return await _playwright!.Chromium.ConnectOverCDPAsync(cdpEndpointUrl!);
-        }
-
-        var launchOptions = new BrowserTypeLaunchOptions
-        {
-            Args = browserSettingsService.GetBrowserArguments(),
-            Headless = false,
-
-        };
-
-        switch (browserMode)
-        {
-            case BrowserMode.LaunchBundled:
-                // Nothing to do
-                break;
-            case BrowserMode.LaunchInstalled:
-                launchOptions.ExecutablePath = browserExePath;
-                break;
-        }
-
-        return await _playwright!.Chromium.LaunchAsync(launchOptions);
+        return BrowserManager.GetOpenPages();
     }
+
+    private PlaywrightPage GetOrCreatePage(IPage page)
+    {
+        if (!_pages.TryGetValue(page, out var playwrightPage))
+        {
+            playwrightPage = new PlaywrightPage(page);
+            _pages.Add(page, playwrightPage);
+        }
+
+        return playwrightPage;
+    }
+
 
     /// <summary>
     ///     Releases Playwright resources held by this service.
     /// </summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_browserInitializer != null) await _browserInitializer.DisposeAsync();
+        GC.SuppressFinalize(this);
+    }
+
+    /// <inheritdoc />
     public void Dispose()
     {
-        _playwright?.Dispose();
+        _browserInitializer?.Dispose();
         GC.SuppressFinalize(this);
     }
 }

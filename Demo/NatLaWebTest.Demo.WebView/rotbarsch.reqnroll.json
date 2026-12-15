@@ -1,0 +1,16 @@
+{
+  "browserType": "Chromium",
+  "browserMode": "Connect",
+  "cdpEndpointUrl": "http://localhost:9222",
+  "actionDebounce": 150,
+  "additionalConfigurationFiles": [
+    "./rotbarsch.reqnroll.Development.json"
+  ],
+  "globalVariables": [
+    {
+      // Set me in rotbasch.reqnroll.Development.json to the path of your demo application executable.
+      "name": "demoApplicationExePath",
+      "value": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "browserType": "Firefox",
+  "browserMode": "LaunchBundled",
+  "actionDebounce": 150
+}

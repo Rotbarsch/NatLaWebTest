@@ -90,15 +90,15 @@ Scenario: Interact with every input type on the test page
 	Then the element '#colorState' has inner text '#FF0000'
 
 	# File input
-	When the file 'testpage.html' is selected in element '#fileInput'
-	Then the element '#fileState' has inner text 'testpage.html'
+	When the file 'reqnroll.json' is selected in element '#fileInput'
+	Then the element '#fileState' has inner text 'reqnroll.json'
 
 	# Multiple-file input
 	When the following files are selected in element '#filesInput'
-		| File Name     |
-		| testpage.html |
-		| reqnroll.json |
-	Then the element '#filesState' has inner text '2 file(s): testpage.html, reqnroll.json'
+		| File Name               |
+		| rotbarsch.reqnroll.json |
+		| reqnroll.json           |
+	Then the element '#filesState' has inner text '2 file(s): rotbarsch.reqnroll.json, reqnroll.json'
 
 	# Textarea
 	When the value 'A longer message in the textarea' is entered into the element '#textareaInput'
