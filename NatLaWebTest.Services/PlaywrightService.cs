@@ -13,7 +13,7 @@ namespace NatLaWebTest.Services;
 ///     Initializes a new instance of the <see cref="PlaywrightService" /> class.
 /// </remarks>
 /// <param name="browserSettingsService">Service used to read the browser configuration.</param>
-public class PlaywrightService(IBrowserSettingsService browserSettingsService) : IPlaywrightService, IDisposable
+public class PlaywrightService(IBrowserSettingsService browserSettingsService) : IPlaywrightService, IAsyncDisposable, IDisposable
 {
     private NatLaPlayTestBrowserSettings NatLaBrowserSettings => browserSettingsService.GetSettings();
 
@@ -172,6 +172,12 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     /// <summary>
     ///     Releases Playwright resources held by this service.
     /// </summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_browserInitializer != null) await _browserInitializer.DisposeAsync();
+        GC.SuppressFinalize(this);
+    }
+
     public void Dispose()
     {
         _browserInitializer?.Dispose();

@@ -5,8 +5,15 @@ namespace NatLaWebTest.Services.BrowserManagement;
 
 public class ConnectBrowserManager(NatLaPlayTestBrowserSettings settings) : BrowserManagerBase
 {
+    protected override bool OwnsBrowser => false;
+
     protected override Task<IBrowser> CreateBrowserAsync(IPlaywright playwright)
     {
+        if (string.IsNullOrEmpty(settings.CdpEndpointUrl))
+        {
+            throw new InvalidOperationException($"For connecting to a running browser, the CDP endpoint URL ({nameof(NatLaPlayTestBrowserSettings.CdpEndpointUrl)} in rotbarsch.reqnroll.json) must be specified.");
+        }
+
         return playwright.Chromium.ConnectOverCDPAsync(settings.CdpEndpointUrl!);
     }
 

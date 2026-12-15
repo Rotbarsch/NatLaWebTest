@@ -9,6 +9,8 @@ public abstract class BrowserManagerBase : IBrowserManager
     private IBrowserContext? _browserContext;
     private bool _initialized;
 
+    protected virtual bool OwnsBrowser => true;
+
     protected virtual bool ReuseExistingPage => true;
 
     public IBrowserContext BrowserContext => _browserContext
@@ -45,9 +47,35 @@ public abstract class BrowserManagerBase : IBrowserManager
         return [.. BrowserContext.Pages.Where(page => !page.IsClosed)];
     }
 
+    public virtual async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (OwnsBrowser && _browser is not null)
+            {
+                await _browser.CloseAsync();
+            }
+        }
+        finally
+        {
+            _playwright?.Dispose();
+            GC.SuppressFinalize(this);
+        }
+    }
+
     public void Dispose()
     {
-        _playwright?.Dispose();
-        GC.SuppressFinalize(this);
+        try
+        {
+            if (OwnsBrowser && _browser is not null)
+            {
+                _browser.CloseAsync().GetAwaiter().GetResult();
+            }
+        }
+        finally
+        {
+            _playwright?.Dispose();
+            GC.SuppressFinalize(this);
+        }
     }
 }

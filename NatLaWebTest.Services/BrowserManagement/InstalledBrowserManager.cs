@@ -7,6 +7,11 @@ public class InstalledBrowserManager(NatLaPlayTestBrowserSettings settings) : Br
 {
     protected override Task<IBrowser> CreateBrowserAsync(IPlaywright playwright)
     {
+        if (string.IsNullOrEmpty(settings.BrowserExecutablePath))
+        {
+            throw new InvalidOperationException($"The browser executable path is not specified. Define in rotbarsch.reqnroll.json under {nameof(NatLaPlayTestBrowserSettings.BrowserExecutablePath)}.");
+        }
+
         return playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
             Args = settings.BrowserArguments,

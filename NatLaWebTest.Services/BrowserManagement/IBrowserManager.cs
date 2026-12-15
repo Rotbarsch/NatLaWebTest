@@ -2,7 +2,7 @@
 
 namespace NatLaWebTest.Services.BrowserManagement;
 
-public interface IBrowserManager : IDisposable
+public interface IBrowserManager : IAsyncDisposable, IDisposable
 {
     Task InitializeAsync();
     Task<IPage> GetInitialPage();
