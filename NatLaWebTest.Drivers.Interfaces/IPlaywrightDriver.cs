@@ -70,4 +70,37 @@ public interface IPlaywrightDriver
 
     /// <summary>Revokes all granted browser permissions.</summary>
     Task RevokePermissions();
+
+    /// <summary>Stores the current page viewport height in a scenario variable.</summary>
+    /// <param name="variableName">The target scenario variable name.</param>
+    void StorePageHeight(string variableName);
+
+    /// <summary>Stores the current page viewport width in a scenario variable.</summary>
+    /// <param name="variableName">The target scenario variable name.</param>
+    void StorePageWidth(string variableName);
+
+    /// <summary>Scrolls the page to the specified coordinates.</summary>
+    /// <param name="scrollX">The horizontal scroll offset in pixels.</param>
+    /// <param name="scrollY">The vertical scroll offset in pixels.</param>
+    Task ScrollToCoordinates(double scrollX, double scrollY);
+
+    /// <summary>Scrolls the page by the specified horizontal and vertical distances.</summary>
+    /// <param name="scrollX">The horizontal distance in pixels.</param>
+    /// <param name="scrollY">The vertical distance in pixels.</param>
+    Task ScrollBy(int scrollX, int scrollY);
+
+    /// <summary>Stores the current horizontal scroll offset in a scenario variable.</summary>
+    /// <param name="variableName">The target scenario variable name.</param>
+    Task StoreHorizontalScrollPosition(string variableName);
+
+    /// <summary>Stores the current vertical scroll offset in a scenario variable.</summary>
+    /// <param name="variableName">The target scenario variable name.</param>
+    Task StoreVerticalScrollPosition(string variableName);
+
+    /// <summary>Reloads the current page.</summary>
+    Task ReloadCurrentPageAsync();
+
+    /// <summary>Closes the current page and selects the first remaining open page.</summary>
+    /// <exception cref="InvalidOperationException">The current page is unavailable or is the last open page.</exception>
+    Task CloseCurrentPageAsync();
 }

@@ -70,4 +70,54 @@ public class PlaywrightPage
     /// <param name="height">The viewport height in pixels.</param>
     public async Task SetViewPort(int width, int height) => await _page.SetViewportSizeAsync(width, height);
 
+    /// <summary>Gets the current page viewport width.</summary>
+    /// <returns>The viewport width in pixels, or <c>-1</c> when unavailable.</returns>
+    public int GetWidth()
+    {
+        return _page.ViewportSize?.Width ?? -1;
+    }
+
+    /// <summary>Gets the current page viewport height.</summary>
+    /// <returns>The viewport height in pixels, or <c>-1</c> when unavailable.</returns>
+    public int GetHeight()
+    {
+        return _page.ViewportSize?.Height ?? -1;
+    }
+
+    /// <summary>Scrolls the page to the specified offsets.</summary>
+    /// <param name="scrollX">The horizontal scroll offset in pixels.</param>
+    /// <param name="scrollY">The vertical scroll offset in pixels.</param>
+    public async Task ScrollToAsync(double scrollX, double scrollY)
+    {
+        await _page.EvaluateAsync($"window.scrollTo({scrollX}, {scrollY});");
+    }
+
+    /// <summary>Scrolls the page by the specified horizontal and vertical distances.</summary>
+    /// <param name="scrollX">The horizontal distance in pixels.</param>
+    /// <param name="scrollY">The vertical distance in pixels.</param>
+    public async Task ScrollByAsync(int scrollX, int scrollY)
+    {
+        await _page.EvaluateAsync($"window.scrollBy({scrollX}, {scrollY});");
+    }
+
+    /// <summary>Gets the current horizontal and vertical scroll offsets.</summary>
+    /// <returns>The current page scroll position.</returns>
+    public async Task<ScrollPosition> GetScrollPositionAsync()
+    {
+        var result = await _page.EvaluateAsync<ScrollPosition>("() => ({ PositionX: window.scrollX, PositionY: window.scrollY })");
+        return result;
+    }
+
+    /// <summary>Reloads the page.</summary>
+    public async Task ReloadAsync()
+    {
+        await _page.ReloadAsync();
+    }
+
+    /// <summary>Closes and disposes the page.</summary>
+    public async Task CloseAsync()
+    {
+        await _page.CloseAsync();
+        await _page.DisposeAsync();
+    }
 }

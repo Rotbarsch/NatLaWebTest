@@ -43,6 +43,20 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
         await playwrightDriver.SwitchToPageAsync(index);
     }
 
+    /// <summary>When step: Reloads the current page.</summary>
+    [When("the browser reloads the current page")]
+    public async Task ReloadCurrentPage()
+    {
+        await playwrightDriver.ReloadCurrentPageAsync();
+    }
+
+    /// <summary>When step: Closes the current page and switches to another open page.</summary>
+    [When("the browser closes the current page")]
+    public async Task CloseCurrentPage()
+    {
+        await playwrightDriver.CloseCurrentPageAsync();
+    }
+
     /// <summary>
     ///     When step: Stores the URL of the current page in a variable.
     /// </summary>

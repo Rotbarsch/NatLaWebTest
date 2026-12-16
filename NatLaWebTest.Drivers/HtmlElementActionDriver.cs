@@ -1,5 +1,5 @@
 ﻿using Microsoft.Playwright;
-using NatLaWebTest.Core.Contracts;
+using NatLaWebTest.Core.Contracts.HtmlElementState;
 using NatLaWebTest.Core.Contracts.MouseClickAction;
 using NatLaWebTest.Drivers.Extensions;
 using NatLaWebTest.Drivers.Interfaces;
@@ -19,8 +19,9 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <summary>Clicks an element using the specified mouse action.</summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="click">The mouse button, modifiers, and click type to use.</param>
+    /// <param name="milliseconds">The number of milliseconds to hold the click.</param>
     /// <returns>A task that represents the asynchronous click operation.</returns>
-    public async Task ClickElementAsync(string elementSelector, MouseClick click)
+    public async Task ClickElementAsync(string elementSelector, MouseClick click, int? milliseconds = null)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
 
@@ -31,6 +32,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
                 {
                     Button = click.Button.ToPlaywrightButton(),
                     Modifiers = click.Modifiers.ToPlaywrightModifiers(),
+                    Delay = milliseconds
                 });
                 break;
 
@@ -39,6 +41,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
                 {
                     Button = click.Button.ToPlaywrightButton(),
                     Modifiers = click.Modifiers.ToPlaywrightModifiers(),
+                    Delay = milliseconds
                 });
                 break;
             default:
@@ -112,5 +115,35 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
         await element.HoverAsync();
         await Task.Delay(TimeSpan.FromSeconds(seconds));
+    }
+
+    /// <inheritdoc />
+    public async Task FocusElementAsync(string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await element.FocusAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task DragOntoAsync(string elementSelector, string targetElementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var targetElement = await htmlElementLocatorService.GetElementLocator(targetElementSelector);
+
+        await element.DragToAsync(targetElement);
+    }
+
+    /// <inheritdoc />
+    public async Task DragToAsync(string elementSelector, int posX, int posY)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var mouse = element.Page.Mouse;
+
+        await element.HoverAsync();
+        await mouse.DownAsync();
+
+        await mouse.MoveAsync(posX, posY);
+
+        await mouse.UpAsync();
     }
 }

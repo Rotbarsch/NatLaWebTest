@@ -114,6 +114,12 @@ Scenario: Interact with every input type on the test page
 		Second line of the textarea
 		"""
 
+Scenario: Focus an element
+	When the element '#focusInput' is focused
+	Then the element '#focusState' has inner text 'Focused'
+	When the element '#textInput' is focused
+	Then the element '#focusState' has inner text 'Blurred'
+
 Scenario: Hover over an element
 	When the element '#actionButton' is hovered on
 	And the value of CSS rule 'background-color' of element '#actionButton' is stored in variable 'hoverColor'

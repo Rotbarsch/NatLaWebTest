@@ -27,6 +27,18 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     }
 
     /// <inheritdoc />
+    public async Task ReloadCurrentPageAsync()
+    {
+        await playwrightService.ReloadCurrentPageAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task CloseCurrentPageAsync()
+    {
+        await playwrightService.CloseCurrentPageAsync();
+    }
+
+    /// <inheritdoc />
     public async Task SwitchToPageAsync(string title)
     {
         await playwrightService.SwitchToPageAsync(title);
@@ -73,24 +85,64 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     /// <inheritdoc />
     public async Task SetViewPort(int width, int height)
     {
-        await playwrightService.SetCurrentPageViewPort(width, height);
+        await playwrightService.SetCurrentPageViewPortAsync(width, height);
     }
 
     /// <inheritdoc />
     public async Task SetLocation(float latitude, float longitude)
     {
-        await playwrightService.SetDeviceLocation(latitude, longitude);
+        await playwrightService.SetDeviceLocationAsync(latitude, longitude);
     }
 
     /// <inheritdoc />
     public async Task SetPermissions(string origin, IEnumerable<string> requestedPermissions)
     {
-        await playwrightService.SetDevicePermissions(origin, requestedPermissions);
+        await playwrightService.SetDevicePermissionsAsync(origin, requestedPermissions);
     }
 
     /// <inheritdoc />
     public async Task RevokePermissions()
     {
-        await playwrightService.RevokePermissions();
+        await playwrightService.RevokePermissionsAsync();
+    }
+
+    /// <inheritdoc />
+    public void StorePageHeight(string variableName)
+    {
+        var h = playwrightService.CurrentPage.GetHeight();
+        variableService.SetVariable(variableName, h.ToString());
+    }
+
+    /// <inheritdoc />
+    public void StorePageWidth(string variableName)
+    {
+        var w = playwrightService.CurrentPage.GetWidth();
+        variableService.SetVariable(variableName, w.ToString());
+    }
+
+    /// <inheritdoc />
+    public async Task ScrollToCoordinates(double scrollX, double scrollY)
+    {
+        await playwrightService.CurrentPage.ScrollToAsync(scrollX, scrollY);
+    }
+
+    /// <inheritdoc />
+    public async Task ScrollBy(int scrollX, int scrollY)
+    {
+        await playwrightService.CurrentPage.ScrollByAsync(scrollX, scrollY);
+    }
+
+    /// <inheritdoc />
+    public async Task StoreHorizontalScrollPosition(string variableName)
+    {
+        var pos = await playwrightService.CurrentPage.GetScrollPositionAsync();
+        variableService.SetVariable(variableName, pos.PositionX.ToString());
+    }
+
+    /// <inheritdoc />
+    public async Task StoreVerticalScrollPosition(string variableName)
+    {
+        var pos = await playwrightService.CurrentPage.GetScrollPositionAsync();
+        variableService.SetVariable(variableName, pos.PositionY.ToString());
     }
 }

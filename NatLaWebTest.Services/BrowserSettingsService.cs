@@ -9,6 +9,7 @@ namespace NatLaWebTest.Services;
 /// </summary>
 public class BrowserSettingsService : GenericRotbarschReqnrollSettingsService<NatLaPlayTestBrowserSettings>, IBrowserSettingsService
 {
+    /// <inheritdoc />
     public NatLaPlayTestBrowserSettings GetSettings()
     {
         return Settings;

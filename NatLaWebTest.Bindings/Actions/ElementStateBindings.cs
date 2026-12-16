@@ -1,4 +1,5 @@
-﻿using NatLaWebTest.Drivers.Interfaces;
+﻿using NatLaWebTest.Core.Contracts.HtmlElementState;
+using NatLaWebTest.Drivers.Interfaces;
 using Reqnroll;
 
 namespace NatLaWebTest.Bindings.Actions;
@@ -33,6 +34,42 @@ public class ElementStateBindings(IHtmlElementStateDriver htmlElementStateDriver
     public async Task GetInnerHtml(string elementSelector, string variableName)
     {
         await htmlElementStateDriver.StoreInnerHtmlAsync(elementSelector, variableName);
+    }
+
+    /// <summary>When step: Stores the rounded horizontal position of an element in a scenario variable.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="variableName">The target scenario variable name.</param>
+    [When("the X Position of element '(.*)' is stored in variable '(.*)'")]
+    public async Task StoreElementPositionX(string elementSelector, string variableName)
+    {
+        await htmlElementStateDriver.StoreElementBoundingBoxPropertyAsync(ElementBoundingBoxProperty.PositionX, elementSelector, variableName);
+    }
+
+    /// <summary>When step: Stores the rounded vertical position of an element in a scenario variable.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="variableName">The target scenario variable name.</param>
+    [When("the Y Position of element '(.*)' is stored in variable '(.*)'")]
+    public async Task StoreElementPositionY(string elementSelector, string variableName)
+    {
+        await htmlElementStateDriver.StoreElementBoundingBoxPropertyAsync(ElementBoundingBoxProperty.PositionY, elementSelector, variableName);
+    }
+
+    /// <summary>When step: Stores the rounded width of an element in a scenario variable.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="variableName">The target scenario variable name.</param>
+    [When("the width of element '(.*)' is stored in variable '(.*)'")]
+    public async Task StoreElementWidth(string elementSelector, string variableName)
+    {
+        await htmlElementStateDriver.StoreElementBoundingBoxPropertyAsync(ElementBoundingBoxProperty.Width, elementSelector, variableName);
+    }
+
+    /// <summary>When step: Stores the rounded height of an element in a scenario variable.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="variableName">The target scenario variable name.</param>
+    [When("the height of element '(.*)' is stored in variable '(.*)'")]
+    public async Task StoreElementHeight(string elementSelector, string variableName)
+    {
+        await htmlElementStateDriver.StoreElementBoundingBoxPropertyAsync(ElementBoundingBoxProperty.Height, elementSelector, variableName);
     }
 
     /// <summary>

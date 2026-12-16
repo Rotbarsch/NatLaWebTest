@@ -27,4 +27,7 @@ Scenario: Assertions
 
 	# class
 	And the element '#demoForm' has class 'grid'
+	And the element '#textState' has class 'state'
+	And the element '#textState' has class 'changed'
+	And the element '#textState' does not have class 'stat'
 	And the element '#demoForm' does not have class 'nonexistant-class'

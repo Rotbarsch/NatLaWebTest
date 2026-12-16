@@ -34,6 +34,7 @@ public abstract class BrowserManagerBase : IBrowserManager
         _playwright = await Playwright.CreateAsync();
         _browser = await CreateBrowserAsync(_playwright);
         _browserContext = await CreateBrowserContextAsync(_browser, deviceEmulationSettings);
+
         _initialized = true;
     }
 

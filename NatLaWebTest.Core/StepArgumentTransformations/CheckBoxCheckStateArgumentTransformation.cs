@@ -1,4 +1,4 @@
-﻿using NatLaWebTest.Core.Contracts;
+﻿using NatLaWebTest.Core.Contracts.HtmlElementState;
 using Reqnroll;
 
 namespace NatLaWebTest.Core.StepArgumentTransformations;

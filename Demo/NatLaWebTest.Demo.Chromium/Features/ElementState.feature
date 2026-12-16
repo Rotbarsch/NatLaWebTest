@@ -29,3 +29,13 @@ Scenario: Store element state in variables
 	# class
 	When the classes of element '#textState' are stored in variable 'classValue'
 	Then the value of variable 'classValue' equals 'state changed'
+
+	# bounding box
+	When the X Position of element '#boundsFixture' is stored in variable 'elementPositionX'
+	And the Y Position of element '#boundsFixture' is stored in variable 'elementPositionY'
+	And the width of element '#boundsFixture' is stored in variable 'elementWidth'
+	And the height of element '#boundsFixture' is stored in variable 'elementHeight'
+	Then the value of variable 'elementPositionX' is not null
+	And the value of variable 'elementPositionY' is not null
+	And the value of variable 'elementWidth' equals '123'
+	And the value of variable 'elementHeight' equals '47'
