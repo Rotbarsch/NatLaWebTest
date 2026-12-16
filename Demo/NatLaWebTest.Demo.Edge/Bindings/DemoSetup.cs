@@ -23,5 +23,6 @@ public class DemoSetup(IVariableService variableService)
         var testPagePath = Path.Join(currentDir, "testpage.html");
 
         variableService.SetVariable("testPage", testPagePath);
+        variableService.SetVariable("testPageOrigin", "");
     }
 }

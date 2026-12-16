@@ -21,7 +21,9 @@ public class DemoSetup(IVariableService variableService)
     {
         var currentDir = Directory.GetCurrentDirectory();
         var testPagePath = Path.Join(currentDir, "testpage.html");
+        var testPageUri = new Uri(Path.GetFullPath(testPagePath));
 
-        variableService.SetVariable("testPage", testPagePath);
+        variableService.SetVariable("testPage", testPageUri.ToString());
+        variableService.SetVariable("testPageOrigin", "");
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NatLaWebTest.Core.Contracts.Settings;
+using NatLaWebTest.Core.Contracts.Settings.DeviceEmulation;
 
 namespace NatLaWebTest.Services.BrowserManagement.Chromium;
 
@@ -17,7 +18,7 @@ internal class ConnectedChromiumBrowserManager(NatLaPlayTestBrowserSettings sett
         return playwright.Chromium.ConnectOverCDPAsync(settings.CdpEndpointUrl!);
     }
 
-    protected override Task<IBrowserContext> CreateBrowserContextAsync(IBrowser browser)
+    protected override Task<IBrowserContext> CreateBrowserContextAsync(IBrowser browser, DeviceEmulationSettings? deviceEmulationSettings = null)
     {
         return Task.FromResult(
             browser.Contexts.FirstOrDefault()

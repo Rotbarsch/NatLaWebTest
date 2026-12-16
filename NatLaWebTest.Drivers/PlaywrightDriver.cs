@@ -69,4 +69,28 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     {
         await playwrightService.ExecuteJavaScriptAsync(script);
     }
+
+    /// <inheritdoc />
+    public async Task SetViewPort(int width, int height)
+    {
+        await playwrightService.SetCurrentPageViewPort(width, height);
+    }
+
+    /// <inheritdoc />
+    public async Task SetLocation(float latitude, float longitude)
+    {
+        await playwrightService.SetDeviceLocation(latitude, longitude);
+    }
+
+    /// <inheritdoc />
+    public async Task SetPermissions(string origin, IEnumerable<string> requestedPermissions)
+    {
+        await playwrightService.SetDevicePermissions(origin, requestedPermissions);
+    }
+
+    /// <inheritdoc />
+    public async Task RevokePermissions()
+    {
+        await playwrightService.RevokePermissions();
+    }
 }

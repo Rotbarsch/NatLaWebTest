@@ -52,4 +52,22 @@ public interface IPlaywrightDriver
     /// <summary>Executes JavaScript in the current browser page.</summary>
     /// <param name="script">The JavaScript code to execute.</param>
     Task ExecuteJavaScriptAsync(string script);
+
+    /// <summary>Sets the current page viewport size.</summary>
+    /// <param name="width">The viewport width in pixels.</param>
+    /// <param name="height">The viewport height in pixels.</param>
+    Task SetViewPort(int width, int height);
+
+    /// <summary>Sets the emulated device location.</summary>
+    /// <param name="latitude">The latitude in degrees.</param>
+    /// <param name="longitude">The longitude in degrees.</param>
+    Task SetLocation(float latitude, float longitude);
+
+    /// <summary>Grants browser permissions for an origin.</summary>
+    /// <param name="origin">The origin to which the permissions apply.</param>
+    /// <param name="requestedPermissions">The Playwright permission names to grant.</param>
+    Task SetPermissions(string origin, IEnumerable<string> requestedPermissions);
+
+    /// <summary>Revokes all granted browser permissions.</summary>
+    Task RevokePermissions();
 }
