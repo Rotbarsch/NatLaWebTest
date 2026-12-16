@@ -1,4 +1,5 @@
 ﻿using NatLaWebTest.Services.Interfaces;
+using NUnit.Framework;
 using Reqnroll;
 using Rotbarsch.Reqnroll.Services.Interfaces;
 using System.Diagnostics;
@@ -20,8 +21,13 @@ public class ApplicationStarter(IVariableService variableService, IBrowserSettin
 
     /// <summary>Before-scenario hook that starts the demo application and configures its test-page variable.</summary>
     [BeforeScenario]
-    public void StartApplicationUnderTest()
+    public void StartApplicationUnderTest(ScenarioInfo scenarioInfo)
     {
+        if (scenarioInfo.CombinedTags.Contains("notWebView"))
+        {
+            Assert.Inconclusive($"Test is not applicable to WebView.");
+        }
+
         var exePath = variableService.GetVariable("demoApplicationExePath");
 
         var testPagePath = Path.Join(Path.GetDirectoryName(exePath), "testpage.html");

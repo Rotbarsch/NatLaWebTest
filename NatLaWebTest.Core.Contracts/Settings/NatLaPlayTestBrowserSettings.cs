@@ -1,4 +1,5 @@
-﻿using Rotbarsch.Reqnroll.Core.Contracts.Settings;
+﻿using NatLaWebTest.Core.Contracts.Settings.DeviceEmulation;
+using Rotbarsch.Reqnroll.Core.Contracts.Settings;
 
 namespace NatLaWebTest.Core.Contracts.Settings;
 
@@ -7,6 +8,11 @@ namespace NatLaWebTest.Core.Contracts.Settings;
 /// </summary>
 public record NatLaPlayTestBrowserSettings : RotbarschReqnrollSettings
 {
+    /// <summary>
+    /// Configures properties of emulated device.
+    /// </summary>
+    public DeviceEmulationSettings? DeviceEmulation { get; set; } = null;
+
     /// <summary>
     ///     Gets or sets the browser engine to use.
     /// </summary>

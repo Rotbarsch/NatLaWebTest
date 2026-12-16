@@ -23,5 +23,13 @@ public class DemoSetup(IVariableService variableService)
         var testPagePath = Path.Join(currentDir, "testpage.html");
 
         variableService.SetVariable("testPage", testPagePath);
+        variableService.SetVariable("testPageOrigin", "");
+    }
+
+    /// <summary>Marks WebKit-only scenarios as inapplicable to Edge.</summary>
+    [BeforeScenario("webKitOnly")]
+    public void SkipWebKitOnlyScenario()
+    {
+        NUnit.Framework.Assert.Inconclusive("Test is only applicable to WebKit.");
     }
 }

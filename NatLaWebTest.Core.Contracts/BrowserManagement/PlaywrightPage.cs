@@ -64,4 +64,10 @@ public class PlaywrightPage
     /// <summary>Evaluates JavaScript in the page.</summary>
     /// <param name="script">The JavaScript code to evaluate.</param>
     public Task EvaluateAsync(string script) => _page.EvaluateAsync(script);
+
+    /// <summary>Sets the current page viewport size.</summary>
+    /// <param name="width">The viewport width in pixels.</param>
+    /// <param name="height">The viewport height in pixels.</param>
+    public async Task SetViewPort(int width, int height) => await _page.SetViewportSizeAsync(width, height);
+
 }

@@ -48,9 +48,9 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     public async Task InitializeAsync()
     {
         _browserInitializer = BrowserManagerFactory.GetBrowserInitializer(NatLaBrowserSettings);
-        await BrowserManager.InitializeAsync();
+        await BrowserManager.InitializeAsync(NatLaBrowserSettings.DeviceEmulation);
 
-        BrowserManager.BrowserContext.Page += (_, page) =>
+        BrowserManager.BrowserContext.Page += async (_, page) =>
         {
             GetOrCreatePage(page);
         };
@@ -102,7 +102,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     }
 
     /// <inheritdoc />
-    public Task SwitchToPageAsync(int index)
+    public async Task SwitchToPageAsync(int index)
     {
         var pages = GetOpenPages();
         if (index < 0 || index >= pages.Length)
@@ -114,7 +114,6 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         }
 
         _page = GetOrCreatePage(pages[index]);
-        return Task.CompletedTask;
     }
 
     /// <inheritdoc />
@@ -145,6 +144,30 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     public async Task ExecuteJavaScriptAsync(string script)
     {
         await CurrentPage.EvaluateAsync(script);
+    }
+
+    /// <inheritdoc />
+    public async Task SetCurrentPageViewPort(int width, int height)
+    {
+        await CurrentPage.SetViewPort(width, height);
+    }
+
+    /// <inheritdoc />
+    public async Task SetDeviceLocation(float latitude, float longitude)
+    {
+        await BrowserManager.SetDeviceLocation(latitude, longitude);
+    }
+
+    /// <inheritdoc />
+    public async Task SetDevicePermissions(string origin, IEnumerable<string> requestedPermissions)
+    {
+        await BrowserManager.SetDevicePermissions(origin, requestedPermissions);
+    }
+
+    /// <inheritdoc />
+    public async Task RevokePermissions()
+    {
+        await BrowserManager.RevokePermissions();
     }
 
     private IPage[] GetOpenPages()

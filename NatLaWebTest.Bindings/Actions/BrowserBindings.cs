@@ -62,4 +62,44 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     {
         await playwrightDriver.StorePageTitle(variableName);
     }
+
+    /// <summary>When step: Sets the current page viewport to the specified dimensions.</summary>
+    /// <param name="width">The viewport width in pixels.</param>
+    /// <param name="height">The viewport height in pixels.</param>
+    [When("the viewport of the current page is set to a width of '(.*)' pixels and height of '(.*)' pixels")]
+    public async Task SetViewPort(int width, int height)
+    {
+        await playwrightDriver.SetViewPort(width, height);
+    }
+
+    /// <summary>When step: Sets the emulated device geolocation.</summary>
+    /// <param name="latitude">The latitude in degrees.</param>
+    /// <param name="longitude">The longitude in degrees.</param>
+    [When("the location of the device is set to latitude '(.*)' and longitude '(.*)'")]
+    public async Task SetLocation(float latitude, float longitude)
+    {
+        await playwrightDriver.SetLocation(latitude, longitude);
+    }
+
+    /// <summary>When step: Grants the listed browser permissions to the specified origin.</summary>
+    /// <param name="origin">The origin to which the permissions apply.</param>
+    /// <param name="permissions">The data table containing permission names in a "Permission Name" column.</param>
+    [When("the following permissions are granted for origin '(.*)':")]
+    public async Task SetPermissions(string origin, DataTable permissions)
+    {
+        var requestedPermissions = permissions.Rows.Select(row => row["Permission Name"].ToString()).ToList();
+        await playwrightDriver.SetPermissions(origin, requestedPermissions);
+    }
+
+    /// <summary>When step: Revokes all browser permissions.</summary>
+    /// <remarks>
+    ///     In WebKit, a geolocation permission query may reject with <c>NotSupportedError</c> after revocation,
+    ///     and an existing document may retain geolocation access. To verify revocation, request geolocation
+    ///     from a fresh document on a localhost origin and check for permission denial.
+    /// </remarks>
+    [When("all permissions are revoked")]
+    public async Task RevokePermissions()
+    {
+        await playwrightDriver.RevokePermissions();
+    }
 }
