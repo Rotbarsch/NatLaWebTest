@@ -29,7 +29,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore
+        run: dotnet restore ./NatLaWebTest.CI.slnx
 
       - name: Build
         run: dotnet build ./NatLaWebTest.CI.slnx --configuration Release --no-restore -p:Version=${{ steps.version.outputs.VERSION }}
