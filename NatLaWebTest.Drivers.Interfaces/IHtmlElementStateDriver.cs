@@ -1,4 +1,6 @@
-﻿namespace NatLaWebTest.Drivers.Interfaces;
+﻿using NatLaWebTest.Core.Contracts.HtmlElementState;
+
+namespace NatLaWebTest.Drivers.Interfaces;
 
 /// <summary>
 ///     Defines operations that retrieve HTML element state and store it in scenario variables.
@@ -36,4 +38,10 @@ public interface IHtmlElementStateDriver
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="variableName">The target scenario variable name.</param>
     Task StoreClassAsync(string elementSelector, string variableName);
+
+    /// <summary>Gets a bounding-box property and stores its rounded value in a scenario variable.</summary>
+    /// <param name="boundingBoxProperty">The bounding-box property to retrieve.</param>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    /// <param name="variableName">The target scenario variable name.</param>
+    Task StoreElementBoundingBoxPropertyAsync(ElementBoundingBoxProperty boundingBoxProperty, string elementSelector, string variableName);
 }

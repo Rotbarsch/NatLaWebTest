@@ -1,7 +1,7 @@
-﻿using System.Text.RegularExpressions;
-using Microsoft.Playwright;
+﻿using Microsoft.Playwright;
 using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
+using System.Text.RegularExpressions;
 
 namespace NatLaWebTest.Drivers;
 
@@ -18,7 +18,7 @@ public partial class HtmlElementAssertionDriver(IHtmlElementLocatorService htmlE
     public async Task AssertElementExistsAsync(string elementSelector)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Assertions.Expect(element, $"Element with selector '{elementSelector}' was not found.").Not.ToHaveCountAsync(0);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' was not found.").ToHaveCountAsync(1);
     }
 
     /// <inheritdoc />
@@ -88,7 +88,7 @@ public partial class HtmlElementAssertionDriver(IHtmlElementLocatorService htmlE
     public async Task AssertElementHasClassAsync(string elementSelector, string className)
     {
         var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        await Assertions.Expect(element, $"Element with selector '{elementSelector}' does not have class '{className}'.").ToHaveClassAsync(className);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' does not have class '{className}'.").ToContainClassAsync(className);
     }
 
     /// <inheritdoc />

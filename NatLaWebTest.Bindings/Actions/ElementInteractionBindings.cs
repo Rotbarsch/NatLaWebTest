@@ -1,4 +1,4 @@
-﻿using NatLaWebTest.Core.Contracts;
+﻿using NatLaWebTest.Core.Contracts.HtmlElementState;
 using NatLaWebTest.Core.Contracts.MouseClickAction;
 using NatLaWebTest.Drivers.Interfaces;
 using Reqnroll;
@@ -15,6 +15,14 @@ namespace NatLaWebTest.Bindings.Actions;
 [Binding]
 public class ElementInteractionBindings(IHtmlElementActionDriver htmlElementActionDriver)
 {
+    /// <summary>When step: Moves keyboard focus to the specified element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    [When("the element '(.*)' is focused")]
+    public async Task FocusElement(string elementSelector)
+    {
+        await htmlElementActionDriver.FocusElementAsync(elementSelector);
+    }
+
     /// <summary>
     ///     When step: Clicks the specified element using an action written as optional modifier keys, an optional
     ///     mouse button, and either CLICKED or DOUBLE CLICKED. Modifiers are ALT, SHIFT, and CTRL; the button is
@@ -27,6 +35,16 @@ public class ElementInteractionBindings(IHtmlElementActionDriver htmlElementActi
     public async Task ClickElement(string elementSelector, MouseClick click)
     {
         await htmlElementActionDriver.ClickElementAsync(elementSelector, click);
+    }
+
+    /// <summary>When step: Clicks the specified element while holding the mouse button for the requested duration.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    /// <param name="click">The mouse button, modifiers, and click type to use.</param>
+    /// <param name="milliseconds">The click duration in milliseconds.</param>
+    [When("the element '(.*)' is '(.*)' and held for '(.*)' miliseconds")]
+    public async Task ClickElement(string elementSelector, MouseClick click, int milliseconds)
+    {
+        await htmlElementActionDriver.ClickElementAsync(elementSelector, click, milliseconds);
     }
 
     /// <summary>
@@ -137,6 +155,25 @@ public class ElementInteractionBindings(IHtmlElementActionDriver htmlElementActi
     {
         var files = fileNames.Rows.Select(row => row["File Name"].ToString()).ToList();
         await htmlElementActionDriver.SelectFilesAsync(files, elementSelector);
+    }
+
+    /// <summary>When step: Drags an element onto another element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element to drag.</param>
+    /// <param name="targetElementSelector">The CSS or Playwright locator selector for the drop target.</param>
+    [When("the element '(.*)' is dragged onto element '(.*)'")]
+    public async Task DragOnto(string elementSelector, string targetElementSelector)
+    {
+        await htmlElementActionDriver.DragOntoAsync(elementSelector, targetElementSelector);
+    }
+
+    /// <summary>When step: Drags an element to page coordinates.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element to drag.</param>
+    /// <param name="posX">The horizontal destination coordinate in pixels.</param>
+    /// <param name="posY">The vertical destination coordinate in pixels.</param>
+    [When("the element '(.*)' is dragged to coordinates '(.*)', '(.*)'")]
+    public async Task DragTo(string elementSelector, int posX, int posY)
+    {
+        await htmlElementActionDriver.DragToAsync(elementSelector, posX, posY);
     }
 
 }

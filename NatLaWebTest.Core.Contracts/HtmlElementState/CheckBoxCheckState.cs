@@ -1,4 +1,4 @@
-﻿namespace NatLaWebTest.Core.Contracts;
+﻿namespace NatLaWebTest.Core.Contracts.HtmlElementState;
 
 /// <summary>
 ///     Identifies the state to apply to a checkbox or similar checkable element.

@@ -117,6 +117,7 @@ public class HtmlElementAssertionsBindings(IHtmlElementAssertionDriver htmlEleme
 
     /// <summary>
     ///     Then step: Asserts that an element matching the specified selector has the specified class.
+    ///     An element can have multiple classes, and this assertion checks for the presence of the specified class among them.
     /// </summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
     /// <param name="className">The class name.</param>

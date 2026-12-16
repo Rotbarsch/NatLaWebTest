@@ -6,6 +6,7 @@ namespace NatLaWebTest.Demo.WebViewApplication;
 /// </summary>
 public partial class MainWindow : Window
 {
+    /// <summary>Initializes the demo window and loads its local test page.</summary>
     public MainWindow()
     {
         InitializeComponent();

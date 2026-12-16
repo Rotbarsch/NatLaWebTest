@@ -79,6 +79,7 @@
       <h2>Keyboard interaction</h2>
       <div class="control"><label for="keyboardInput">Keyboard text</label><input id="keyboardInput" type="text"><output class="state" id="keyboardInputState" for="keyboardInput">Empty</output><output class="state" id="keyboardKeyState">No key pressed</output></div>
       <div class="control"><label for="keyboardTextarea">Keyboard multiline text</label><textarea id="keyboardTextarea"></textarea><output class="state" id="keyboardTextareaState" for="keyboardTextarea">Empty</output></div>
+      <div class="control"><label for="focusInput">Focus target</label><input id="focusInput" type="text"><output class="state" id="focusState">Not focused</output></div>
     </section>
 
     <section>
@@ -132,6 +133,16 @@
     </section>
 
     <section>
+      <h2>Drag and drop</h2>
+      <div class="control">
+        <button id="dragSource" type="button" draggable="true">Drag me</button>
+        <div id="dragTarget" class="state" style="min-height: 80px">Drop here</div>
+        <output id="dragState" class="state">No drop yet</output>
+        <output id="dragCoordinatesState" class="state">No drop coordinates yet</output>
+      </div>
+    </section>
+
+    <section>
       <h2>Buttons and form events</h2>
       <div class="control">
         <span class="group-label">Button</span>
@@ -144,6 +155,12 @@
         <span class="group-label">Click modifiers</span>
         <button id="modifierButton" type="button">Click with modifiers</button>
         <output class="state" id="clickModifiersState">No click yet</output>
+      </div>
+      <div class="control">
+        <label for="holdMinimumInput">Minimum mouse hold in milliseconds</label>
+        <input id="holdMinimumInput" type="number" min="0" value="0">
+        <button id="holdButton" type="button">Hold mouse button</button>
+        <output class="state" id="holdState">No hold yet</output>
       </div>
       <div class="control">
         <span class="group-label">Browser dialogs</span>
@@ -169,6 +186,8 @@
       <p class="muted">The form submit is intercepted so the page does not navigate or reload.</p>
     </section>
   </form>
+  <div id="boundsFixture" style="width: 123px; height: 47px; margin: 24px 18px;">Bounding box fixture</div>
+  <div id="scrollTarget" style="width: 1400px; height: 40px; margin-top: 900px;">Scroll target</div>
 </main>
 
 <script>
@@ -224,6 +243,11 @@
   document.getElementById("keyboardTextarea").addEventListener("keydown", reportKey);
 
   // Password: report presence and length, never echo the secret itself.
+  const focusInput = document.getElementById("focusInput");
+  const focusState = document.getElementById("focusState");
+  focusInput.addEventListener("focus", () => setState(focusState, "Focused"));
+  focusInput.addEventListener("blur", () => setState(focusState, "Blurred"));
+
   const password = document.getElementById("passwordInput");
   const passwordState = document.getElementById("passwordState");
   const updatePassword = () => setState(passwordState,
@@ -359,6 +383,46 @@
   });
   modifierButton.addEventListener("auxclick", event => event.preventDefault());
   modifierButton.addEventListener("contextmenu", event => event.preventDefault());
+
+  const holdButton = document.getElementById("holdButton");
+  const holdMinimumInput = document.getElementById("holdMinimumInput");
+  const holdState = document.getElementById("holdState");
+  let holdStartedAt;
+  let holdResults = [];
+  holdMinimumInput.addEventListener("input", () => {
+    holdResults = [];
+    setState(holdState, "No hold yet");
+  });
+  holdButton.addEventListener("mousedown", event => {
+    holdStartedAt = performance.now();
+    if (event.button === 1) event.preventDefault();
+  });
+  holdButton.addEventListener("mouseup", event => {
+    const duration = performance.now() - holdStartedAt;
+    const minimum = Number(holdMinimumInput.value);
+    const modifiers = [event.altKey && "ALT", event.shiftKey && "SHIFT", event.ctrlKey && "CTRL"].filter(Boolean);
+    const button = ["LEFT", "MIDDLE", "RIGHT"][event.button];
+    const action = [...modifiers, button].join(" + ");
+    const result = duration >= minimum ? `at least ${minimum} ms` : `${Math.round(duration)} ms (less than ${minimum} ms)`;
+    holdResults.push(`${action}: ${result}`);
+    setState(holdState, holdResults.join(" | "));
+  });
+  holdButton.addEventListener("auxclick", event => event.preventDefault());
+  holdButton.addEventListener("contextmenu", event => event.preventDefault());
+
+  const dragSource = document.getElementById("dragSource");
+  const dragTarget = document.getElementById("dragTarget");
+  dragSource.addEventListener("dragstart", event => {
+    event.dataTransfer.setData("text/plain", dragSource.id);
+  });
+  document.addEventListener("dragover", event => event.preventDefault());
+  document.addEventListener("drop", event => {
+    event.preventDefault();
+    const source = event.dataTransfer.getData("text/plain");
+    const destination = dragTarget.contains(event.target) ? "dragTarget" : "page";
+    setState(document.getElementById("dragState"), `${source} dropped on ${destination}`);
+    setState(document.getElementById("dragCoordinatesState"), `${event.clientX}, ${event.clientY}`);
+  });
 
   document.getElementById("demoForm").addEventListener("submit", event => {
     event.preventDefault();

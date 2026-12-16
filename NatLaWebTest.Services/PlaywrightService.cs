@@ -147,27 +147,70 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     }
 
     /// <inheritdoc />
-    public async Task SetCurrentPageViewPort(int width, int height)
+    public async Task SetCurrentPageViewPortAsync(int width, int height)
     {
         await CurrentPage.SetViewPort(width, height);
     }
 
     /// <inheritdoc />
-    public async Task SetDeviceLocation(float latitude, float longitude)
+    public async Task SetDeviceLocationAsync(float latitude, float longitude)
     {
         await BrowserManager.SetDeviceLocation(latitude, longitude);
     }
 
     /// <inheritdoc />
-    public async Task SetDevicePermissions(string origin, IEnumerable<string> requestedPermissions)
+    public async Task SetDevicePermissionsAsync(string origin, IEnumerable<string> requestedPermissions)
     {
         await BrowserManager.SetDevicePermissions(origin, requestedPermissions);
     }
 
     /// <inheritdoc />
-    public async Task RevokePermissions()
+    public async Task RevokePermissionsAsync()
     {
         await BrowserManager.RevokePermissions();
+    }
+
+    /// <inheritdoc />
+    public async Task ReloadCurrentPageAsync()
+    {
+        await CurrentPage.ReloadAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task CloseCurrentPageAsync()
+    {
+        var currentPage = CurrentPage;
+        var pages = GetOpenPages();
+        var page = pages.FirstOrDefault(candidate =>
+            _pages.TryGetValue(candidate, out var wrapper) && ReferenceEquals(wrapper, currentPage));
+        if (page is null)
+        {
+            throw new InvalidOperationException("The current page is not open.");
+        }
+
+        if (pages.Length == 1)
+        {
+            throw new InvalidOperationException("Cannot close the last open page.");
+        }
+
+        try
+        {
+            await currentPage.CloseAsync();
+        }
+        finally
+        {
+            if (page.IsClosed)
+            {
+                _pages.Remove(page);
+                var nextPage = GetOpenPages().FirstOrDefault();
+                _page = nextPage is null ? null : GetOrCreatePage(nextPage);
+            }
+        }
+
+        if (_page is null)
+        {
+            throw new InvalidOperationException("No open pages remain after closing the current page.");
+        }
     }
 
     private IPage[] GetOpenPages()

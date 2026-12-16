@@ -1,6 +1,8 @@
-﻿using NatLaWebTest.Drivers.Interfaces;
+﻿using NatLaWebTest.Core.Contracts.HtmlElementState;
+using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
 using Rotbarsch.Reqnroll.Services.Interfaces;
+using System.Globalization;
 
 namespace NatLaWebTest.Drivers;
 
@@ -68,5 +70,25 @@ public class HtmlElementStateDriver(IHtmlElementLocatorService elementLocatorSer
         var classValue = await element.GetAttributeAsync("class");
 
         variableService.SetVariable(variableName, classValue);
+    }
+
+    /// <inheritdoc />
+    public async Task StoreElementBoundingBoxPropertyAsync(ElementBoundingBoxProperty boundingBoxProperty, string elementSelector,
+        string variableName)
+    {
+        var element = await elementLocatorService.GetElementLocator(elementSelector);
+        var boundingBox = await element.BoundingBoxAsync();
+
+        var variableValue = boundingBoxProperty switch
+        {
+            ElementBoundingBoxProperty.PositionX => boundingBox?.X,
+            ElementBoundingBoxProperty.PositionY => boundingBox?.Y,
+            ElementBoundingBoxProperty.Width => boundingBox?.Width,
+            ElementBoundingBoxProperty.Height => boundingBox?.Height,
+            _ => throw new ArgumentOutOfRangeException(nameof(boundingBoxProperty), boundingBoxProperty, null)
+        };
+
+        var roundedValue = Math.Round(Convert.ToDouble(variableValue ?? 0), MidpointRounding.AwayFromZero);
+        variableService.SetVariable(variableName, roundedValue.ToString(CultureInfo.InvariantCulture));
     }
 }

@@ -25,10 +25,59 @@ Scenario: Switch between open pages by title and index
 	When the title of the current page is stored in variable 'currentTitle'
 	Then the value of variable 'currentTitle' equals 'HTML Input Playground'
 
+Scenario: Close the current page and switch to a remaining page
+	When the following JavaScript is executed:
+		"""
+		const second = window.open('about:blank');
+		second.document.title = 'Second page';
+		const third = window.open('about:blank');
+		third.document.title = 'Third page';
+		"""
+	And the browser switches to page with title 'Second page'
+	And the browser closes the current page
+	And the title of the current page is stored in variable 'currentTitle'
+	Then the value of variable 'currentTitle' equals 'HTML Input Playground'
+	When the browser switches to page at index 1
+	And the title of the current page is stored in variable 'currentTitle'
+	Then the value of variable 'currentTitle' equals 'Third page'
+	When the browser closes the current page
+	And the title of the current page is stored in variable 'currentTitle'
+	Then the value of variable 'currentTitle' equals 'HTML Input Playground'
+
+Scenario: Reload the current page
+	When the following JavaScript is executed:
+		"""
+		document.title = 'Changed title';
+		"""
+	And the title of the current page is stored in variable 'changedTitle'
+	Then the value of variable 'changedTitle' equals 'Changed title'
+	When the browser reloads the current page
+	And the title of the current page is stored in variable 'reloadedTitle'
+	Then the value of variable 'reloadedTitle' equals 'HTML Input Playground'
+
 @notWebView
 Scenario: Set viewport size
 	When the viewport of the current page is set to a width of '800' pixels and height of '600' pixels
 	Then the element '#viewportState' has inner text '800x600'
+
+@notWebView
+Scenario: Store and change page dimensions and scroll position
+	When the viewport of the current page is set to a width of '800' pixels and height of '600' pixels
+	When the page width is stored in variable 'pageWidth'
+	And the page height is stored in variable 'pageHeight'
+	Then the value of variable 'pageWidth' equals '800'
+	And the value of variable 'pageHeight' equals '600'
+	When the current page is scrolled to coordinates '100';'200'
+	And the horizontal scroll position of the current page is stored in variable 'horizontalScroll'
+	And the vertical scroll position of the current page is stored in variable 'verticalScroll'
+	Then the value of variable 'horizontalScroll' equals '100'
+	And the value of variable 'verticalScroll' equals '200'
+	When the current page is scrolled by '50' pixels horizontally
+	And the current page is scrolled by '25' pixels vertically
+	And the horizontal scroll position of the current page is stored in variable 'horizontalScrollAfterRelative'
+	And the vertical scroll position of the current page is stored in variable 'verticalScrollAfterRelative'
+	Then the value of variable 'horizontalScrollAfterRelative' equals '150'
+	And the value of variable 'verticalScrollAfterRelative' equals '225'
 
 @notWebView
 Scenario: Set device location

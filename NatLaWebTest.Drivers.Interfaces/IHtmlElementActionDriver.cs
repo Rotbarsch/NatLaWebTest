@@ -1,4 +1,4 @@
-﻿using NatLaWebTest.Core.Contracts;
+﻿using NatLaWebTest.Core.Contracts.HtmlElementState;
 using NatLaWebTest.Core.Contracts.MouseClickAction;
 
 namespace NatLaWebTest.Drivers.Interfaces;
@@ -11,7 +11,8 @@ public interface IHtmlElementActionDriver
     /// <summary>Clicks an element using the specified mouse action.</summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="click">The mouse button, modifiers, and click type to use.</param>
-    Task ClickElementAsync(string elementSelector, MouseClick click);
+    /// <param name="milliseconds">The number of milliseconds to hold the click.</param>
+    Task ClickElementAsync(string elementSelector, MouseClick click, int? milliseconds = null);
 
     /// <summary>Enters a value into an HTML element.</summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
@@ -41,4 +42,19 @@ public interface IHtmlElementActionDriver
     /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
     /// <param name="seconds">The number of seconds to keep the pointer over the element.</param>
     Task HoverElementAsync(string elementSelector, double seconds);
+
+    /// <summary>Moves keyboard focus to an HTML element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector.</param>
+    Task FocusElementAsync(string elementSelector);
+
+    /// <summary>Drags an HTML element onto another element.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element to drag.</param>
+    /// <param name="targetElementSelector">The CSS or Playwright locator selector for the drop target.</param>
+    Task DragOntoAsync(string elementSelector, string targetElementSelector);
+
+    /// <summary>Drags an HTML element to page coordinates.</summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element to drag.</param>
+    /// <param name="posX">The horizontal destination coordinate in pixels.</param>
+    /// <param name="posY">The vertical destination coordinate in pixels.</param>
+    Task DragToAsync(string elementSelector, int posX, int posY);
 }

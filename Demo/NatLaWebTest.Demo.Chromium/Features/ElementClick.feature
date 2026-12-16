@@ -6,6 +6,14 @@ Background:
 	Given the browser is prepared
 	When the browser navigates to '$(testPage)'
 
+Scenario: Hold the mouse button during single and double clicks
+	When the value '290' is entered into the element '#holdMinimumInput'
+	And the element '#holdButton' is 'SHIFT + RIGHT CLICKED' and held for '300' miliseconds
+	Then the element '#holdState' has inner text 'SHIFT + RIGHT: at least 290 ms'
+	When the value '490' is entered into the element '#holdMinimumInput'
+	And the element '#holdButton' is 'LEFT DOUBLE CLICKED' and held for '500' miliseconds
+	Then the element '#holdState' has inner text 'LEFT: at least 490 ms | LEFT: at least 490 ms'
+
 Scenario: Click with every modifier, button, and click type combination
 	When the element '#modifierButton' is 'LEFT CLICKED'
 	Then the element '#clickModifiersState' has inner text 'LEFT CLICKED'
