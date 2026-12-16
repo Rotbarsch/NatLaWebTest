@@ -92,6 +92,11 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     }
 
     /// <summary>When step: Revokes all browser permissions.</summary>
+    /// <remarks>
+    ///     In WebKit, a geolocation permission query may reject with <c>NotSupportedError</c> after revocation,
+    ///     and an existing document may retain geolocation access. To verify revocation, request geolocation
+    ///     from a fresh document on a localhost origin and check for permission denial.
+    /// </remarks>
     [When("all permissions are revoked")]
     public async Task RevokePermissions()
     {

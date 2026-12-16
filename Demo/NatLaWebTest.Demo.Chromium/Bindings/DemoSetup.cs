@@ -26,4 +26,11 @@ public class DemoSetup(IVariableService variableService)
         variableService.SetVariable("testPage", testPageUri.ToString());
         variableService.SetVariable("testPageOrigin", "");
     }
+
+    /// <summary>Marks WebKit-only scenarios as inapplicable to Chromium.</summary>
+    [BeforeScenario("webKitOnly")]
+    public void SkipWebKitOnlyScenario()
+    {
+        NUnit.Framework.Assert.Inconclusive("Test is only applicable to WebKit.");
+    }
 }

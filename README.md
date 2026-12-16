@@ -52,6 +52,7 @@ Checkout the [Wiki](https://github.com/Rotbarsch/NatLaWebTest/wiki) for more inf
 - **Readable assertions**: Check element existence, visibility, checked state, enabled state, attributes, CSS classes, and inner text.
 - **Element interactions**: Navigate pages, click elements, and use left, middle, right, double, and modifier-key click combinations.
 - **Flexible browser setup**: Launch a Playwright-bundled browser, launch an installed browser, or connect to an existing browser through CDP.
+- **Device emulation**: Configure Playwright device profiles, viewport, geolocation, permissions, locale, timezone, mobile mode, and color scheme.
 - **Integration with Reqnroll**: Use Reqnroll IDE integrations, NUnit test runners, test explorers, and standard .NET tooling.
 - **Ready for AI**: The natural-language scenarios are well suited for AI-assisted test generation and analysis.
 
@@ -112,6 +113,69 @@ Additional settings include:
 `actionDebounce` is the delay in milliseconds applied before each Gherkin step executes. It can make test execution easier to follow while debugging or demoing; the default is `0` (no delay).
 
 Do not configure both `browserExecutablePath` and `cdpEndpointUrl` at the same time. `LaunchInstalled` requires `browserExecutablePath`, and `Connect` requires `cdpEndpointUrl`.
+
+### Device Emulation
+Device emulation is configured with the optional `deviceEmulation` section. It is available in `LaunchBundled` and `LaunchInstalled` modes; settings are ignored when `browserMode` is `Connect`.
+
+```json
+{
+  "browserType": "Chromium",
+  "browserMode": "LaunchBundled",
+  "deviceEmulation": {
+    "deviceIdentifier": "Pixel 5",
+    "viewPort": {
+      "width": 393,
+      "height": 851,
+      "scaleFactor": 2
+    },
+    "permissions": {
+      "origin": "https://example.com",
+      "permissions": [ "geolocation", "notifications" ]
+    },
+    "geolocation": {
+      "latitude": 52.5208,
+      "longitude": 13.4050,
+      "accuracy": 10
+    },
+    "offline": false,
+    "javaScriptEnabled": true,
+    "isMobile": true,
+    "userAgent": "Example mobile browser",
+    "locale": "de-DE",
+    "timezoneId": "Europe/Berlin",
+    "colorScheme": "Dark"
+  }
+}
+```
+
+`deviceIdentifier` is the name of a device known to Playwright, such as `Pixel 5` or `iPhone 13`. It is applied first, and any explicitly set properties in the other `deviceEmulation` fields override the profile defaults.
+
+The available device-emulation settings are:
+
+- `deviceIdentifier` - Playwright device profile name.
+- `viewPort` - Viewport `width`, `height`, and integer `scaleFactor`.
+- `permissions` - Permission names and the origin to which they are granted.
+- `geolocation` - Latitude, longitude, and optional accuracy in meters.
+- `offline` - Whether the browser context is simulated as offline.
+- `javaScriptEnabled` - Whether JavaScript is enabled. Defaults to `true`.
+- `isMobile` - Whether the browser context treats the device as mobile.
+- `userAgent` - Browser user-agent string.
+- `locale` - Browser locale identifier, such as `de-DE`.
+- `timezoneId` - IANA timezone identifier, such as `Europe/Berlin`.
+- `colorScheme` - `Null`, `NoPreference`, `Light`, or `Dark`.
+
+Geolocation requires the `geolocation` permission for the relevant origin. Playwright permission names include values such as `geolocation`, `notifications`, and `camera`.
+
+Device emulation can also be changed during a scenario:
+
+```gherkin
+When the viewport of the current page is set to a width of '800' pixels and height of '600' pixels
+When the location of the device is set to latitude '52.5208' and longitude '13.4050'
+When the following permissions are granted for origin 'https://example.com':
+    | Permission Name |
+    | geolocation     |
+When all permissions are revoked
+```
 
 ### Additional configuration files
 Environment-specific settings can be loaded with `additionalConfigurationFiles`. Files are loaded and merged in order, and the last value for a setting wins.
