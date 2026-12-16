@@ -148,6 +148,8 @@ Device emulation is configured with the optional `deviceEmulation` section. It i
 }
 ```
 
+Keep in mind that Playwright Device Identifiers have a property describing the browser engine, but it's ignored by NatLaWebTest. Use the browser type property in configuration JSON instead.
+
 `deviceIdentifier` is the name of a device known to Playwright, such as `Pixel 5` or `iPhone 13`. It is applied first, and any explicitly set properties in the other `deviceEmulation` fields override the profile defaults.
 
 The available device-emulation settings are:
