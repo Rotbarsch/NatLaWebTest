@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/Demo/">
     <Project Path="Demo/NatLaWebTest.Demo.Chromium/NatLaWebTest.Demo.Chromium.csproj" />
+    <Project Path="Demo/NatLaWebTest.Demo.DeviceEmulation/NatLaWebTest.Demo.DeviceEmulation.csproj" Id="5fab9b82-a9f0-4d75-8478-6085006fa706" />
     <Project Path="Demo/NatLaWebTest.Demo.Edge/NatLaWebTest.Demo.Edge.csproj" />
     <Project Path="Demo/NatLaWebTest.Demo.Firefox/NatLaWebTest.Demo.Firefox.csproj" Id="3f4841db-bd41-442d-9fd4-4e81b80bc6de" />
     <Project Path="Demo/NatLaWebTest.Demo.WebKit/NatLaWebTest.Demo.WebKit.csproj" Id="8d3d1857-114e-4be2-903f-ceeefd204523" />
