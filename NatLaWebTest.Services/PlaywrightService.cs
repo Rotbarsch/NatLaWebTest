@@ -214,6 +214,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         }
     }
 
+    /// <inheritdoc />
     public async Task CancelDownloadAsync(string fileName)
     {
         var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);
@@ -222,6 +223,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         await download!.CancelAsync();
     }
 
+    /// <inheritdoc />
     public async Task SaveDownloadAsync(string fileName, string targetPath)
     {
         var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);
@@ -230,6 +232,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         await download!.SaveTo(targetPath);
     }
 
+    /// <inheritdoc />
     public void AssertDownloadExists(string fileName)
     {
         var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);

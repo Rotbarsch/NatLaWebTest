@@ -13,8 +13,7 @@ public class DownloadAssertionsBindings(IDownloadDriver downloadAssertionDriver)
     /// <summary>
     /// Checks whether the current page has initiated a download with the specified file name.
     /// </summary>
-    /// <param name="fileName"></param>
-    /// <returns></returns>
+    /// <param name="fileName">The suggested file name of the download.</param>
     [Then("download of file '(.*)' started")]
     public void AssertDownloadExists(string fileName)
     {
