@@ -20,7 +20,8 @@ public static class ServiceCollectionExtensions
             .AddScoped<IHtmlElementAssertionDriver, HtmlElementAssertionDriver>()
             .AddScoped<IHtmlElementActionDriver, HtmlElementActionDriver>()
             .AddScoped<IBrowserDialogDriver, BrowserDialogDriver>()
-            .AddScoped<IHtmlElementStateDriver, HtmlElementStateDriver>();
+            .AddScoped<IHtmlElementStateDriver, HtmlElementStateDriver>()
+            .AddScoped<IDownloadDriver, DownloadDriver>();
 
         return serviceCollection;
     }

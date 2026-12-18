@@ -83,4 +83,8 @@ public interface IPlaywrightService
     /// <summary>Closes the current page and selects the first remaining open page.</summary>
     /// <exception cref="InvalidOperationException">The current page is unavailable or is the last open page.</exception>
     Task CloseCurrentPageAsync();
+
+    Task CancelDownloadAsync(string fileName);
+    Task SaveDownloadAsync(string fileName, string targetPath);
+    void AssertDownloadExists(string fileName);
 }

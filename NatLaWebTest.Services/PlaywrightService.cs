@@ -3,6 +3,7 @@ using NatLaWebTest.Core.Contracts.BrowserManagement;
 using NatLaWebTest.Core.Contracts.Settings;
 using NatLaWebTest.Services.BrowserManagement;
 using NatLaWebTest.Services.Interfaces;
+using NUnit.Framework;
 
 namespace NatLaWebTest.Services;
 
@@ -211,6 +212,28 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         {
             throw new InvalidOperationException("No open pages remain after closing the current page.");
         }
+    }
+
+    public async Task CancelDownloadAsync(string fileName)
+    {
+        var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);
+        Assert.NotNull(download, "Download not found: " + fileName);
+
+        await download!.CancelAsync();
+    }
+
+    public async Task SaveDownloadAsync(string fileName, string targetPath)
+    {
+        var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);
+        Assert.NotNull(download, "Download not found: " + fileName);
+
+        await download!.SaveTo(targetPath);
+    }
+
+    public void AssertDownloadExists(string fileName)
+    {
+        var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);
+        Assert.NotNull(download, "Download not found: " + fileName);
     }
 
     private IPage[] GetOpenPages()

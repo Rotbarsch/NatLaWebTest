@@ -11,11 +11,6 @@ public class PlaywrightPage
     private readonly IPage _page;
 
     /// <summary>
-    ///     Gets or sets the action invoked when a browser dialog opens.
-    /// </summary>
-    public Func<PlaywrightBrowserDialog, Task> DialogAction { get; set; }
-
-    /// <summary>
     ///     Initializes a new instance of the <see cref="PlaywrightPage" /> class.
     /// </summary>
     /// <param name="page">The Playwright page to wrap.</param>
@@ -40,7 +35,22 @@ public class PlaywrightPage
         {
             await DialogAction.Invoke(new PlaywrightBrowserDialog(dialog));
         };
+
+        _page.Download += async (_, download) =>
+        {
+            Downloads.Add(new PlaywrightDownload(download));
+        };
     }
+
+    /// <summary>
+    ///     Gets or sets the action invoked when a browser dialog opens.
+    /// </summary>
+    public Func<PlaywrightBrowserDialog, Task> DialogAction { get; set; }
+
+    /// <summary>
+    /// Stores Downloads triggered by the current page.
+    /// </summary>
+    public List<PlaywrightDownload> Downloads { get; set; } = [];
 
     /// <summary>Gets the current page URL.</summary>
     public string Url => _page.Url;
