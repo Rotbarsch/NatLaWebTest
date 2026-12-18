@@ -83,4 +83,17 @@ public interface IPlaywrightService
     /// <summary>Closes the current page and selects the first remaining open page.</summary>
     /// <exception cref="InvalidOperationException">The current page is unavailable or is the last open page.</exception>
     Task CloseCurrentPageAsync();
+
+    /// <summary>Cancels the download with the specified suggested file name.</summary>
+    /// <param name="fileName">The suggested file name of the download.</param>
+    Task CancelDownloadAsync(string fileName);
+
+    /// <summary>Saves the download with the specified suggested file name.</summary>
+    /// <param name="fileName">The suggested file name of the download.</param>
+    /// <param name="targetPath">The path where the downloaded file should be saved.</param>
+    Task SaveDownloadAsync(string fileName, string targetPath);
+
+    /// <summary>Asserts that a download with the specified suggested file name was initiated.</summary>
+    /// <param name="fileName">The suggested file name of the download.</param>
+    void AssertDownloadExists(string fileName);
 }
