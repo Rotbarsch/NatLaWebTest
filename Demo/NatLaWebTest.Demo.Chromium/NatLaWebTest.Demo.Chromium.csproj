@@ -32,9 +32,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="rotbarsch.reqnroll.Development.json">
-		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
 		<None Update="rotbarsch.reqnroll.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>

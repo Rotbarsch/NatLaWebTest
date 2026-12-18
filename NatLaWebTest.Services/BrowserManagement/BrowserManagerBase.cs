@@ -90,10 +90,16 @@ public abstract class BrowserManagerBase : IBrowserManager
                 Height = deviceEmulationSettings.ViewPort.Height
             };
         }
-        options.DeviceScaleFactor = deviceEmulationSettings?.ViewPort?.ScaleFactor;
+        if (deviceEmulationSettings?.ViewPort is not null)
+        {
+            options.DeviceScaleFactor = deviceEmulationSettings.ViewPort.ScaleFactor;
+        }
 
         // IsMobile
-        options.IsMobile = deviceEmulationSettings?.IsMobile;
+        if (deviceEmulationSettings?.IsMobile == true)
+        {
+            options.IsMobile = true;
+        }
 
         // Geolocation
         if (deviceEmulationSettings?.Geolocation is not null)
@@ -107,19 +113,25 @@ public abstract class BrowserManagerBase : IBrowserManager
         }
 
         // Offline
-        options.Offline = deviceEmulationSettings?.Offline;
+        if (deviceEmulationSettings?.Offline == true)
+        {
+            options.Offline = true;
+        }
 
         // JavaScriptEnabled
-        options.JavaScriptEnabled = deviceEmulationSettings?.JavaScriptEnabled;
+        if (deviceEmulationSettings?.JavaScriptEnabled == false)
+        {
+            options.JavaScriptEnabled = false;
+        }
 
         // Locale
-        options.Locale = deviceEmulationSettings?.Locale;
+        options.Locale = deviceEmulationSettings?.Locale ?? options.Locale;
 
         // TimezoneId
-        options.TimezoneId = deviceEmulationSettings?.TimezoneId;
+        options.TimezoneId = deviceEmulationSettings?.TimezoneId ?? options.TimezoneId;
 
         // UserAgent
-        options.UserAgent = deviceEmulationSettings?.UserAgent;
+        options.UserAgent = deviceEmulationSettings?.UserAgent ?? options.UserAgent;
 
         // ColorScheme
         if (deviceEmulationSettings?.ColorScheme is not null)

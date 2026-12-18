@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
   <title>HTML Input Playground</title>
   <style>
     :root {
@@ -182,6 +182,16 @@
         <output class="state" id="locationState">Location not requested</output>
         <button id="queryPermissionButton" type="button">Query geolocation permission</button>
         <output class="state" id="permissionsState">Permission not queried</output>
+        <output class="state" id="pixelRatioState">Unknown pixel ratio</output>
+        <output class="state" id="touchState">Unknown touch support</output>
+        <output class="state" id="pointerState">Unknown pointer</output>
+        <output class="state" id="hoverState">Unknown hover support</output>
+        <output class="state" id="userAgentState">Unknown user agent</output>
+        <output class="state" id="languageState">Unknown language</output>
+        <output class="state" id="numberFormatState">Unknown number format</output>
+        <output class="state" id="timezoneState">Unknown time zone</output>
+        <output class="state" id="colorSchemeState">Unknown color scheme</output>
+        <output class="state" id="onlineState">Unknown connectivity</output>
       </div>
       <p class="muted">The form submit is intercepted so the page does not navigate or reload.</p>
     </section>
@@ -273,6 +283,23 @@
   );
   updateViewportState();
   window.addEventListener("resize", updateViewportState);
+
+  // Device emulation read-outs.
+  const showDeviceState = (id, value) => setState(document.getElementById(id), value);
+  const mediaMatches = query => window.matchMedia(query).matches;
+  showDeviceState("pixelRatioState", window.devicePixelRatio.toFixed(2));
+  showDeviceState("touchState", navigator.maxTouchPoints > 0 ? "touch" : "no touch");
+  showDeviceState("pointerState", mediaMatches("(pointer: coarse)") ? "coarse" : "fine");
+  showDeviceState("hoverState", mediaMatches("(hover: hover)") ? "hover" : "no hover");
+  showDeviceState("userAgentState", navigator.userAgent);
+  showDeviceState("languageState", navigator.language);
+  showDeviceState("numberFormatState", (1234567.891).toLocaleString());
+  showDeviceState("timezoneState", Intl.DateTimeFormat().resolvedOptions().timeZone);
+  showDeviceState("colorSchemeState", mediaMatches("(prefers-color-scheme: dark)") ? "dark" : "light");
+  const updateOnlineState = () => showDeviceState("onlineState", navigator.onLine ? "online" : "offline");
+  updateOnlineState();
+  window.addEventListener("online", updateOnlineState);
+  window.addEventListener("offline", updateOnlineState);
 
   document.getElementById("requestLocationButton").addEventListener("click", () => {
     navigator.geolocation.getCurrentPosition(
