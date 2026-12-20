@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NatLaWebTest.Core.Contracts.BrowserDialogs;
+using NatLaWebTest.Core.Contracts.Settings.TestReport;
 
 namespace NatLaWebTest.Core.Contracts.BrowserManagement;
 
@@ -124,10 +125,28 @@ public class PlaywrightPage
         await _page.ReloadAsync();
     }
 
+    /// <summary>Takes a screenshot of the page.</summary>
+    /// <returns>The screenshot as a byte array.</returns>
+    public async Task<string> TakeScreenshotAsync(ScreenshotFormat format, int quality)
+    {
+        var screenshot = await _page.ScreenshotAsync(new PageScreenshotOptions
+        {
+            Type = ToScreenshotType(format),
+            Quality = quality,
+        });
+
+        return $"data:image/{format.ToString().ToLowerInvariant()};base64,{Convert.ToBase64String(screenshot)}";
+    }
+
     /// <summary>Closes and disposes the page.</summary>
     public async Task CloseAsync()
     {
         await _page.CloseAsync();
         await _page.DisposeAsync();
+    }
+
+    private ScreenshotType? ToScreenshotType(ScreenshotFormat format)
+    {
+        return Enum.Parse<ScreenshotType>(format.ToString(), ignoreCase: true);
     }
 }

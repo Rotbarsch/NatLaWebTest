@@ -42,6 +42,9 @@ public interface IPlaywrightService
     /// <returns>The current page title.</returns>
     Task<string> GetPageTitleAsync();
 
+    /// <summary>Gets whether an initialized current page is available.</summary>
+    public bool HasCurrentPage { get; }
+
     /// <summary>
     ///     Gets the current Playwright page. Throws when the browser is not initialized.
     /// </summary>
@@ -96,4 +99,8 @@ public interface IPlaywrightService
     /// <summary>Asserts that a download with the specified suggested file name was initiated.</summary>
     /// <param name="fileName">The suggested file name of the download.</param>
     void AssertDownloadExists(string fileName);
+
+    /// <summary>Takes a screenshot of the current page, if enabled in settings. If disabled, returns empty base64 string.</summary>
+    /// <returns>The screenshot as a base64-encoded string.</returns>
+    Task<string> TakeScreenshotAsync();
 }
