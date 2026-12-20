@@ -51,6 +51,18 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     }
 
     /// <inheritdoc />
+    public async Task NavigateToNextHistoryEntry()
+    {
+        await playwrightService.NavigateToNextHistoryEntryAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task NavigateToPreviousHistoryEntry()
+    {
+        await playwrightService.NavigateToPreviousHistoryEntryAsync();
+    }
+
+    /// <inheritdoc />
     public async Task SwitchToPageAsync(string title)
     {
         await playwrightService.SwitchToPageAsync(title);

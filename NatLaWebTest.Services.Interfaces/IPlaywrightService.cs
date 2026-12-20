@@ -110,4 +110,10 @@ public interface IPlaywrightService
     /// <summary>Takes a screenshot of the current page, if enabled in settings. If disabled, returns empty base64 string.</summary>
     /// <returns>The screenshot as a base64-encoded string.</returns>
     Task<string> TakeScreenshotAsync();
+
+    /// <summary>Navigates to the next entry in browser history.</summary>
+    Task NavigateToNextHistoryEntryAsync();
+
+    /// <summary>Navigates to the previous entry in browser history.</summary>
+    Task NavigateToPreviousHistoryEntryAsync();
 }

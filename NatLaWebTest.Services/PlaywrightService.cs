@@ -282,6 +282,18 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         return $"data:image/png;base64,";
     }
 
+    /// <inheritdoc />
+    public async Task NavigateToNextHistoryEntryAsync()
+    {
+        await CurrentPage.NavigateForwardAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task NavigateToPreviousHistoryEntryAsync()
+    {
+        await CurrentPage.NavigateBackAsync();
+    }
+
     private IPage[] GetOpenPages()
     {
         if (!_initialized)

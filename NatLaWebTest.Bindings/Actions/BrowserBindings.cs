@@ -137,4 +137,18 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     {
         playwrightDriver.SwitchToMainFrame();
     }
+
+    /// <summary>When step: Navigates the browser to the next entry in its history.</summary>
+    [When("the next history entry is navigated to")]
+    public async Task NavigateToNextHistoryEntry()
+    {
+        await playwrightDriver.NavigateToNextHistoryEntry();
+    }
+
+    /// <summary>When step: Navigates the browser to the previous entry in its history.</summary>
+    [When("the previous history entry is navigated to")]
+    public async Task NavigateToPreviousHistoryEntry()
+    {
+        await playwrightDriver.NavigateToPreviousHistoryEntry();
+    }
 }

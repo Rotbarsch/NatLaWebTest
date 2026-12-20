@@ -153,6 +153,18 @@ public class PlaywrightPage
         return $"data:image/{format.ToString().ToLowerInvariant()};base64,{Convert.ToBase64String(screenshot)}";
     }
 
+    /// <summary>Navigates to the next entry in browser history.</summary>
+    public async Task NavigateForwardAsync()
+    {
+        await _page.GoForwardAsync();
+    }
+
+    /// <summary>Navigates to the previous entry in browser history.</summary>
+    public async Task NavigateBackAsync()
+    {
+        await _page.GoBackAsync();
+    }
+
     /// <summary>Closes and disposes the page.</summary>
     public async Task CloseAsync()
     {

@@ -67,6 +67,17 @@ Scenario: Reload the current page
 	And the title of the current page is stored in variable 'reloadedTitle'
 	Then the value of variable 'reloadedTitle' equals 'HTML Input Playground'
 
+Scenario: Navigate forward and backward through browser history
+	When the browser navigates to '$(testPage)?history=next'
+	And the URL of the current page is stored in variable 'forwardEntryUrl'
+	Then the value of variable 'forwardEntryUrl' contains 'history=next'
+	When the previous history entry is navigated to
+	And the URL of the current page is stored in variable 'previousEntryUrl'
+	Then the value of variable 'previousEntryUrl' contains 'testpage.html'
+	When the next history entry is navigated to
+	And the URL of the current page is stored in variable 'nextEntryUrl'
+	Then the value of variable 'nextEntryUrl' contains 'history=next'
+
 @notWebView
 Scenario: Set viewport size
 	When the viewport of the current page is set to a width of '800' pixels and height of '600' pixels

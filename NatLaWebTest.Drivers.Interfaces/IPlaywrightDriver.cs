@@ -110,4 +110,10 @@ public interface IPlaywrightDriver
 
     /// <summary>Switches element locators back to the main page frame.</summary>
     void SwitchToMainFrame();
+
+    /// <summary>Navigates to the next entry in browser history.</summary>
+    Task NavigateToNextHistoryEntry();
+
+    /// <summary>Navigates to the previous entry in browser history.</summary>
+    Task NavigateToPreviousHistoryEntry();
 }
