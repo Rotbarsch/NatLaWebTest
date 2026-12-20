@@ -23,7 +23,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous click operation.</returns>
     public async Task ClickElementAsync(string elementSelector, MouseClick click, int? milliseconds = null)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
 
         switch (click.ClickType)
         {
@@ -55,7 +55,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous fill operation.</returns>
     public async Task EnterValueAsync(string elementSelector, string value)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         await element.FillAsync(value);
     }
 
@@ -64,7 +64,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous clear operation.</returns>
     public async Task ClearElementAsync(string elementSelector)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         await element.ClearAsync();
     }
 
@@ -74,7 +74,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous state change.</returns>
     public async Task SetCheckedStateAsync(string elementSelector, CheckBoxCheckState checkBoxState)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
 
         if (checkBoxState == CheckBoxCheckState.Indeterminate)
         {
@@ -92,7 +92,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous selection operation.</returns>
     public async Task SelectItemsAsync(IEnumerable<string> itemNames, string elementSelector)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         await element.SelectOptionAsync(itemNames);
     }
 
@@ -102,7 +102,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous file-selection operation.</returns>
     public async Task SelectFilesAsync(List<string> list, string elementSelector)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         await element.SetInputFilesAsync(list);
     }
 
@@ -112,7 +112,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <returns>A task that represents the asynchronous hover operation.</returns>
     public async Task HoverElementAsync(string elementSelector, double seconds)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         await element.HoverAsync();
         await Task.Delay(TimeSpan.FromSeconds(seconds));
     }
@@ -120,15 +120,15 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <inheritdoc />
     public async Task FocusElementAsync(string elementSelector)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         await element.FocusAsync();
     }
 
     /// <inheritdoc />
     public async Task DragOntoAsync(string elementSelector, string targetElementSelector)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
-        var targetElement = await htmlElementLocatorService.GetElementLocator(targetElementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
+        var targetElement = await htmlElementLocatorService.GetElementLocatorAsync(targetElementSelector);
 
         await element.DragToAsync(targetElement);
     }
@@ -136,7 +136,7 @@ public class HtmlElementActionDriver(IHtmlElementLocatorService htmlElementLocat
     /// <inheritdoc />
     public async Task DragToAsync(string elementSelector, int posX, int posY)
     {
-        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        var element = await htmlElementLocatorService.GetElementLocatorAsync(elementSelector);
         var mouse = element.Page.Mouse;
 
         await element.HoverAsync();

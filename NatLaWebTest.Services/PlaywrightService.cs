@@ -24,7 +24,6 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     private bool _initialized = false;
 
     /// <inheritdoc />
-    /// <inheritdoc />
     public bool HasCurrentPage => _page is not null && _initialized;
 
     /// <inheritdoc />
@@ -103,10 +102,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
             throw new InvalidOperationException($"More than one open page has the title '{title}'. Select a page by index instead.");
         }
 
-        if (_page is not null)
-        {
-            _page.SwitchToMainFrame();
-        }
+        _page?.SwitchToMainFrame();
 
         _page = GetOrCreatePage(matchingPages[0]);
     }
@@ -123,10 +119,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
             throw new ArgumentOutOfRangeException(nameof(index), index, message);
         }
 
-        if (_page is not null)
-        {
-            _page.SwitchToMainFrame();
-        }
+        _page?.SwitchToMainFrame();
 
         _page = GetOrCreatePage(pages[index]);
     }
@@ -140,7 +133,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     /// <inheritdoc />
     public async Task<string> GetPageTitleAsync()
     {
-        return await CurrentPage.TitleAsync();
+        return await CurrentPage.GetTitleAsync();
     }
 
     /// <inheritdoc />
@@ -164,7 +157,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     /// <inheritdoc />
     public async Task SetCurrentPageViewPortAsync(int width, int height)
     {
-        await CurrentPage.SetViewPort(width, height);
+        await CurrentPage.SetViewPortAsync(width, height);
     }
 
     /// <inheritdoc />
@@ -209,11 +202,8 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         var currentPage = CurrentPage;
         var pages = GetOpenPages();
         var page = pages.FirstOrDefault(candidate =>
-            _pages.TryGetValue(candidate, out var wrapper) && ReferenceEquals(wrapper, currentPage));
-        if (page is null)
-        {
-            throw new InvalidOperationException("The current page is not open.");
-        }
+            _pages.TryGetValue(candidate, out var wrapper) && ReferenceEquals(wrapper, currentPage))
+                   ?? throw new InvalidOperationException("The current page is not open.");
 
         if (pages.Length == 1)
         {
@@ -231,10 +221,7 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
                 _pages.Remove(page);
                 var nextPage = GetOpenPages().FirstOrDefault();
                 _page = nextPage is null ? null : GetOrCreatePage(nextPage);
-                if (_page is not null)
-                {
-                    _page.SwitchToMainFrame();
-                }
+                _page?.SwitchToMainFrame();
             }
         }
 

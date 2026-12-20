@@ -11,7 +11,7 @@ namespace NatLaWebTest.Bindings.Actions;
 public class DownloadBindings(IDownloadDriver downloadDriver)
 {
     /// <summary>
-    ///     When step: Cancels the download of the specified file name. No-Op if download is already completed or canceled.
+    ///     When step: Cancels the download of the specified file name.
     /// </summary>
     /// <param name="fileName">The file name of the download to cancel.</param>
     [When("the download of file '(.*)' is canceled")]

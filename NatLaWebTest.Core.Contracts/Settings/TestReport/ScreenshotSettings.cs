@@ -7,6 +7,6 @@ public record ScreenshotSettings
     public bool EnableScreenshots { get; set; } = true;
     /// <summary>Gets or sets the screenshot image format.</summary>
     public ScreenshotFormat ScreenshotFormat { get; set; } = ScreenshotFormat.Jpeg;
-    /// <summary>Gets or sets the screenshot compression quality.</summary>
+    /// <summary>Gets or sets the JPEG screenshot compression quality from 0 to 100.</summary>
     public int ScreenshotQuality { get; set; } = 80;
 }

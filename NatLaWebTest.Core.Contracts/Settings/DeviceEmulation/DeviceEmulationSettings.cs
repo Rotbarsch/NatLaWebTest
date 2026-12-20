@@ -1,11 +1,11 @@
 ﻿namespace NatLaWebTest.Core.Contracts.Settings.DeviceEmulation;
 
 /// <summary>
-/// Properties mapping to Playwrights Device Emulation. See https://playwright.dev/dotnet/docs/emulation for more.
+/// Properties mapping to Playwright Device Emulation. See https://playwright.dev/dotnet/docs/emulation for more.
 ///
 /// Note: DeviceIdentifier is applied first. All other set properties are applied afterwards, overriding the device defaults if set.
 ///
-/// Note: Naturally, this won't work with <see cref="NatLaPlayTestBrowserSettings.BrowserMode"/> set to <see cref="BrowserMode.Connect"/>. All settigs are ignored in that case.
+/// Note: Naturally, this won't work with <see cref="NatLaPlayTestBrowserSettings.BrowserMode"/> set to <see cref="BrowserMode.Connect"/>. All settings are ignored in that case.
 /// </summary>
 public record DeviceEmulationSettings
 {
@@ -35,7 +35,7 @@ public record DeviceEmulationSettings
     public bool Offline { get; set; }
 
     /// <summary>
-    /// Disabled JavaScript on the device.
+    /// Disables JavaScript on the device.
     /// </summary>
     public bool JavaScriptEnabled { get; set; } = true;
 

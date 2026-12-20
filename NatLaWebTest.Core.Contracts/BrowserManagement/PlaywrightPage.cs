@@ -50,7 +50,7 @@ public class PlaywrightPage
     public Func<PlaywrightBrowserDialog, Task> DialogAction { get; set; }
 
     /// <summary>
-    /// Stores Downloads triggered by the current page.
+    ///     Gets or sets downloads triggered by the current page.
     /// </summary>
     public List<PlaywrightDownload> Downloads { get; set; } = [];
 
@@ -85,7 +85,7 @@ public class PlaywrightPage
 
     /// <summary>Gets the current page title.</summary>
     /// <returns>The current page title.</returns>
-    public async Task<string> TitleAsync() => await _page.TitleAsync();
+    public async Task<string> GetTitleAsync() => await _page.TitleAsync();
 
     /// <summary>Evaluates JavaScript in the page.</summary>
     /// <param name="script">The JavaScript code to evaluate.</param>
@@ -94,7 +94,7 @@ public class PlaywrightPage
     /// <summary>Sets the current page viewport size.</summary>
     /// <param name="width">The viewport width in pixels.</param>
     /// <param name="height">The viewport height in pixels.</param>
-    public async Task SetViewPort(int width, int height) => await _page.SetViewportSizeAsync(width, height);
+    public async Task SetViewPortAsync(int width, int height) => await _page.SetViewportSizeAsync(width, height);
 
     /// <summary>Gets the current page viewport width.</summary>
     /// <returns>The viewport width in pixels, or <c>-1</c> when unavailable.</returns>
@@ -141,7 +141,9 @@ public class PlaywrightPage
     }
 
     /// <summary>Takes a screenshot of the page.</summary>
-    /// <returns>The screenshot as a byte array.</returns>
+    /// <param name="format">The screenshot image format.</param>
+    /// <param name="quality">The screenshot compression quality.</param>
+    /// <returns>The screenshot as a base64-encoded data URI.</returns>
     public async Task<string> TakeScreenshotAsync(ScreenshotFormat format, int quality)
     {
         var screenshot = await _page.ScreenshotAsync(new PageScreenshotOptions
@@ -172,7 +174,7 @@ public class PlaywrightPage
         await _page.DisposeAsync();
     }
 
-    private ScreenshotType? ToScreenshotType(ScreenshotFormat format)
+    private static ScreenshotType? ToScreenshotType(ScreenshotFormat format)
     {
         return Enum.Parse<ScreenshotType>(format.ToString(), ignoreCase: true);
     }

@@ -28,7 +28,7 @@ public class TestReportServiceTests
         service.BeginTestRun();
         service.BeginFeature(feature);
         service.BeginScenario(scenario);
-        await service.ReportStep("screenshot-data", step, ScenarioStatus.BindingError, stepError);
+        await service.ReportStepAsync("screenshot-data", step, ScenarioStatus.BindingError, stepError);
         service.FinishScenario(scenarioError);
         service.FinishFeature(featureError);
         await service.FinishTestRunAsync("ignored-directory", "ignored-name", "ignored-template", ReportScope.Feature);

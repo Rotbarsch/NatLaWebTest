@@ -37,7 +37,7 @@ public class TestReportDriver(IBrowserSettingsService browserSettingsService, IT
     public async Task ReportStep(string screenshot, StepInformation stepInfo, ScenarioStatus stepStatus, Exception? stepError = null)
     {
         if (!_settings.TestReport.Enabled) return;
-        await testReportService.ReportStep(screenshot, stepInfo, stepStatus, stepError);
+        await testReportService.ReportStepAsync(screenshot, stepInfo, stepStatus, stepError);
     }
 
     /// <inheritdoc />

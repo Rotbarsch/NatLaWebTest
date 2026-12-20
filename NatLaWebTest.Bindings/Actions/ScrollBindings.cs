@@ -30,7 +30,7 @@ public class ScrollBindings(IPlaywrightDriver playwrightDriver)
     [When("the current page is scrolled to coordinates '(.*)';'(.*)'")]
     public async Task ScrollToCoordinates(double x, double y)
     {
-        await playwrightDriver.ScrollToCoordinates(x, y);
+        await playwrightDriver.ScrollToCoordinatesAsync(x, y);
     }
 
     /// <summary>When step: Scrolls the page by the specified horizontal and vertical distances.</summary>
@@ -39,7 +39,7 @@ public class ScrollBindings(IPlaywrightDriver playwrightDriver)
     [When("the current page is scrolled by '(.*)' pixels horizontally and '(.*)' pixels vertically")]
     public async Task ScrollBy(int x, int y)
     {
-        await playwrightDriver.ScrollBy(x, y);
+        await playwrightDriver.ScrollByAsync(x, y);
     }
 
     /// <summary>When step: Scrolls the current page horizontally by the specified distance.</summary>
@@ -47,7 +47,7 @@ public class ScrollBindings(IPlaywrightDriver playwrightDriver)
     [When("the current page is scrolled by '(.*)' pixels horizontally")]
     public async Task ScrollByHorizontal(int x)
     {
-        await playwrightDriver.ScrollBy(x, 0);
+        await playwrightDriver.ScrollByAsync(x, 0);
     }
 
     /// <summary>When step: Scrolls the current page vertically by the specified distance.</summary>
@@ -55,7 +55,7 @@ public class ScrollBindings(IPlaywrightDriver playwrightDriver)
     [When("the current page is scrolled by '(.*)' pixels vertically")]
     public async Task ScrollByVertical(int y)
     {
-        await playwrightDriver.ScrollBy(0, y);
+        await playwrightDriver.ScrollByAsync(0, y);
     }
 
     /// <summary>When step: Stores the current horizontal scroll offset in a scenario variable.</summary>
@@ -63,7 +63,7 @@ public class ScrollBindings(IPlaywrightDriver playwrightDriver)
     [When("the horizontal scroll position of the current page is stored in variable '(.*)'")]
     public async Task StoreHorizontalScrollPosition(string variableName)
     {
-        await playwrightDriver.StoreHorizontalScrollPosition(variableName);
+        await playwrightDriver.StoreHorizontalScrollPositionAsync(variableName);
     }
 
     /// <summary>When step: Stores the current vertical scroll offset in a scenario variable.</summary>
@@ -71,6 +71,6 @@ public class ScrollBindings(IPlaywrightDriver playwrightDriver)
     [When("the vertical scroll position of the current page is stored in variable '(.*)'")]
     public async Task StoreVerticalScrollPosition(string variableName)
     {
-        await playwrightDriver.StoreVerticalScrollPosition(variableName);
+        await playwrightDriver.StoreVerticalScrollPositionAsync(variableName);
     }
 }
