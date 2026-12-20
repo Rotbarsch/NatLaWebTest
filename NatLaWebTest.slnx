@@ -21,6 +21,7 @@
   </Folder>
   <Folder Name="/Services/">
     <Project Path="NatLaWebTest.Services.Interfaces/NatLaWebTest.Services.Interfaces.csproj" Id="ca5f1902-a6ec-45bc-9a98-e462af3b8f13" />
+    <Project Path="NatLaWebTest.Services.Tests/NatLaWebTest.Services.Tests.csproj" />
     <Project Path="NatLaWebTest.Services/NatLaWebTest.Services.csproj" Id="a44abd8a-293b-4e50-8324-9e101f80b833" />
   </Folder>
   <Project Path="NatLaWebTest.Bindings/NatLaWebTest.Bindings.csproj" Id="0bad052c-db9b-42e6-99f6-5a97fd47c4f1" />

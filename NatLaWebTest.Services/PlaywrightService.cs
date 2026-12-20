@@ -24,6 +24,10 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     private bool _initialized = false;
 
     /// <inheritdoc />
+    /// <inheritdoc />
+    public bool HasCurrentPage => _page is not null && _initialized;
+
+    /// <inheritdoc />
     public PlaywrightPage CurrentPage
     {
         get
@@ -237,6 +241,19 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     {
         var download = CurrentPage.Downloads.SingleOrDefault(x => x.FileName == fileName);
         Assert.NotNull(download, "Download not found: " + fileName);
+    }
+
+    /// <inheritdoc />
+    public async Task<string> TakeScreenshotAsync()
+    {
+        var screenshotSettings = NatLaBrowserSettings.TestReport.ScreenshotSettings;
+        if (screenshotSettings.EnableScreenshots)
+        {
+
+            return await CurrentPage.TakeScreenshotAsync(screenshotSettings.ScreenshotFormat, screenshotSettings.ScreenshotQuality);
+        }
+
+        return $"data:image/png;base64,";
     }
 
     private IPage[] GetOpenPages()

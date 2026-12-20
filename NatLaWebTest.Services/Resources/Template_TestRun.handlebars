@@ -1,0 +1,75 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test run report</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #172033; background: #f3f5f9; }
+    body { margin: 0; }
+    main { max-width: 1000px; margin: auto; padding: 2rem 1rem; }
+    h1 { margin-top: 0; }
+    h2, h3 { overflow-wrap: anywhere; }
+    .feature, .scenario { background: white; border: 1px solid #d6dce7; border-radius: .5rem; margin: 1rem 0; padding: 1rem; }
+    .scenario { background: #f9fafc; }
+    .timing { color: #596579; font-size: .9rem; }
+    .description, pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .tag, .status { display: inline-block; border-radius: .25rem; padding: .15rem .45rem; font-size: .8rem; font-weight: 600; background: #e5eaf2; }
+    .status-Ok { background: #d7f4e3; color: #145b32; }
+    .status-TestError, .status-BindingError, .status-UndefinedStep, .status-StepDefinitionPending { background: #ffe2e2; color: #922626; }
+    .status-Skipped { background: #fff1cb; color: #745300; }
+    .steps { padding-left: 1.5rem; }
+    .steps li { padding: .5rem 0; }
+    .steps pre { margin: .4rem 0; }
+    .error { border-left: .25rem solid #b93333; padding: .5rem .75rem; background: #fff0f0; }
+    img { display: block; max-width: 100%; height: auto; margin: .5rem 0; border: 1px solid #d6dce7; }
+    details:has(img[src="data:image/png;base64,"]) { display: none; }
+    table { border-collapse: collapse; }
+    th, td { padding: .25rem .75rem .25rem 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Test run report</h1>
+  {{#with TestRun}}
+  <p class="timing">Started: {{StartTime}}{{#if FinishTime}} &middot; Finished: {{FinishTime}}{{/if}}</p>
+  {{#each Features}}
+  <section class="feature">
+    <h2>Feature: {{Title}}</h2>
+    {{#if Description}}<p class="description">{{Description}}</p>{{/if}}
+    <p class="timing">Started: {{StartTime}}{{#if FinishTime}} &middot; Finished: {{FinishTime}}{{/if}}</p>
+    {{#each Tags}}<span class="tag">{{this}}</span> {{/each}}
+    {{#if TestError}}<div class="error"><strong>Feature error:</strong><pre>{{TestError.Message}}{{#if TestError.StackTrace}}
+{{TestError.StackTrace}}{{/if}}</pre></div>{{/if}}
+    {{#each Scenarios}}
+    <section class="scenario">
+      <h3>Scenario: {{Title}}</h3>
+      {{#if Description}}<p class="description">{{Description}}</p>{{/if}}
+      <p class="timing">Started: {{StartTime}}{{#if FinishTime}} &middot; Finished: {{FinishTime}}{{/if}}</p>
+      {{#each Tags}}<span class="tag">{{this}}</span> {{/each}}
+      {{#if Arguments}}
+      <table><caption>Scenario arguments</caption><thead><tr><th>Argument</th><th>Value</th></tr></thead><tbody>
+        {{#each Arguments}}<tr><td>{{Key}}</td><td>{{Value}}</td></tr>{{/each}}
+      </tbody></table>
+      {{/if}}
+      {{#if TestError}}<div class="error"><strong>Scenario error:</strong><pre>{{TestError.Message}}{{#if TestError.StackTrace}}
+{{TestError.StackTrace}}{{/if}}</pre></div>{{/if}}
+      <ol class="steps">
+        {{#each Steps}}
+        <li>
+          <span class="status status-{{Status}}">{{Status}}</span>
+          <pre>{{StepText}}</pre>
+          {{#if Exception}}<div class="error"><strong>Step error:</strong><pre>{{Exception.Message}}{{#if Exception.StackTrace}}
+{{Exception.StackTrace}}{{/if}}</pre></div>{{/if}}
+          {{#if Screenshot}}<details><summary>Screenshot</summary><img src="{{Screenshot}}" alt="Screenshot after step"></details>{{/if}}
+        </li>
+        {{else}}<li>No steps were recorded.</li>{{/each}}
+      </ol>
+    </section>
+    {{else}}<p>No scenarios were recorded.</p>{{/each}}
+  </section>
+  {{else}}<p>No features were recorded.</p>{{/each}}
+  {{/with}}
+</main>
+</body>
+</html>

@@ -18,10 +18,23 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Template_TestRun.handlebars" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="Resources\Template_Scenario.handlebars" />
+	  <EmbeddedResource Include="Resources\Template_Feature.handlebars" />
+	  <EmbeddedResource Include="Resources\Template_TestRun.handlebars">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
 		<None Include="../THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Handlebars.Net" Version="2.5.0" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
 		<PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
 		<PackageReference Include="Rotbarsch.Reqnroll.Services" Version="26.1218.0" />

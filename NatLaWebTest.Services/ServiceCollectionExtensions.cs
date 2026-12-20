@@ -18,7 +18,9 @@ public static class ServiceCollectionExtensions
         serviceCollection
             .AddScoped<IBrowserSettingsService, BrowserSettingsService>()
             .AddScoped<IPlaywrightService, PlaywrightService>()
-            .AddScoped<IHtmlElementLocatorService, HtmlElementLocatorService>();
+            .AddScoped<IHtmlElementLocatorService, HtmlElementLocatorService>()
+            .AddSingleton<ITestReportService, TestReportService>()
+            .AddScoped<ITestReportFileService, TestReportFileService>();
 
         return serviceCollection;
     }
