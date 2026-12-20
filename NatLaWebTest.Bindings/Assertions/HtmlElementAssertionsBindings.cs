@@ -74,6 +74,26 @@ public class HtmlElementAssertionsBindings(IHtmlElementAssertionDriver htmlEleme
     }
 
     /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector is currently focused.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    [Then("the element '(.*)' is focused")]
+    public async Task AssertElementIsFocused(string elementSelector)
+    {
+        await htmlElementAssertionDriver.AssertElementIsFocusedAsync(elementSelector);
+    }
+
+    /// <summary>
+    ///     Then step: Asserts that an element matching the specified selector is not currently focused.
+    /// </summary>
+    /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>
+    [Then("the element '(.*)' is not focused")]
+    public async Task AssertElementIsNotFocused(string elementSelector)
+    {
+        await htmlElementAssertionDriver.AssertElementIsNotFocusedAsync(elementSelector);
+    }
+
+    /// <summary>
     ///     Then step: Asserts that an element matching the specified CSS or Playwright locator selector is enabled.
     /// </summary>
     /// <param name="elementSelector">The CSS or Playwright locator selector for the element.</param>

@@ -31,3 +31,11 @@ Scenario: Assertions
 	And the element '#textState' has class 'changed'
 	And the element '#textState' does not have class 'stat'
 	And the element '#demoForm' does not have class 'nonexistant-class'
+
+Scenario: Element focus assertions
+	When the element '#focusInput' is focused
+	Then the element '#focusInput' is focused
+	And the element '#textInput' is not focused
+	When the element '#textInput' is focused
+	Then the element '#textInput' is focused
+	And the element '#focusInput' is not focused

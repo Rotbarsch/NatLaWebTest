@@ -112,6 +112,20 @@ public partial class HtmlElementAssertionDriver(IHtmlElementLocatorService htmlE
         await Assertions.Expect(element, $"Element with selector '{elementSelector}' does not have inner text '{innerText}'.").Not.ToHaveTextAsync(innerText);
     }
 
+    /// <inheritdoc />
+    public async Task AssertElementIsFocusedAsync(string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is not focused.").ToBeFocusedAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task AssertElementIsNotFocusedAsync(string elementSelector)
+    {
+        var element = await htmlElementLocatorService.GetElementLocator(elementSelector);
+        await Assertions.Expect(element, $"Element with selector '{elementSelector}' is focused.").Not.ToBeFocusedAsync();
+    }
+
     [GeneratedRegex(".*")]
     private static partial Regex AnyAttributeRegex();
 }
