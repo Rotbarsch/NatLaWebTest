@@ -103,6 +103,11 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
             throw new InvalidOperationException($"More than one open page has the title '{title}'. Select a page by index instead.");
         }
 
+        if (_page is not null)
+        {
+            _page.SwitchToMainFrame();
+        }
+
         _page = GetOrCreatePage(matchingPages[0]);
     }
 
@@ -116,6 +121,11 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
                 ? "No open pages are available."
                 : $"Page index must be between 0 and {pages.Length - 1}; found {pages.Length} open page(s).";
             throw new ArgumentOutOfRangeException(nameof(index), index, message);
+        }
+
+        if (_page is not null)
+        {
+            _page.SwitchToMainFrame();
         }
 
         _page = GetOrCreatePage(pages[index]);
@@ -182,6 +192,18 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
     }
 
     /// <inheritdoc />
+    public void SwitchToFrame(string frameLocator)
+    {
+        CurrentPage.SwitchToFrame(frameLocator);
+    }
+
+    /// <inheritdoc />
+    public void SwitchToMainFrame()
+    {
+        CurrentPage.SwitchToMainFrame();
+    }
+
+    /// <inheritdoc />
     public async Task CloseCurrentPageAsync()
     {
         var currentPage = CurrentPage;
@@ -209,6 +231,10 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
                 _pages.Remove(page);
                 var nextPage = GetOpenPages().FirstOrDefault();
                 _page = nextPage is null ? null : GetOrCreatePage(nextPage);
+                if (_page is not null)
+                {
+                    _page.SwitchToMainFrame();
+                }
             }
         }
 
@@ -254,6 +280,18 @@ public class PlaywrightService(IBrowserSettingsService browserSettingsService) :
         }
 
         return $"data:image/png;base64,";
+    }
+
+    /// <inheritdoc />
+    public async Task NavigateToNextHistoryEntryAsync()
+    {
+        await CurrentPage.NavigateForwardAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task NavigateToPreviousHistoryEntryAsync()
+    {
+        await CurrentPage.NavigateBackAsync();
     }
 
     private IPage[] GetOpenPages()

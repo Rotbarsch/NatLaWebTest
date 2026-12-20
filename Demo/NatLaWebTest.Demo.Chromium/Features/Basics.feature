@@ -44,6 +44,18 @@ Scenario: Close the current page and switch to a remaining page
 	And the title of the current page is stored in variable 'currentTitle'
 	Then the value of variable 'currentTitle' equals 'HTML Input Playground'
 
+Scenario: Switch element locator context between the main frame and an iframe
+	Then the element '#testFrame' exists
+	And the element '#frameInput' does not exist
+	And the element '#textInput' exists
+	When the context switches to iframe '#testFrame'
+	Then the element '#frameInput' exists
+	And the element '#frameState' has inner text 'Iframe context'
+	And the element '#textInput' does not exist
+	When the context switches to the main frame
+	Then the element '#textInput' exists
+	And the element '#frameInput' does not exist
+
 Scenario: Reload the current page
 	When the following JavaScript is executed:
 		"""
@@ -54,6 +66,17 @@ Scenario: Reload the current page
 	When the browser reloads the current page
 	And the title of the current page is stored in variable 'reloadedTitle'
 	Then the value of variable 'reloadedTitle' equals 'HTML Input Playground'
+
+Scenario: Navigate forward and backward through browser history
+	When the browser navigates to '$(testPage)?history=next'
+	And the URL of the current page is stored in variable 'forwardEntryUrl'
+	Then the value of variable 'forwardEntryUrl' contains 'history=next'
+	When the previous history entry is navigated to
+	And the URL of the current page is stored in variable 'previousEntryUrl'
+	Then the value of variable 'previousEntryUrl' contains 'testpage.html'
+	When the next history entry is navigated to
+	And the URL of the current page is stored in variable 'nextEntryUrl'
+	Then the value of variable 'nextEntryUrl' contains 'history=next'
 
 @notWebView
 Scenario: Set viewport size

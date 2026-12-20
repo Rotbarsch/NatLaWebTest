@@ -103,4 +103,17 @@ public interface IPlaywrightDriver
     /// <summary>Closes the current page and selects the first remaining open page.</summary>
     /// <exception cref="InvalidOperationException">The current page is unavailable or is the last open page.</exception>
     Task CloseCurrentPageAsync();
+
+    /// <summary>Switches element locators to the iframe matching the specified locator.</summary>
+    /// <param name="frameLocator">The CSS or Playwright locator for the iframe.</param>
+    void SwitchToFrame(string frameLocator);
+
+    /// <summary>Switches element locators back to the main page frame.</summary>
+    void SwitchToMainFrame();
+
+    /// <summary>Navigates to the next entry in browser history.</summary>
+    Task NavigateToNextHistoryEntry();
+
+    /// <summary>Navigates to the previous entry in browser history.</summary>
+    Task NavigateToPreviousHistoryEntry();
 }
