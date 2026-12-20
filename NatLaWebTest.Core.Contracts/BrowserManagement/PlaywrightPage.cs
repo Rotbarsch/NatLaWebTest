@@ -10,6 +10,7 @@ namespace NatLaWebTest.Core.Contracts.BrowserManagement;
 public class PlaywrightPage
 {
     private readonly IPage _page;
+    private IFrameLocator? _frameLocator;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="PlaywrightPage" /> class.
@@ -61,8 +62,22 @@ public class PlaywrightPage
 
     /// <summary>Gets a Playwright locator for the specified selector.</summary>
     /// <param name="selector">The CSS or Playwright locator selector.</param>
-    /// <returns>The Playwright locator for matching elements.</returns>
-    public ILocator Locator(string selector) => _page.Locator(selector);
+    /// <returns>The Playwright locator for matching elements in the active frame.</returns>
+    public ILocator Locator(string selector) => _frameLocator?.Locator(selector) ?? _page.Locator(selector);
+
+    /// <summary>Sets the active frame to the iframe matching the specified locator.</summary>
+    /// <param name="frameLocator">The CSS or Playwright locator for the iframe.</param>
+    public void SwitchToFrame(string frameLocator)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(frameLocator);
+        _frameLocator = _page.FrameLocator(frameLocator);
+    }
+
+    /// <summary>Resets the active frame to the main page frame.</summary>
+    public void SwitchToMainFrame()
+    {
+        _frameLocator = null;
+    }
 
     /// <summary>Navigates to a URL.</summary>
     /// <param name="url">The URL to navigate to.</param>

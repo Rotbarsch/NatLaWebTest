@@ -39,6 +39,18 @@ public class PlaywrightDriver(IPlaywrightService playwrightService, IVariableSer
     }
 
     /// <inheritdoc />
+    public void SwitchToFrame(string frameLocator)
+    {
+        playwrightService.SwitchToFrame(frameLocator);
+    }
+
+    /// <inheritdoc />
+    public void SwitchToMainFrame()
+    {
+        playwrightService.SwitchToMainFrame();
+    }
+
+    /// <inheritdoc />
     public async Task SwitchToPageAsync(string title)
     {
         await playwrightService.SwitchToPageAsync(title);

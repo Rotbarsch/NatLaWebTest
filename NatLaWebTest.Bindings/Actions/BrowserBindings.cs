@@ -116,4 +116,25 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     {
         await playwrightDriver.RevokePermissions();
     }
+
+    /// <summary>
+    /// Identifies the iframe by the provided locator and sets it as the active frame of the current page.
+    /// All following element locator operations will happen on this iframe.
+    /// </summary>
+    /// <param name="frameLocator"></param>
+    [When("the context switches to iframe '(.*)'")]
+    public void SwitchToFrame(string frameLocator)
+    {
+        playwrightDriver.SwitchToFrame(frameLocator);
+    }
+
+    /// <summary>
+    /// Ensures the currently focused iframe (if any) is un-focused and all following element locator
+    /// operations happen on the main frame of the current page.
+    /// </summary>
+    [When("the context switches to the main frame")]
+    public void SwitchToMainFrame()
+    {
+        playwrightDriver.SwitchToMainFrame();
+    }
 }

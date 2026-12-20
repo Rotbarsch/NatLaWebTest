@@ -87,6 +87,13 @@ public interface IPlaywrightService
     /// <exception cref="InvalidOperationException">The current page is unavailable or is the last open page.</exception>
     Task CloseCurrentPageAsync();
 
+    /// <summary>Switches element locators to the iframe matching the specified locator.</summary>
+    /// <param name="frameLocator">The CSS or Playwright locator for the iframe.</param>
+    void SwitchToFrame(string frameLocator);
+
+    /// <summary>Switches element locators back to the main page frame.</summary>
+    void SwitchToMainFrame();
+
     /// <summary>Cancels the download with the specified suggested file name.</summary>
     /// <param name="fileName">The suggested file name of the download.</param>
     Task CancelDownloadAsync(string fileName);

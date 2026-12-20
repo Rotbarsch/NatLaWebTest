@@ -44,6 +44,18 @@ Scenario: Close the current page and switch to a remaining page
 	And the title of the current page is stored in variable 'currentTitle'
 	Then the value of variable 'currentTitle' equals 'HTML Input Playground'
 
+Scenario: Switch element locator context between the main frame and an iframe
+	Then the element '#testFrame' exists
+	And the element '#frameInput' does not exist
+	And the element '#textInput' exists
+	When the context switches to iframe '#testFrame'
+	Then the element '#frameInput' exists
+	And the element '#frameState' has inner text 'Iframe context'
+	And the element '#textInput' does not exist
+	When the context switches to the main frame
+	Then the element '#textInput' exists
+	And the element '#frameInput' does not exist
+
 Scenario: Reload the current page
 	When the following JavaScript is executed:
 		"""
