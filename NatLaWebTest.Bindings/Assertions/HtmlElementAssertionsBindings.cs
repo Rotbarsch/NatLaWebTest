@@ -167,7 +167,7 @@ public class HtmlElementAssertionsBindings(IHtmlElementAssertionDriver htmlEleme
     [Then("the element '(.*)' has the following inner text:")]
     public async Task AssertElementHasInnerText(string elementSelector, string innerText)
     {
-        await htmlElementAssertionDriver.AssertElementHasInnerText(elementSelector, innerText);
+        await htmlElementAssertionDriver.AssertElementHasInnerTextAsync(elementSelector, innerText);
     }
 
     /// <summary>
@@ -179,7 +179,7 @@ public class HtmlElementAssertionsBindings(IHtmlElementAssertionDriver htmlEleme
     [Then("the element '(.*)' does not have the following inner text:")]
     public async Task AssertElementDoesNotHaveInnerText(string elementSelector, string innerText)
     {
-        await htmlElementAssertionDriver.AssertElementDoesNotHaveInnerText(elementSelector, innerText);
+        await htmlElementAssertionDriver.AssertElementDoesNotHaveInnerTextAsync(elementSelector, innerText);
     }
 
 }

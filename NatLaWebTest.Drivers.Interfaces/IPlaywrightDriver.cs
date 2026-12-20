@@ -39,7 +39,7 @@ public interface IPlaywrightDriver
     /// </summary>
     /// <param name="variableName">The name of the variable in which to store the page title.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    Task StorePageTitle(string variableName);
+    Task StorePageTitleAsync(string variableName);
 
     /// <summary>Types text through the browser's keyboard.</summary>
     /// <param name="input">The text to type.</param>
@@ -56,20 +56,20 @@ public interface IPlaywrightDriver
     /// <summary>Sets the current page viewport size.</summary>
     /// <param name="width">The viewport width in pixels.</param>
     /// <param name="height">The viewport height in pixels.</param>
-    Task SetViewPort(int width, int height);
+    Task SetViewPortAsync(int width, int height);
 
     /// <summary>Sets the emulated device location.</summary>
     /// <param name="latitude">The latitude in degrees.</param>
     /// <param name="longitude">The longitude in degrees.</param>
-    Task SetLocation(float latitude, float longitude);
+    Task SetLocationAsync(float latitude, float longitude);
 
     /// <summary>Grants browser permissions for an origin.</summary>
     /// <param name="origin">The origin to which the permissions apply.</param>
     /// <param name="requestedPermissions">The Playwright permission names to grant.</param>
-    Task SetPermissions(string origin, IEnumerable<string> requestedPermissions);
+    Task SetPermissionsAsync(string origin, IEnumerable<string> requestedPermissions);
 
     /// <summary>Revokes all granted browser permissions.</summary>
-    Task RevokePermissions();
+    Task RevokePermissionsAsync();
 
     /// <summary>Stores the current page viewport height in a scenario variable.</summary>
     /// <param name="variableName">The target scenario variable name.</param>
@@ -82,20 +82,20 @@ public interface IPlaywrightDriver
     /// <summary>Scrolls the page to the specified coordinates.</summary>
     /// <param name="scrollX">The horizontal scroll offset in pixels.</param>
     /// <param name="scrollY">The vertical scroll offset in pixels.</param>
-    Task ScrollToCoordinates(double scrollX, double scrollY);
+    Task ScrollToCoordinatesAsync(double scrollX, double scrollY);
 
     /// <summary>Scrolls the page by the specified horizontal and vertical distances.</summary>
     /// <param name="scrollX">The horizontal distance in pixels.</param>
     /// <param name="scrollY">The vertical distance in pixels.</param>
-    Task ScrollBy(int scrollX, int scrollY);
+    Task ScrollByAsync(int scrollX, int scrollY);
 
     /// <summary>Stores the current horizontal scroll offset in a scenario variable.</summary>
     /// <param name="variableName">The target scenario variable name.</param>
-    Task StoreHorizontalScrollPosition(string variableName);
+    Task StoreHorizontalScrollPositionAsync(string variableName);
 
     /// <summary>Stores the current vertical scroll offset in a scenario variable.</summary>
     /// <param name="variableName">The target scenario variable name.</param>
-    Task StoreVerticalScrollPosition(string variableName);
+    Task StoreVerticalScrollPositionAsync(string variableName);
 
     /// <summary>Reloads the current page.</summary>
     Task ReloadCurrentPageAsync();
@@ -112,8 +112,8 @@ public interface IPlaywrightDriver
     void SwitchToMainFrame();
 
     /// <summary>Navigates to the next entry in browser history.</summary>
-    Task NavigateToNextHistoryEntry();
+    Task NavigateToNextHistoryEntryAsync();
 
     /// <summary>Navigates to the previous entry in browser history.</summary>
-    Task NavigateToPreviousHistoryEntry();
+    Task NavigateToPreviousHistoryEntryAsync();
 }

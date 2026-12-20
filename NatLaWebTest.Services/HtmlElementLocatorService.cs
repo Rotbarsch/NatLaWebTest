@@ -13,7 +13,7 @@ namespace NatLaWebTest.Services;
 public class HtmlElementLocatorService(IPlaywrightService playwrightService) : IHtmlElementLocatorService
 {
     /// <inheritdoc />
-    public async Task<ILocator> GetElementLocator(string elementSelector, bool checkSingleElement=true)
+    public async Task<ILocator> GetElementLocatorAsync(string elementSelector, bool checkSingleElement=true)
     {
         var element= playwrightService.CurrentPage.Locator(elementSelector);
         if (checkSingleElement)

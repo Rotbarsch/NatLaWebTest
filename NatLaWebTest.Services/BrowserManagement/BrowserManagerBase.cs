@@ -67,7 +67,7 @@ public abstract class BrowserManagerBase : IBrowserManager
 
     protected virtual async Task<IBrowserContext> CreateBrowserContextAsync(IBrowser browser, DeviceEmulationSettings? deviceEmulationSettings = null)
     {
-        BrowserNewContextOptions options = new BrowserNewContextOptions();
+        var options = new BrowserNewContextOptions();
 
         // Device identifier
         if (!string.IsNullOrEmpty(deviceEmulationSettings?.DeviceIdentifier))

@@ -31,7 +31,7 @@ public class TestReportService(ITestReportFileService testReportFileService) : I
     }
 
     /// <inheritdoc />
-    public async Task ReportStep(string screenshot, StepInformation stepInfo, ScenarioStatus stepStatus, Exception? stepError)
+    public async Task ReportStepAsync(string screenshot, StepInformation stepInfo, ScenarioStatus stepStatus, Exception? stepError)
     {
         _testRun.CurrentFeature!.CurrentScenario!.Steps.Add(stepInfo with { Status = stepStatus, Screenshot = screenshot, Exception = stepError });
     }

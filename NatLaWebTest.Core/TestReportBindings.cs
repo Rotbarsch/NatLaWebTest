@@ -2,7 +2,6 @@
 using NatLaWebTest.Drivers.Interfaces;
 using NatLaWebTest.Services.Interfaces;
 using Reqnroll;
-using Rotbarsch.Reqnroll.Services.Interfaces;
 
 namespace NatLaWebTest.Core;
 
@@ -70,9 +69,8 @@ public class TestReportBindings(ITestReportDriver testReportDriver, IPlaywrightS
 
     /// <summary>Finishes report collection and writes the test report.</summary>
     /// <param name="trd">The test-report driver.</param>
-    /// <param name="logging">The Reqnroll test-output logging service.</param>
     [AfterTestRun(Order = int.MaxValue)]
-    public static async Task AfterTestRun(ITestReportDriver trd, ITestOutputLoggingService logging)
+    public static async Task AfterTestRun(ITestReportDriver trd)
     {
         try
         {
@@ -80,7 +78,8 @@ public class TestReportBindings(ITestReportDriver testReportDriver, IPlaywrightS
         }
         catch (Exception e)
         {
-            logging.WriteLine(e.Message);
+            await File.WriteAllTextAsync("test-report.error", e.ToString());
+            throw;
         }
     }
 }

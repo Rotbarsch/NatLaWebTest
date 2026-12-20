@@ -102,11 +102,13 @@ Scenario: Store and change page dimensions and scroll position
 	Then the value of variable 'horizontalScrollAfterRelative' equals '150'
 	And the value of variable 'verticalScrollAfterRelative' equals '225'
 
+# Firefox applies a newly granted permission to a freshly loaded document.
 @notWebView
 Scenario: Set device location
 	When the following permissions are granted for origin '$(testPageOrigin)':
 		| Permission Name |
 		| geolocation     |
+	When the browser reloads the current page
 	When the location of the device is set to latitude '52.5208' and longitude '13.4050'
 	When the element '#requestLocationButton' is 'LEFT CLICKED'
 	Then the element '#locationState' has inner text '52.5208,13.4050'
@@ -119,6 +121,7 @@ Scenario: Grant and revoke device permissions and verify prompt state
 	When the following permissions are granted for origin '$(testPageOrigin)':
 		| Permission Name |
 		| geolocation     |
+	When the browser reloads the current page
 	When the element '#queryPermissionButton' is 'LEFT CLICKED'
 	Then the element '#permissionsState' has inner text 'granted'
 	When all permissions are revoked

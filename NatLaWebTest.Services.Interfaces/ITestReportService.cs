@@ -18,7 +18,11 @@ public interface ITestReportService
     void BeginScenario(ScenarioInformation scenarioInfo);
 
     /// <summary>Records a completed scenario step.</summary>
-    Task ReportStep(string screenshot, StepInformation stepInfo, ScenarioStatus stepStatus, Exception? stepError);
+    /// <param name="screenshot">The screenshot data URI or an empty base64 placeholder.</param>
+    /// <param name="stepInfo">The step information.</param>
+    /// <param name="stepStatus">The step status.</param>
+    /// <param name="stepError">The step error, when one occurred.</param>
+    Task ReportStepAsync(string screenshot, StepInformation stepInfo, ScenarioStatus stepStatus, Exception? stepError);
 
     /// <summary>Finishes report collection for a scenario.</summary>
     /// <param name="scenarioTestError">The scenario error, when one occurred.</param>
@@ -29,6 +33,10 @@ public interface ITestReportService
     void FinishFeature(Exception? featureTestError);
 
     /// <summary>Finishes test-run report collection and forwards it for rendering.</summary>
+    /// <param name="testReportDirectoryTemplate">The configured report-directory template.</param>
+    /// <param name="testReportFileNameTemplate">The configured report-file-name template.</param>
+    /// <param name="testReportReportTemplate">The configured custom report-template path.</param>
+    /// <param name="testReportReportScope">The configured report output scope.</param>
     Task FinishTestRunAsync(string? testReportDirectoryTemplate, string? testReportFileNameTemplate,
         string? testReportReportTemplate, ReportScope testReportReportScope);
 }

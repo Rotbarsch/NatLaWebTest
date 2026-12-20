@@ -46,8 +46,9 @@ public interface IPlaywrightService
     public bool HasCurrentPage { get; }
 
     /// <summary>
-    ///     Gets the current Playwright page. Throws when the browser is not initialized.
+    ///     Gets the current Playwright page.
     /// </summary>
+    /// <exception cref="InvalidOperationException">The browser has not been initialized.</exception>
     PlaywrightPage CurrentPage { get; }
 
     /// <summary>Types text through the browser page's keyboard.</summary>

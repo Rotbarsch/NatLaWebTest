@@ -74,7 +74,7 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     [When("the title of the current page is stored in variable '(.*)'")]
     public async Task StoreCurrentTitle(string variableName)
     {
-        await playwrightDriver.StorePageTitle(variableName);
+        await playwrightDriver.StorePageTitleAsync(variableName);
     }
 
     /// <summary>When step: Sets the current page viewport to the specified dimensions.</summary>
@@ -83,7 +83,7 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     [When("the viewport of the current page is set to a width of '(.*)' pixels and height of '(.*)' pixels")]
     public async Task SetViewPort(int width, int height)
     {
-        await playwrightDriver.SetViewPort(width, height);
+        await playwrightDriver.SetViewPortAsync(width, height);
     }
 
     /// <summary>When step: Sets the emulated device geolocation.</summary>
@@ -92,7 +92,7 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     [When("the location of the device is set to latitude '(.*)' and longitude '(.*)'")]
     public async Task SetLocation(float latitude, float longitude)
     {
-        await playwrightDriver.SetLocation(latitude, longitude);
+        await playwrightDriver.SetLocationAsync(latitude, longitude);
     }
 
     /// <summary>When step: Grants the listed browser permissions to the specified origin.</summary>
@@ -102,7 +102,7 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     public async Task SetPermissions(string origin, DataTable permissions)
     {
         var requestedPermissions = permissions.Rows.Select(row => row["Permission Name"].ToString()).ToList();
-        await playwrightDriver.SetPermissions(origin, requestedPermissions);
+        await playwrightDriver.SetPermissionsAsync(origin, requestedPermissions);
     }
 
     /// <summary>When step: Revokes all browser permissions.</summary>
@@ -114,7 +114,7 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     [When("all permissions are revoked")]
     public async Task RevokePermissions()
     {
-        await playwrightDriver.RevokePermissions();
+        await playwrightDriver.RevokePermissionsAsync();
     }
 
     /// <summary>
@@ -142,13 +142,13 @@ public class BrowserBindings(IPlaywrightDriver playwrightDriver)
     [When("the next history entry is navigated to")]
     public async Task NavigateToNextHistoryEntry()
     {
-        await playwrightDriver.NavigateToNextHistoryEntry();
+        await playwrightDriver.NavigateToNextHistoryEntryAsync();
     }
 
     /// <summary>When step: Navigates the browser to the previous entry in its history.</summary>
     [When("the previous history entry is navigated to")]
     public async Task NavigateToPreviousHistoryEntry()
     {
-        await playwrightDriver.NavigateToPreviousHistoryEntry();
+        await playwrightDriver.NavigateToPreviousHistoryEntryAsync();
     }
 }
